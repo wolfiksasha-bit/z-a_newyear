@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Зимний Балаган | Комната</title>
+    <title>Зимнее убежище</title>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
@@ -18,20 +18,28 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background-color: var(--bg); color: var(--text); font-family: 'Courier Prime', monospace; overflow: hidden; height: 100vh; }
 
-        /* Падающий снег за окном */
-        .snow-container { position: absolute; top: 12%; left: 4%; width: 34%; height: 48%; pointer-events: none; z-index: 5; overflow: hidden; }
-        .snowflake { position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.8; animation: fall linear infinite; }
-        @keyframes fall { to { transform: translateY(100%); } }
-
         /* Виньетка */
         .ambient-light { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,0.8) 100%); pointer-events: none; z-index: 10; }
 
         /* Комната */
         #room { position: relative; width: 100vw; height: 100vh; background-image: url('winter_room.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; }
 
-        .title-overlay { position: absolute; top: 20px; left: 20px; z-index: 15; text-shadow: 2px 2px 4px #000; pointer-events: none; }
-        .title-overlay h1 { font-family: 'Caveat', cursive; font-size: 3.5rem; color: var(--accent); }
-        .title-overlay p { font-size: 1rem; color: #ccc; }
+        /* КРАСИВЫЙ ЗАГОЛОВОК */
+        .title-overlay { 
+            position: absolute; top: 30px; left: 40px; z-index: 15; 
+            text-shadow: 2px 2px 8px #000, 0 0 20px rgba(0,0,0,0.8); 
+            pointer-events: none; 
+        }
+        .title-overlay h1 { 
+            font-family: 'Caveat', cursive; 
+            font-size: 4rem; 
+            color: #fcebd5; /* Теплый кремовый цвет */
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            /* Легкое свечение текста */
+            text-shadow: 0 0 10px rgba(217, 119, 54, 0.6), 2px 2px 5px #000; 
+        }
+        .title-overlay p { font-size: 1.1rem; color: #d4d0c8; letter-spacing: 1px; }
 
         /* Хотспоты (Зоны клика) */
         .hotspot { position: absolute; z-index: 20; display: flex; justify-content: center; align-items: center; }
@@ -43,11 +51,12 @@
 
         /* Подсказки */
         .hotspot span {
-            position: absolute; bottom: -30px; background: rgba(0,0,0,0.9); color: #fff; padding: 5px 10px;
+            position: absolute; bottom: -35px; background: rgba(0,0,0,0.9); color: #fff; padding: 6px 12px;
             border-radius: 15px; font-size: 0.85rem; opacity: 0; transition: 0.3s;
             pointer-events: none; border: 1px solid var(--accent); white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
         }
-        .hotspot:hover span { opacity: 1; bottom: -35px; }
+        .hotspot:hover span { opacity: 1; bottom: -40px; }
 
         /* --- КООРДИНАТЫ ЗОН --- */
         #spot-tree { top: 15%; left: 45%; width: 30%; height: 50%; }       /* Елка */
@@ -72,7 +81,7 @@
 
         /* Всплывающие пожелания */
         .floating-wish {
-            position: absolute; font-family: 'Caveat', cursive; font-size: 1.5rem; color: var(--accent);
+            position: absolute; font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--accent);
             text-shadow: 0 0 10px #000, 0 0 5px #fff; pointer-events: none; z-index: 50;
             animation: floatUp 3s forwards ease-out;
         }
@@ -92,19 +101,46 @@
         .close-btn:hover { color: #fff; transform: scale(1.2) rotate(90deg); }
         .modal h2 { font-family: 'Caveat', cursive; font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; }
 
-        /* Окно с видом на улицу */
-        .outside-modal .modal-content { background: transparent; border: none; box-shadow: none; padding: 0; max-width: 600px; }
-        .window-frame { position: relative; border: 15px solid #2a201b; border-radius: 10px; box-shadow: 0 0 50px rgba(0,0,0,0.9), inset 0 0 20px #000; overflow: hidden; background: #000; }
-        .window-view { width: 100%; height: auto; display: block; transition: opacity 0.5s; }
-        .snow-piles { display: flex; justify-content: center; gap: 30px; margin: 30px 0; }
-        .pile { width: 80px; height: 80px; background: #fff; border-radius: 50% 50% 10% 10%; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; font-size: 2rem; color: #333; box-shadow: inset 0 -15px 20px rgba(0,0,0,0.2); }
-        .pile:hover { transform: scale(1.1); }
-        .pile.found { background: #555; cursor: default; color: transparent; box-shadow: none; }
-        .snowman-display { font-size: 5rem; margin-top: 20px; transition: 0.5s; text-shadow: 0 0 20px #fff; }
-        .snowman-display.built { animation: jump 0.5s; }
-        @keyframes jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        /* =========================================
+           ОКНО С ВИДОМ НА УЛИЦУ (УВЕЛИЧЕНО И С СНЕГОМ)
+           ========================================= */
+        .outside-modal .modal-content { 
+            background: transparent; border: none; box-shadow: none; padding: 0; 
+            max-width: 1000px; /* Сделали окно больше */
+            width: 95%; 
+        }
+        
+        .window-frame { 
+            position: relative; 
+            border: 20px solid #1f1713; /* Более массивная деревянная рама */
+            border-radius: 12px; 
+            box-shadow: 0 0 80px rgba(0,0,0,0.9), inset 0 0 30px #000; 
+            overflow: hidden; 
+            background: #000; 
+            aspect-ratio: 16 / 9; /* Фиксированные пропорции кинокадра */
+        }
 
-        /* Адвент-календарь */
+        .window-view { 
+            width: 100%; height: 100%; object-fit: cover; display: block; 
+            transition: opacity 0.5s; 
+            filter: brightness(0.9) contrast(1.1);
+        }
+
+        /* Снег внутри окна */
+        .window-snow-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 10; overflow: hidden;
+        }
+        .window-snowflake {
+            position: absolute; top: -20px; background: white; border-radius: 50%; 
+            opacity: 0.9; box-shadow: 0 0 5px rgba(255,255,255,0.8);
+            animation: fallInWindow linear infinite;
+        }
+        @keyframes fallInWindow { 
+            to { transform: translateY(100vh); } 
+        }
+
+        /* Календарь */
         .advent-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 20px; }
         .day-box { aspect-ratio: 1 / 1; background: #2a201b; border: 2px solid #4a3b32; border-radius: 6px; position: relative; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.3s; overflow: hidden; }
         .day-number { font-family: 'Caveat', cursive; font-size: 1.8rem; color: #6b5a4e; transition: 0.3s; z-index: 2; }
@@ -146,7 +182,6 @@
 </head>
 <body>
 
-    <div class="snow-container" id="snow"></div>
     <div class="ambient-light"></div>
 
     <div id="radio-indicator" onclick="toggleRadio()">
@@ -158,8 +193,9 @@
     </audio>
 
     <div id="room">
+        <!-- Уютный заголовок -->
         <div class="title-overlay">
-            <h1>Зимний Балаган</h1>
+            <h1>Зимнее убежище</h1>
             <p>Исследуй комнату</p>
         </div>
 
@@ -192,20 +228,17 @@
         </div>
     </div>
 
-    <!-- 2. ОКНО (Снеговик) -->
+    <!-- 2. ОКНО (УВЕЛИЧЕНО, СНЕГ, БЕЗ СНЕГОВИКА) -->
     <div class="modal outside-modal" id="modal-outside">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-outside')" style="color:#fff; z-index:100;">&times;</span>
+            <span class="close-btn" onclick="closeModal('modal-outside')" style="color:#fff; z-index:100; text-shadow: 0 0 5px #000;">&times;</span>
+            
             <div class="window-frame">
                 <img id="window-image" src="" class="window-view" alt="Вид из окна">
+                <!-- Снег будет добавляться сюда через JS -->
+                <div class="window-snow-container" id="window-snow"></div>
             </div>
-            <p style="color:#fff; margin-top:20px; font-size:1.2rem; text-shadow:1px 1px 3px #000;">Собери снеговика!</p>
-            <div class="snow-piles" id="snow-piles">
-                <div class="pile" onclick="buildSnowman(this)">?</div>
-                <div class="pile" onclick="buildSnowman(this)">?</div>
-                <div class="pile" onclick="buildSnowman(this)">?</div>
-            </div>
-            <div class="snowman-display" id="snowman-result">❄️❄️❄️</div>
+            
         </div>
     </div>
 
@@ -291,12 +324,11 @@
         document.getElementById('dev-toggle').innerText = `[Режим разработчика: ${devMode ? 'Вкл' : 'Выкл'}]`;
 
         // --- КАРТИНКИ ДЛЯ ОКНА ---
-        // Сюда можно добавить свои ссылки на картинки зимних пейзажей
         const windowImages = [
             "https://images.unsplash.com/photo-1547754980-3df97fed72a8?q=80&w=1000&auto=format&fit=crop", // Лес
             "https://images.unsplash.com/photo-1477601263568-180e2c6d046e?q=80&w=1000&auto=format&fit=crop", // Снеговики
             "https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=1000&auto=format&fit=crop", // Поляна
-            "assets/images/winter_room.jpg" // Запасной вариант (комната)
+            "assets/images/winter_room.jpg" // Запасной вариант
         ];
         let currentWindowImg = 0;
 
@@ -340,19 +372,29 @@
             adventGrid.appendChild(box);
         }
 
-        // --- 2. ОКНО (Смена картинок) ---
+        // --- 2. ОКНО (Снег внутри) ---
         function openWindow() {
             const imgElement = document.getElementById('window-image');
-            // Меняем картинку
             imgElement.src = windowImages[currentWindowImg];
-            // Подготовка к следующей
             currentWindowImg = (currentWindowImg + 1) % windowImages.length;
 
-            // Сброс игры со снеговиком
-            document.querySelectorAll('.pile').forEach(p => { p.classList.remove('found'); p.innerHTML = '?'; });
-            document.getElementById('snowman-result').innerHTML = '❄️❄️❄️';
-            document.getElementById('snowman-result').classList.remove('built');
-            partsFound = 0;
+            // Генерация снега ВНУТРИ окна
+            const snowContainer = document.getElementById('window-snow');
+            snowContainer.innerHTML = ''; // Очищаем старый снег
+            
+            for (let i = 0; i < 60; i++) { // 60 крупных снежинок
+                let flake = document.createElement('div');
+                flake.classList.add('window-snowflake');
+                flake.style.left = Math.random() * 100 + '%';
+                // Делаем снежинки больше (от 5 до 12 пикселей)
+                const size = Math.random() * 7 + 5;
+                flake.style.width = size + 'px';
+                flake.style.height = size + 'px';
+                // Скорость падения
+                flake.style.animationDuration = (Math.random() * 3 + 2) + 's'; 
+                flake.style.animationDelay = Math.random() * 2 + 's';
+                snowContainer.appendChild(flake);
+            }
 
             openModal('modal-outside');
         }
@@ -368,7 +410,6 @@
         ];
 
         treeSpot.addEventListener('mouseenter', () => {
-            // Создаем 3-5 пожеланий за раз
             for(let i=0; i < 4; i++) {
                 setTimeout(createFloatingWish, i * 300);
             }
@@ -379,16 +420,13 @@
             wish.className = 'floating-wish';
             wish.innerText = wishes[Math.floor(Math.random() * wishes.length)];
             
-            // Позиция вокруг елки (примерно)
-            const randomX = 40 + Math.random() * 20; // 40-60% ширины
-            const randomY = 40 + Math.random() * 20; // 40-60% высоты
+            const randomX = 40 + Math.random() * 20;
+            const randomY = 40 + Math.random() * 20;
             
             wish.style.left = `${randomX}%`;
             wish.style.top = `${randomY}%`;
             
             room.appendChild(wish);
-
-            // Удаляем элемент после анимации
             setTimeout(() => { wish.remove(); }, 3000);
         }
 
@@ -459,36 +497,7 @@
             }
         }
 
-        // --- 6. СНЕГОВИК ---
-        let partsFound = 0;
-        function buildSnowman(element) {
-            if (element.classList.contains('found')) return;
-            element.classList.add('found');
-            element.innerHTML = '✔️';
-            partsFound++;
-
-            let display = document.getElementById('snowman-result');
-            if (partsFound === 1) display.innerHTML = '⚪';
-            if (partsFound === 2) display.innerHTML = '☃️';
-            if (partsFound === 3) {
-                display.innerHTML = '⛄';
-                display.classList.add('built');
-            }
-        }
-
-        // --- 7. СНЕГ ---
-        const snowContainer = document.getElementById('snow');
-        for (let i = 0; i < 30; i++) {
-            let flake = document.createElement('div');
-            flake.classList.add('snowflake');
-            flake.style.left = Math.random() * 100 + '%';
-            flake.style.width = flake.style.height = (Math.random() * 4 + 2) + 'px';
-            flake.style.animationDuration = (Math.random() * 4 + 2) + 's';
-            flake.style.animationDelay = Math.random() * 5 + 's';
-            snowContainer.appendChild(flake);
-        }
-
-        // --- 8. РЕЖИМ РАЗРАБОТЧИКА ---
+        // --- 6. РЕЖИМ РАЗРАБОТЧИКА ---
         function toggleDevMode() {
             let newMode = !(localStorage.getItem('devMode') === 'true');
             localStorage.setItem('devMode', newMode);
