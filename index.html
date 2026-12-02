@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Зимний Балаган | Адвент-календарь</title>
+    <title>Зимний Балаган | Адвент</title>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
@@ -11,23 +11,23 @@
             --accent: #d97736;
             --bg: #111;
             --text: #e0d8c8;
-            --wood-bg: #2a201b;
-            --wood-border: #4a3b32;
+            --paper: #e6e1d5;
+            --paper-text: #2c2a28;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body { 
             background-color: var(--bg); color: var(--text); 
             font-family: 'Courier Prime', monospace; 
-            min-height: 100vh; overflow-x: hidden;
+            min-height: 100vh; overflow: hidden;
             background-image: url('winter_room.jpg');
-            background-size: cover; background-position: center; background-attachment: fixed;
+            background-size: cover; background-position: center;
         }
 
-        /* Затемнение фона, чтобы календарь читался */
+        /* Затемнение фона */
         .overlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(10, 8, 7, 0.75); z-index: 1;
-            backdrop-filter: blur(2px);
+            background: rgba(10, 8, 7, 0.6); z-index: 1;
         }
 
         /* Падающий снег */
@@ -35,73 +35,66 @@
         .snowflake { position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.6; animation: fall linear infinite; }
         @keyframes fall { to { transform: translateY(100vh); } }
 
-        /* Основной контент */
-        .content-wrapper {
-            position: relative; z-index: 10;
-            display: flex; flex-direction: column; align-items: center;
-            padding: 40px 20px; min-height: 100vh;
+        /* Заголовок */
+        header { position: absolute; top: 20px; left: 20px; z-index: 10; text-shadow: 2px 2px 4px #000; }
+        h1 { font-family: 'Caveat', cursive; font-size: 3.5rem; color: var(--accent); }
+        p.subtitle { font-size: 1rem; color: #ccc; }
+
+        /* =========================================
+           ГИРЛЯНДА И БИРКИ (АДВЕНТ)
+           ========================================= */
+        .garland-container {
+            position: absolute; top: 15%; left: 0; width: 100vw; height: 80vh;
+            display: flex; justify-content: center; align-items: flex-start;
+            gap: 15px; flex-wrap: wrap; padding: 0 5vw; z-index: 10;
         }
 
-        header { text-align: center; margin-bottom: 30px; }
-        h1 { font-family: 'Caveat', cursive; font-size: 4rem; color: var(--accent); text-shadow: 0 0 15px rgba(217, 119, 54, 0.5); }
-        p.subtitle { font-size: 1.1rem; color: #ccc; margin-top: 10px; text-shadow: 1px 1px 3px #000; }
-
-        /* Деревянная панель календаря */
-        .calendar-board {
-            background: rgba(42, 32, 27, 0.95);
-            border: 4px solid var(--wood-border);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 20px 50px rgba(0,0,0,0.8);
-            max-width: 900px; width: 100%;
+        /* Провисающая нить (декоративная) */
+        .garland-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 20px;
+            border-bottom: 4px solid #4a3b32; border-radius: 50%;
+            z-index: -1; box-shadow: 0 5px 10px rgba(0,0,0,0.5);
         }
 
-        /* Сетка (7 колонок) */
-        .calendar-grid {
-            display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;
+        /* Бирка */
+        .tag {
+            position: relative; width: 90px; height: 130px;
+            background: var(--paper); color: var(--paper-text);
+            border-radius: 4px 4px 20px 20px;
+            box-shadow: 3px 5px 15px rgba(0,0,0,0.6);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer; transition: all 0.3s ease;
+            transform-origin: top center;
         }
 
-        @media (max-width: 768px) {
-            .calendar-grid { grid-template-columns: repeat(4, 1fr); }
-            h1 { font-size: 3rem; }
-            .calendar-board { padding: 10px; }
+        /* Нить, на которой висит бирка */
+        .tag::before {
+            content: ''; position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 30px; background: #4a3b32;
         }
-        @media (max-width: 480px) {
-            .calendar-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        /* Окошко */
-        .day-box {
-            aspect-ratio: 1 / 1;
-            background: var(--wood-bg);
-            border: 2px solid var(--wood-border);
-            border-radius: 6px;
-            position: relative; cursor: pointer;
-            display: flex; justify-content: center; align-items: center;
-            transition: all 0.3s ease; overflow: hidden;
+        /* Дырочка в бирке */
+        .tag::after {
+            content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            width: 8px; height: 8px; border-radius: 50%; background: var(--bg);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
         }
 
-        .day-number { font-family: 'Caveat', cursive; font-size: 2rem; color: #6b5a4e; transition: 0.3s; z-index: 2; }
+        .tag-date { font-family: 'Caveat', cursive; font-size: 2rem; font-weight: bold; margin-top: 15px;}
+        .tag-title { font-size: 0.7rem; text-align: center; padding: 0 5px; margin-top: 5px; color: #666;}
 
-        /* Доступное окошко */
-        .day-box.unlocked:hover {
-            transform: translateY(-3px) scale(1.05);
-            border-color: var(--accent);
-            box-shadow: 0 0 15px rgba(217, 119, 54, 0.6), inset 0 0 10px rgba(217, 119, 54, 0.3);
-        }
-        .day-box.unlocked:hover .day-number { color: var(--accent); }
+        /* Закрытая бирка (до наступления дня) */
+        .tag.locked { filter: grayscale(80%) brightness(0.7); cursor: not-allowed; }
+        .tag.locked::after { content: '🔒'; background: transparent; box-shadow: none; font-size: 0.8rem; top: 5px; }
+        
+        /* Тряска */
+        @keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(5deg); } 75% { transform: rotate(-5deg); } }
+        .tag.shake { animation: shake 0.4s; }
 
-        /* Закрытое окошко */
-        .day-box.locked { filter: grayscale(100%) brightness(0.5); cursor: not-allowed; }
-        .day-box.locked::after { content: '🔒'; position: absolute; font-size: 1.2rem; opacity: 0.5; z-index: 3; }
+        /* Открытая бирка (уже прочитанная) */
+        .tag.opened { background: #a89f91; transform: rotate(5deg) scale(0.95); opacity: 0.6; }
 
-        /* Открытое окошко */
-        .day-box.opened { background: #1a1512; border-color: #3a2d25; transform: scale(0.95); box-shadow: inset 0 0 15px #000; }
-        .day-box.opened .day-number { opacity: 0.2; }
-
-        /* Анимация тряски */
-        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
-        .shake { animation: shake 0.4s; border-color: #ff3333 !important; }
+        /* Наведение на доступную бирку */
+        .tag.unlocked:hover { transform: translateY(10px) rotate(3deg) scale(1.05); box-shadow: 0 0 20px rgba(217,119,54,0.6); }
 
         /* Модальное окно */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 100; backdrop-filter: blur(5px); justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
@@ -113,14 +106,13 @@
         .close-btn:hover { color: #fff; transform: rotate(90deg); }
         .modal h2 { font-family: 'Caveat', cursive; font-size: 2.5rem; color: var(--accent); margin-bottom: 15px; }
 
-        /* Контент внутри */
-        .old-paper { background: #e6e1d5; color: #2c2a28; padding: 20px; border-radius: 4px; font-family: 'Caveat', cursive; font-size: 1.4rem; line-height: 1.5; box-shadow: inset 0 0 30px rgba(0,0,0,0.2); text-align: left; }
-        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; border: 2px solid var(--accent); color: var(--accent); text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
-        .btn:hover { background: var(--accent); color: #fff; }
-        
-        /* Картинки-аватарки */
-        .gift-img { max-width: 100%; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transform: rotate(-2deg); transition: 0.3s; }
-        .gift-img:hover { transform: rotate(0) scale(1.05); }
+        /* Универсальные стили для контента внутри окна */
+        .content-text { background: var(--paper); color: var(--paper-text); padding: 20px; border-radius: 4px; font-family: 'Caveat', cursive; font-size: 1.5rem; line-height: 1.5; box-shadow: inset 0 0 30px rgba(0,0,0,0.2); text-align: left; }
+        .content-image { max-width: 100%; border-radius: 8px; border: 4px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transform: rotate(-2deg); transition: 0.3s; }
+        .content-image:hover { transform: rotate(0) scale(1.02); }
+        .content-video { position: relative; padding-bottom: 56.25%; height: 0; }
+        .content-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 8px;}
+        .content-audio { width: 100%; margin-top: 20px; filter: sepia(50%) contrast(120%); }
 
         /* Кнопка разработчика */
         #dev-toggle { position: fixed; bottom: 10px; right: 10px; font-size: 0.8rem; color: #555; cursor: pointer; background: transparent; border: 1px solid #333; padding: 5px 10px; border-radius: 5px; transition: 0.3s; z-index: 1000; }
@@ -132,17 +124,14 @@
     <div class="overlay"></div>
     <div class="snow-container" id="snow"></div>
 
-    <div class="content-wrapper">
-        <header>
-            <h1>Адвент-календарь</h1>
-            <p class="subtitle">31 день до Нового года. Открывай окошко каждый день.</p>
-        </header>
+    <header>
+        <h1>Зимний Балаган</h1>
+        <p class="subtitle">Гирлянда с подарками (18 - 31 декабря)</p>
+    </header>
 
-        <div class="calendar-board">
-            <div class="calendar-grid" id="grid">
-                <!-- Генерируется через JS -->
-            </div>
-        </div>
+    <!-- Гирлянда -->
+    <div class="garland-container" id="garland">
+        <!-- Бирки генерируются в JS -->
     </div>
 
     <!-- Модальное окно -->
@@ -161,100 +150,186 @@
         const YEAR = new Date().getFullYear();
         const MONTH = 11; // Декабрь
         
-        // Проверка режима разработчика
         let devMode = localStorage.getItem('devMode') === 'true';
         document.getElementById('dev-toggle').innerText = `[Режим разработчика: ${devMode ? 'Вкл' : 'Выкл'}]`;
 
-        // --- КОНТЕНТ ДЛЯ КАЖДОГО ДНЯ ---
-        // Ты можешь менять ссылки в src="..." и текст по своему усмотрению!
-        const content = {
-            1: { title: "Добро пожаловать", body: "<p>Начинаем обратный отсчет.</p><div class='old-paper'>«Я снова нашел их. На этот раз они оккупировали старую хижину. Мир умирает, но здесь так тепло, что я готов остаться. — Фотограф»</div>" },
-            2: { title: "Аватарка: Элис", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame4.jpg' class='gift-img' alt='Элис'>" },
-            3: { title: "Аватарка: Ниган", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame1.jpg' class='gift-img' alt='Ниган'>" },
-            4: { title: "Трек", body: "<p>Джулс починила радио.</p><audio controls style='width:100%; margin-top:20px;'><source src='assets/audio/we_were_here.mp3' type='audio/mpeg'></audio>" },
-            5: { title: "Записка от Райта", body: "<div class='old-paper'>«Снег — это просто замерзшая вода. Не ешьте желтый снег».</div>" },
-            6: { title: "Аватарка: Марк", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame3.jpg' class='gift-img' alt='Марк'>" },
-            7: { title: "Аватарка: Элеонора", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame2.jpg' class='gift-img' alt='Элеонора'>" },
-            8: { title: "Фото", body: "<p>Стоп-кадр из прошлого.</p><img src='assets/images/frame5.jpg' class='gift-img' alt='Фото'>" },
-            9: { title: "Рецепт", body: "<div class='old-paper'>«Рецепт выжившего: 1 кружка воды, 1 ложка старого какао, щепотка корицы. Запить все это флягой Нигана. Гарантирует сон до весны».</div>" },
-            10: { title: "Записка от Джулс", body: "<div class='old-paper'>«Если замерзнет генератор, мы все замерзнем. Так что берегите его. И себя».</div>" },
-            11: { title: "Аватарка: Сайлас", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame4.jpg' class='gift-img' alt='Сайлас'>" },
-            12: { title: "Аватарка: Джэки", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame2.jpg' class='gift-img' alt='Джэки'>" },
-            13: { title: "Записка от Элис", body: "<div class='old-paper'>«Звезда сделана из консервной банки. Шары — из старых шестеренок. Но это лучшая елка в моей жизни».</div>" },
-            14: { title: "Фото", body: "<p>Еще один кадр.</p><img src='assets/images/frame1.jpg' class='gift-img' alt='Фото'>" },
-            15: { title: "Записка от Куинси", body: "<div class='old-paper'>«Не зажигайте свечу! Вдруг взорвется. Но если что, я рядом».</div>" },
-            16: { title: "Аватарка: Райт", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame3.jpg' class='gift-img' alt='Райт'>" },
-            17: { title: "Аватарка: Фрост", body: "<p>Лучший мальчик.</p><img src='assets/images/frame5.jpg' class='gift-img' alt='Фрост'>" },
-            18: { title: "Тайник", body: "<div class='old-paper'>«Если ты это читаешь, значит, ты выжил. Загляни под елку. Там есть кое-что покрепче какао».</div>" },
-            19: { title: "Фото", body: "<p>Воспоминания.</p><img src='assets/images/frame4.jpg' class='gift-img' alt='Фото'>" },
-            20: { title: "Записка от Марка", body: "<div class='old-paper'>«Я не верю в чудеса. Но я верю в людей, которые пьют со мной из одной фляги».</div>" },
-            21: { title: "Аватарка: Джулс", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame1.jpg' class='gift-img' alt='Джулс'>" },
-            22: { title: "Аватарка: Ниган", body: "<p>Еще одна.</p><img src='assets/images/frame2.jpg' class='gift-img' alt='Ниган'>" },
-            23: { title: "Летний архив", body: "<p>Помнишь, как все начиналось?</p><a href='https://wolfiksasha-bit.github.io/z-a_birthday/' target='_blank' class='btn'>Открыть летний архив</a>" },
-            24: { title: "Сочельник", body: "<p>Сегодня особенный вечер. Все собрались у камина.</p><p style='font-family:Caveat; font-size:1.8rem; color:var(--accent); margin-top:15px;'>«Не выключайте музыку. Еще рано».</p>" },
-            25: { title: "Подарок", body: "<p>Под елкой лежит коробка.</p><div class='old-paper'>«Внутри — вязаные носки. Очень теплые. Отличный обмен на патроны».</div>" },
-            26: { title: "Записка от Элеоноры", body: "<div class='old-paper'>«Я слышу ваши мысли. И они... теплые. С Новым годом».</div>" },
-            27: { title: "Аватарка: Элис", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame3.jpg' class='gift-img' alt='Элис'>" },
-            28: { title: "Аватарка: Марк", body: "<p>Подарочная аватарка.</p><img src='assets/images/frame5.jpg' class='gift-img' alt='Марк'>" },
-            29: { title: "Фото", body: "<p>Почти у цели.</p><img src='assets/images/frame1.jpg' class='gift-img' alt='Фото'>" },
-            30: { title: "Ожидание", body: "<div class='old-paper'>«Завтра Новый год. Мы выжили еще один раз. Это ли не чудо?»</div>" },
-            31: { 
+        // =====================================================================
+        // МАГИЯ ЗДЕСЬ: Просто добавляй объекты в массив. 
+        // Типы: 'text', 'image', 'video', 'audio'
+        // =====================================================================
+        const adventData = [
+            { 
+                day: 18, 
+                title: "Добро пожаловать", 
+                type: "text", 
+                content: "«Я снова нашел их. На этот раз они оккупировали старую хижину. Мир умирает, но здесь так тепло, что я готов остаться. — Фотограф»" 
+            },
+            { 
+                day: 19, 
+                title: "Аватарка", 
+                type: "image", 
+                content: "assets/images/frame1.jpg" // Ссылка на картинку
+            },
+            { 
+                day: 20, 
+                title: "Старая кассета", 
+                type: "video", 
+                content: "https://player.vimeo.com/video/1251049698?title=0&byline=0&portrait=0" // Ссылка на iframe Vimeo
+            },
+            { 
+                day: 21, 
+                title: "Радио", 
+                type: "audio", 
+                content: "assets/audio/we_were_here.mp3" // Ссылка на аудио
+            },
+            { 
+                day: 22, 
+                title: "Фото", 
+                type: "image", 
+                content: "assets/images/frame2.jpg" 
+            },
+            { 
+                day: 23, 
+                title: "Записка", 
+                type: "text", 
+                content: "«Снег — это просто замерзшая вода. Не ешьте желтый снег. — Райт»" 
+            },
+            { 
+                day: 24, 
+                title: "Сочельник", 
+                type: "text", 
+                content: "«Сегодня особенный вечер. Не выключайте музыку. Еще рано»." 
+            },
+            { 
+                day: 25, 
+                title: "Аватарка", 
+                type: "image", 
+                content: "assets/images/frame3.jpg" 
+            },
+            { 
+                day: 26, 
+                title: "Летний архив", 
+                type: "text", 
+                content: "Скучаешь по лету? <br><br> <a href='https://wolfiksasha-bit.github.io/z-a_birthday/' target='_blank' style='color:var(--accent);'>Открыть летний архив</a>" 
+            },
+            { 
+                day: 27, 
+                title: "Фото", 
+                type: "image", 
+                content: "assets/images/frame4.jpg" 
+            },
+            { 
+                day: 28, 
+                title: "Записка", 
+                type: "text", 
+                content: "«Я не верю в чудеса. Но я верю в людей, которые пьют со мной из одной фляги. — Марк»." 
+            },
+            { 
+                day: 29, 
+                title: "Аватарка", 
+                type: "image", 
+                content: "assets/images/frame5.jpg" 
+            },
+            { 
+                day: 30, 
+                title: "Ожидание", 
+                type: "text", 
+                content: "«Завтра Новый год. Мы выжили еще один раз. Это ли не чудо?»" 
+            },
+            { 
+                day: 31, 
                 title: "С Новым Годом!", 
-                body: `
-                    <h3 style='color:var(--accent); margin-bottom:10px;'>Поздравляем!</h3>
-                    <p>Главный подарок.</p>
-                    <div class='video-wrapper' style='margin-top:15px; position:relative; padding-bottom:56.25%; height:0;'>
-                        <iframe src="https://player.vimeo.com/video/1251049698?title=0&byline=0&portrait=0" style='position:absolute;top:0;left:0;width:100%;height:100%;border:none;' allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <p style='margin-top:20px; font-family:Caveat; font-size:1.5rem; color:var(--accent);'>Живите, боритесь и помните: хорошие воспоминания тоже нуждаются в убежище.</p>
-                ` 
+                type: "text", 
+                content: "<h3 style='color:var(--accent);'>Поздравляем!</h3><br>Живите, боритесь и помните: хорошие воспоминания тоже нуждаются в убежище.<br><br><b>Ваш Фотограф.</b>" 
             }
-        };
+        ];
 
-        // --- ГЕНЕРАЦИЯ СЕТКИ ---
-        const grid = document.getElementById('grid');
+        // --- ГЕНЕРАЦИЯ ГИРЛЯНДЫ ---
+        const garland = document.getElementById('garland');
         const today = new Date();
 
-        for (let day = 1; day <= 31; day++) {
-            const box = document.createElement('div');
-            box.className = 'day-box';
-            box.id = `box-${day}`;
-            box.innerHTML = `<span class="day-number">${day}</span>`;
+        adventData.forEach((item, index) => {
+            const tag = document.createElement('div');
+            tag.className = 'tag';
             
-            const targetDate = new Date(YEAR, MONTH, day);
+            // Проверка даты
+            const targetDate = new Date(YEAR, MONTH, item.day);
             const isLocked = (today < targetDate) && !devMode;
             
             if (isLocked) {
-                box.classList.add('locked');
-                box.onclick = () => shakeBox(box);
+                tag.classList.add('locked');
+                tag.onclick = () => shakeTag(tag);
             } else {
-                box.classList.add('unlocked');
-                box.onclick = () => openDay(day, box);
+                tag.classList.add('unlocked');
+                tag.onclick = () => openGift(item, tag);
             }
-            grid.appendChild(box);
-        }
+
+            tag.innerHTML = `
+                <div class="tag-date">${item.day}</div>
+                <div class="tag-title">${isLocked ? 'Закрыто' : item.title}</div>
+            `;
+            
+            // Небольшой рандомный поворот для естественности
+            const randomRotate = (Math.random() * 10 - 5).toFixed(1);
+            tag.style.transform = `rotate(${randomRotate}deg)`;
+
+            garland.appendChild(tag);
+        });
 
         // --- ЛОГИКА ---
-        function shakeBox(box) {
-            box.classList.add('shake');
-            setTimeout(() => box.classList.remove('shake'), 400);
+        function shakeTag(tag) {
+            tag.classList.add('shake');
+            setTimeout(() => tag.classList.remove('shake'), 400);
         }
 
-        function openDay(day, box) {
-            if (box.classList.contains('opened')) {
-                showModal(day);
+        function openGift(item, tag) {
+            if (tag.classList.contains('opened')) {
+                showModal(item);
                 return;
             }
-            box.classList.remove('unlocked');
-            box.classList.add('opened');
-            showModal(day);
+            tag.classList.remove('unlocked');
+            tag.classList.add('opened');
+            tag.style.transform = `rotate(10deg) scale(0.9)`; // Наклоняем, если прочитано
+            showModal(item);
         }
 
-        function showModal(day) {
-            const data = content[day];
-            if (!data) return;
-            document.getElementById('modal-title').innerText = `День ${day}: ${data.title}`;
-            document.getElementById('modal-body').innerHTML = data.body;
+        // --- УМНЫЙ РЕНДЕР МОДАЛЬНОГО ОКНА ---
+        function showModal(item) {
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            
+            title.innerText = `День ${item.day}: ${item.title}`;
+            
+            // Очищаем прошлый контент
+            body.innerHTML = '';
+            
+            // Смотрим, что за тип контента, и строим HTML
+            if (item.type === 'text') {
+                const div = document.createElement('div');
+                div.className = 'content-text';
+                div.innerHTML = item.content;
+                body.appendChild(div);
+            } 
+            else if (item.type === 'image') {
+                const img = document.createElement('img');
+                img.className = 'content-image';
+                img.src = item.content;
+                body.appendChild(img);
+            } 
+            else if (item.type === 'video') {
+                const div = document.createElement('div');
+                div.className = 'content-video';
+                div.innerHTML = `<iframe src="${item.content}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+                body.appendChild(div);
+            } 
+            else if (item.type === 'audio') {
+                const audio = document.createElement('audio');
+                audio.className = 'content-audio';
+                audio.controls = true;
+                audio.innerHTML = `<source src="${item.content}" type="audio/mpeg">`;
+                body.appendChild(audio);
+            }
+
             document.getElementById('modal').classList.add('active');
         }
 
@@ -262,20 +337,21 @@
             const modal = document.getElementById('modal');
             modal.classList.remove('active');
             const audio = modal.querySelector('audio');
-            if (audio) audio.pause();
+            if (audio) audio.pause(); // Останавливаем музыку при закрытии
         }
 
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) closeModal();
         }
 
+        // --- РЕЖИМ РАЗРАБОТЧИКА ---
         function toggleDevMode() {
             let newMode = !(localStorage.getItem('devMode') === 'true');
             localStorage.setItem('devMode', newMode);
             location.reload();
         }
 
-        // Снег
+        // --- СНЕГ ---
         const snowContainer = document.getElementById('snow');
         for (let i = 0; i < 50; i++) {
             let flake = document.createElement('div');
