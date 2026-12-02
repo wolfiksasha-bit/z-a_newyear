@@ -17,8 +17,8 @@
 
         /* Падающий снег (только за окном) */
         .snow-container {
-            position: absolute; top: 15%; left: 6%; width: 33%; height: 45%;
-            pointer-events: none; z-index: 90; overflow: hidden;
+            position: absolute; top: 12%; left: 4%; width: 34%; height: 48%;
+            pointer-events: none; z-index: 5; overflow: hidden;
         }
         .snowflake {
             position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.8;
@@ -33,7 +33,6 @@
             background-size: cover; 
             background-position: center;
             background-repeat: no-repeat;
-            display: flex; justify-content: center; align-items: center;
         }
 
         /* Заголовок */
@@ -42,34 +41,46 @@
             text-shadow: 2px 2px 4px #000; pointer-events: none;
         }
         .title-overlay h1 { font-family: 'Caveat', cursive; font-size: 3.5rem; color: var(--accent); }
+        .title-overlay p { font-size: 1.1rem; text-shadow: 1px 1px 3px #000; }
 
-        /* Хотспоты (Кликабельные зоны) */
+        /* Хотспоты (Кликабельные зоны с точками) */
         .hotspot {
             position: absolute; cursor: pointer; z-index: 20;
-            border: 2px solid transparent; transition: all 0.3s;
             display: flex; justify-content: center; align-items: center;
-            border-radius: 10px;
-        }
-        .hotspot:hover {
-            border: 2px solid var(--accent); 
-            background: rgba(217, 119, 54, 0.15);
-            box-shadow: inset 0 0 20px rgba(217, 119, 54, 0.4), 0 0 15px rgba(217, 119, 54, 0.3);
         }
         
+        /* Пульсирующая точка по центру зоны */
+        .hotspot::after {
+            content: ''; display: block;
+            width: 12px; height: 12px; background: var(--accent);
+            border-radius: 50%; box-shadow: 0 0 15px 5px rgba(217, 119, 54, 0.6);
+            animation: pulse 2s infinite; transition: 0.3s;
+        }
+        .hotspot:hover::after { transform: scale(1.5); background: #fff; box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.8); }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
         /* Подсказки при наведении */
         .hotspot span {
-            background: rgba(0,0,0,0.85); color: #fff; padding: 6px 12px;
+            position: absolute; bottom: 20px; background: rgba(0,0,0,0.85); color: #fff; padding: 6px 12px;
             border-radius: 20px; font-size: 0.9rem; opacity: 0; transition: 0.3s;
-            pointer-events: none; border: 1px solid var(--accent);
+            pointer-events: none; border: 1px solid var(--accent); white-space: nowrap;
         }
-        .hotspot:hover span { opacity: 1; transform: translateY(-10px); }
+        .hotspot:hover span { opacity: 1; transform: translateY(-5px); }
 
-        /* Координаты под твою картинку (в процентах) */
-        #spot-window { top: 12%; left: 4%; width: 34%; height: 48%; }
-        #spot-tree   { top: 8%; left: 43%; width: 32%; height: 78%; }
-        #spot-tv     { top: 15%; right: 2%; width: 22%; height: 30%; }
-        #spot-radio  { top: 62%; left: 8%; width: 16%; height: 16%; }
-        #spot-bear   { top: 80%; left: 65%; width: 6%; height: 12%; } /* Сюрприз - мишка! */
+        /* Координаты (настроены под твою картинку) */
+        #spot-window  { top: 20%; left: 15%; width: 20%; height: 25%; }
+        #spot-tree    { top: 25%; left: 50%; width: 20%; height: 40%; }
+        #spot-tv      { top: 25%; right: 8%; width: 15%; height: 15%; }
+        #spot-radio   { top: 62%; left: 10%; width: 10%; height: 10%; }
+        #spot-bear    { top: 78%; left: 65%; width: 8%; height: 10%; }
+        #spot-book    { bottom: 10%; right: 10%; width: 15%; height: 15%; } /* Книга на столе */
+        #spot-stocking { top: 45%; right: 2%; width: 8%; height: 15%; }   /* Носок на стене */
+        #spot-photos  { top: 25%; left: 38%; width: 6%; height: 10%; }    /* Фото на стене */
 
         /* Модальные окна */
         .modal {
@@ -80,7 +91,7 @@
         .modal.active { display: flex; }
         .modal-content {
             background: #1a1817; border: 2px solid var(--accent); border-radius: 8px;
-            padding: 30px; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;
+            padding: 30px; max-width: 700px; width: 90%; max-height: 90vh; overflow-y: auto;
             position: relative; box-shadow: 0 0 50px rgba(0,0,0,0.8);
         }
         .close-btn {
@@ -93,19 +104,35 @@
         /* Контент внутри окон */
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        audio { width: 100%; margin-top: 20px; filter: sepia(50%) contrast(120%); }
+        
+        .text-content { font-size: 1.1rem; line-height: 1.6; text-align: justify; color: #ccc; }
 
         /* Снеговик (Мини-игра) */
-        .snowman-game { display: flex; flex-direction: column; align-items: center; }
-        .snow-piles { display: flex; gap: 20px; margin: 20px 0; }
+        .snowman-game { display: flex; flex-direction: column; align-items: center; position: relative; min-height: 250px;}
+        .snow-piles { display: flex; gap: 20px; margin-top: 20px; z-index: 2;}
         .pile {
-            width: 100px; height: 100px; background: #fff; border-radius: 50% 50% 10% 10%;
+            width: 80px; height: 80px; background: #fff; border-radius: 50% 50% 10% 10%;
             cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center;
-            font-size: 2.5rem; color: #333; box-shadow: inset 0 -15px 20px rgba(0,0,0,0.2);
+            font-size: 2rem; color: #333; box-shadow: inset 0 -15px 20px rgba(0,0,0,0.2);
+            position: relative;
         }
         .pile:hover { transform: scale(1.1); }
-        .pile.found { background: #666; cursor: default; color: #999; box-shadow: none; }
-        .snowman-display { font-size: 6rem; margin-top: 20px; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+        .pile.found { background: #555; cursor: default; color: transparent; box-shadow: none; }
+        
+        .snowman-build-area { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity 0.5s;}
+        .snowman-build-area.show { opacity: 1; }
+        
+        .snow-part { width: 60px; height: 60px; background: #fff; border-radius: 50%; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1); margin-bottom: -15px; animation: dropIn 0.5s ease-out forwards; }
+        .snow-part:nth-child(1) { width: 100px; height: 100px; } /* Низ */
+        .snow-part:nth-child(2) { width: 80px; height: 80px; }  /* Середина */
+        .snow-part.head { width: 60px; height: 60px; background: #fff; position: relative;}
+        .snow-part.head::before { content: '🥕'; position: absolute; left: -15px; top: 20px; font-size: 1.2rem; transform: rotate(45deg); }
+        .snow-part.head::after { content: '⚫ ⚫'; position: absolute; left: 12px; top: 15px; font-size: 0.8rem; letter-spacing: 5px; }
+        
+        @keyframes dropIn {
+            0% { transform: translateY(-50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
 
         /* Поздравления (Елка) */
         .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
@@ -119,13 +146,26 @@
         .card:hover { transform: rotate(0) scale(1.05); background: #fff; }
         .card-text { display: none; margin-top: 10px; font-size: 1.1rem; font-family: 'Courier Prime', monospace; text-align: left; border-top: 1px dashed #ccc; padding-top: 10px; }
         .card.open .card-text { display: block; }
-        .card-title { font-weight: bold; font-size: 1.6rem; }
+
+        /* Индикатор радио */
+        #radio-indicator {
+            position: fixed; bottom: 20px; left: 20px; background: rgba(0,0,0,0.8);
+            border: 1px solid var(--accent); padding: 10px 15px; border-radius: 30px;
+            display: none; align-items: center; gap: 10px; z-index: 1000; font-size: 0.9rem;
+            cursor: pointer; animation: slideUp 0.3s ease-out;
+        }
+        #radio-indicator.active { display: flex; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         
-        /* Мобильная адаптация */
+        .equalizer { display: flex; gap: 2px; height: 15px; align-items: flex-end; }
+        .bar { width: 3px; background: var(--accent); animation: eq 1s infinite alternate; }
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes eq { from { height: 5px; } to { height: 15px; } }
+
         @media (max-width: 768px) {
-            #room { background-size: cover; } /* На телефоне картинка может обрезаться, это нормально */
             .title-overlay h1 { font-size: 2.5rem; }
-            .hotspot span { display: none; } /* Скрываем подсказки, чтобы не мешали */
+            .hotspot span { display: none; }
         }
     </style>
 </head>
@@ -134,63 +174,52 @@
     <!-- Снег за окном -->
     <div class="snow-container" id="snow"></div>
 
+    <!-- Индикатор радио -->
+    <div id="radio-indicator" onclick="toggleRadio()">
+        <div class="equalizer"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+        <span>Радио играет (нажми, чтобы выключить)</span>
+    </div>
+    <!-- Скрытый аудиоплеер -->
+    <audio id="bg-radio" loop>
+        <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- Игровая комната -->
     <div id="room">
         <div class="title-overlay">
             <h1>Зимний Балаган</h1>
-            <p>Нажми на объекты, чтобы исследовать</p>
+            <p>Исследуй комнату (наведи на светящиеся точки)</p>
         </div>
 
         <!-- Хотспоты -->
-        <div class="hotspot" id="spot-window" onclick="openModal('modal-window')">
-            <span>Выглянуть в окно</span>
-        </div>
-        <div class="hotspot" id="spot-tree" onclick="openModal('modal-tree')">
-            <span>Рассмотреть ёлку</span>
-        </div>
-        <div class="hotspot" id="spot-tv" onclick="openModal('modal-tv')">
-            <span>Включить телевизор</span>
-        </div>
-        <div class="hotspot" id="spot-radio" onclick="openModal('modal-radio')">
-            <span>Настроить радио</span>
-        </div>
-        <div class="hotspot" id="spot-bear" onclick="openModal('modal-bear')">
-            <span>Потрепать мишку</span>
-        </div>
+        <div class="hotspot" id="spot-window" onclick="openModal('modal-window')"><span>Снежная битва</span></div>
+        <div class="hotspot" id="spot-tree" onclick="openModal('modal-tree')"><span>Ёлка</span></div>
+        <div class="hotspot" id="spot-tv" onclick="openModal('modal-tv')"><span>Телевизор</span></div>
+        <div class="hotspot" id="spot-radio" onclick="toggleRadio()"><span>Включить радио</span></div>
+        <div class="hotspot" id="spot-bear" onclick="openModal('modal-bear')"><span>Мишка</span></div>
+        <div class="hotspot" id="spot-book" onclick="openModal('modal-book')"><span>Записи на столе</span></div>
+        <div class="hotspot" id="spot-stocking" onclick="openModal('modal-stocking')"><span>Носок</span></div>
+        <div class="hotspot" id="spot-photos" onclick="openModal('modal-photos')"><span>Фотографии</span></div>
     </div>
 
     <!-- МОДАЛЬНЫЕ ОКНА -->
 
-    <!-- Окно: Телевизор -->
+    <!-- Телевизор -->
     <div class="modal" id="modal-tv">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-tv')">&times;</span>
             <h2>Старая кассета</h2>
-            <p style="text-align:center; margin-bottom:15px; color:#888;">Кажется, это запись с прошлого праздника...</p>
             <div class="video-wrapper">
                 <iframe src="https://player.vimeo.com/video/1251049698?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- Окно: Радио -->
-    <div class="modal" id="modal-radio">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-radio')">&times;</span>
-            <h2>Радиоузел</h2>
-            <p style="text-align:center; margin-bottom:15px; color:#888;">Сквозь помехи пробивается знакомая мелодия.</p>
-            <audio controls>
-                <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
-            </audio>
-        </div>
-    </div>
-
-    <!-- Окно: Елка -->
+    <!-- Елка -->
     <div class="modal" id="modal-tree">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-tree')">&times;</span>
             <h2>Самодельные игрушки</h2>
-            <p style="text-align:center; margin-bottom:15px; color:#888;">Нажми на открытку, чтобы прочитать послание.</p>
             <div class="cards-grid">
                 <div class="card" onclick="this.classList.toggle('open')">
                     <div class="card-title">Записка</div>
@@ -202,43 +231,42 @@
                 </div>
                 <div class="card" onclick="this.classList.toggle('open')">
                     <div class="card-title">Шестеренка</div>
-                    <div class="card-text">«Если замерзнет генератор, мы все замерзнем. Так что берегите его. И себя. Джулс».</div>
+                    <div class="card-text">«Если замерзнет генератор, мы все замерзнем. Джулс».</div>
                 </div>
                 <div class="card" onclick="this.classList.toggle('open')">
                     <div class="card-title">Перо</div>
-                    <div class="card-text">«Самый лучший трюк на этот Новый год — остаться в живых. У меня пока получается! Сайлас».</div>
-                </div>
-                <div class="card" onclick="this.classList.toggle('open')">
-                    <div class="card-title">Металлическое сердце</div>
-                    <div class="card-text">«Спасибо за этот год. Я слышу ваши мысли, и они... теплые. С Новым годом. — Элеонора».</div>
-                </div>
-                <div class="card" onclick="this.classList.toggle('open')">
-                    <div class="card-title">Плюшевый мишка</div>
-                    <div class="card-text">«Не все потеряно, если мы все еще вместе. С праздником. — Элис».</div>
+                    <div class="card-text">«Лучший трюк — остаться в живых. У меня пока получается! Сайлас».</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Окно: Окно (Снеговик) -->
+    <!-- Окно (Снеговик) -->
     <div class="modal" id="modal-window">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-window')">&times;</span>
             <h2>Снежная битва</h2>
+            <p style="text-align:center; margin-bottom:20px; color:#888;">Собери снеговика! Найди 3 детали в сугробах.</p>
+            
             <div class="snowman-game">
-                <p style="text-align:center; margin-bottom:10px;">Собери снеговика! Найди 3 детали в сугробах.</p>
-                <div class="snow-piles">
-                    <div class="pile" onclick="findPart(this, 1)">?</div>
-                    <div class="pile" onclick="findPart(this, 2)">?</div>
-                    <div class="pile" onclick="findPart(this, 3)">?</div>
+                <!-- Место, где собирается снеговик -->
+                <div class="snowman-build-area" id="build-area">
+                    <div class="snow-part" id="part-bottom" style="display:none;"></div>
+                    <div class="snow-part" id="part-middle" style="display:none;"></div>
+                    <div class="snow-part head" id="part-head" style="display:none;"></div>
                 </div>
-                <div class="snowman-display" id="snowman-result">❄️❄️❄️</div>
-                <p id="game-status" style="margin-top:15px; color:var(--accent); font-weight:bold; text-align:center;"></p>
+
+                <!-- Сугробы -->
+                <div class="snow-piles" id="piles-container">
+                    <div class="pile" onclick="findPart(1)">?</div>
+                    <div class="pile" onclick="findPart(2)">?</div>
+                    <div class="pile" onclick="findPart(3)">?</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Окно: Мишка (Пасхалка) -->
+    <!-- Мишка (Пасхалка) -->
     <div class="modal" id="modal-bear">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bear')">&times;</span>
@@ -246,9 +274,47 @@
             <p style="text-align:center; margin-top:20px; font-family:'Caveat'; font-size:1.8rem; color:#d4d0c8;">
                 «Тот самый мишка. Кажется, он пережил еще один год. И все еще охраняет подарки».
             </p>
-            <p style="text-align:center; margin-top:10px; color:#888;">Вспомнилось прошлое лето?</p>
             <div style="text-align: center; margin-top: 20px;">
                 <a href="https://wolfiksasha-bit.github.io/z-a_birthday/" target="_blank" class="btn" style="display:inline-block; padding: 10px 20px; border: 2px solid var(--accent); color: var(--accent); text-decoration: none; border-radius: 5px;">Вернуться в летний архив</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Книга (Записка фотографа) -->
+    <div class="modal" id="modal-book">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-book')">&times;</span>
+            <h2>Записи фотографа</h2>
+            <div class="text-content">
+                <p>«Дневник, запись от 24 декабря.</p>
+                <p>Я снова нашел их. На этот раз они оккупировали старую хижину на краю леса. Каким-то образом им удалось найти настоящую елку, гирлянды и даже работающий телевизор.</p>
+                <p>Вчера Ниган пытался научить Фроста играть в снежки. Собака просто съела снежок и легла спать на подарки. Джулс весь вечер чинила радио, а Элеонора просто сидела у окна и улыбалась. Она сказала, что "слышит, как падает снег".</p>
+                <p>Это странно. Мир за окном все еще умирает. Но здесь... здесь так тепло, что я, кажется, готов остаться на праздники».</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Носок -->
+    <div class="modal" id="modal-stocking">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-stocking')">&times;</span>
+            <h2>Праздничный носок</h2>
+            <div class="text-content" style="text-align: center;">
+                <p>Внутри носка лежит записка:</p>
+                <p style="font-family:'Caveat'; font-size:1.8rem; color:var(--accent); margin-top: 15px;">«Если ты это читаешь, значит, ты выжил. Загляни под елку. Там есть кое-что покрепче какао».</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Фотографии -->
+    <div class="modal" id="modal-photos">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-photos')">&times;</span>
+            <h2>Фотографии на стене</h2>
+            <div class="text-content" style="text-align: center;">
+                <p>Прибитые гвоздями к стене, висят старые снимки.</p>
+                <p>На одном из них — группа людей в заснеженном лесу. Они смеются. На другом — кто-то пытается нарядить сухое дерево гильзами от патронов.</p>
+                <p style="margin-top: 15px; font-style: italic; color: #888;">«Наши лучшие дни. Даже если они пахнут порохом и снегом».</p>
             </div>
         </div>
     </div>
@@ -272,38 +338,61 @@
         }
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
-            if(id === 'modal-radio') {
-                const audio = document.querySelector('audio');
-                if(audio) audio.pause();
-            }
         }
         // Закрытие по клику вне окна
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
                 event.target.classList.remove('active');
-                const audio = document.querySelector('audio');
-                if(audio) audio.pause();
             }
         }
 
-        // --- 3. Мини-игра со снеговиком ---
-        let partsFound = 0;
-        function findPart(element, partNumber) {
-            if (element.classList.contains('found')) return;
+        // --- 3. Радио (без окон) ---
+        const radioAudio = document.getElementById('bg-radio');
+        const radioIndicator = document.getElementById('radio-indicator');
 
-            element.classList.add('found');
-            element.innerHTML = '✔️';
+        function toggleRadio() {
+            if (radioAudio.paused) {
+                radioAudio.play();
+                radioIndicator.classList.add('active');
+            } else {
+                radioAudio.pause();
+                radioIndicator.classList.remove('active');
+            }
+        }
+
+        // --- 4. Мини-игра со снеговиком (с анимацией) ---
+        let partsFound = 0;
+        const buildArea = document.getElementById('build-area');
+        
+        function findPart(partNumber) {
+            // Находим нажатый сугроб по индексу
+            const piles = document.querySelectorAll('.pile');
+            const clickedPile = piles[partNumber - 1];
+            
+            if (clickedPile.classList.contains('found')) return;
+
+            clickedPile.classList.add('found');
+            clickedPile.innerHTML = '✔️';
             partsFound++;
 
-            let display = document.getElementById('snowman-result');
-            
-            // Анимация сборки
-            if (partsFound === 1) display.innerHTML = '⚪';
-            if (partsFound === 2) display.innerHTML = '☃️';
+            // Показываем зону сборки
+            if (partsFound === 1) {
+                buildArea.classList.add('show');
+                document.getElementById('part-bottom').style.display = 'block';
+                // Прячем сугробы, чтобы не мешали
+                document.getElementById('piles-container').style.marginTop = '150px';
+            }
+            if (partsFound === 2) {
+                document.getElementById('part-middle').style.display = 'block';
+            }
             if (partsFound === 3) {
-                display.innerHTML = '⛄';
-                document.getElementById('game-status').innerHTML = 'Снеговик собран! Ниган в восторге.';
-                // Тут можно добавить логику добавления картинки в галерею, если захочешь
+                document.getElementById('part-head').style.display = 'block';
+                document.getElementById('piles-container').style.display = 'none';
+                // Добавляем текст успеха
+                const successMsg = document.createElement('p');
+                successMsg.style.cssText = 'color:var(--accent); font-weight:bold; text-align:center; margin-top:20px; font-size:1.2rem;';
+                successMsg.innerHTML = 'Ниган гордится тобой. Снеговик готов!';
+                document.querySelector('.snowman-game').appendChild(successMsg);
             }
         }
     </script>
