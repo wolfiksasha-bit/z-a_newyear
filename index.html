@@ -149,10 +149,12 @@
 
         /* Секретная кнопка для тестов */
         #dev-toggle {
-            position: fixed; bottom: 10px; right: 10px; font-size: 0.7rem;
-            color: #333; cursor: pointer; background: transparent; border: none;
+            position: fixed; bottom: 10px; right: 10px; font-size: 0.8rem;
+            color: #555; cursor: pointer; background: transparent; border: 1px solid #333;
+            padding: 5px 10px; border-radius: 5px; transition: 0.3s;
+            z-index: 1000;
         }
-        #dev-toggle:hover { color: #666; }
+        #dev-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
     </style>
 </head>
@@ -182,10 +184,15 @@
 
     <script>
         // --- НАСТРОЙКИ ---
-        // Год и месяц (11 = Декабрь, так как месяцы в JS с 0)
         const YEAR = new Date().getFullYear();
-        const MONTH = 11; // Декабрь
-        let devMode = false; // Если true, все окошки открываются
+        const MONTH = 11; // Декабрь (месяцы в JS с 0)
+        
+        // 1. Проверяем сохраненный режим ДО генерации сетки
+        let devMode = localStorage.getItem('devMode') === 'true';
+        
+        // Обновляем текст на кнопке
+        const devBtn = document.getElementById('dev-toggle');
+        devBtn.innerText = `[Режим разработчика: ${devMode ? 'Вкл' : 'Выкл'}]`;
 
         // Контент для каждого дня (с 15 по 26 декабря)
         const content = {
@@ -203,7 +210,7 @@
             26: { title: "Эпилог", body: "<p>Праздник закончился. Но история продолжается.</p><p style='font-size: 0.9rem; color: #888; margin-top: 20px;'>До встречи в следующем году.</p>" }
         };
 
-        // Генерация сетки
+        // 2. Генерация сетки
         const grid = document.getElementById('grid');
         const today = new Date();
         
@@ -213,11 +220,9 @@
             box.id = `box-${day}`;
             box.innerHTML = `<span class="day-number">${day}</span>`;
             
-            // Проверка даты
-            // (Месяц в JS начинается с 0, поэтому 11 = Декабрь)
             const targetDate = new Date(YEAR, MONTH, day);
             
-            // Если сегодня меньше целевой даты, окошко закрыто
+            // Если сегодня меньше целевой даты и devMode выключен, окошко закрыто
             const isLocked = (today < targetDate) && !devMode;
             
             if (isLocked) {
@@ -239,17 +244,13 @@
 
         // --- Открытие окошка ---
         function openDay(day, box) {
-            // Если уже открыто, не делаем ничего (или можно открыть модалку снова)
             if (box.classList.contains('opened')) {
                 showModal(day);
                 return;
             }
 
-            // Помечаем как открытое
             box.classList.remove('unlocked');
             box.classList.add('opened');
-            
-            // Показываем модалку
             showModal(day);
         }
 
@@ -263,12 +264,6 @@
             
             const modal = document.getElementById('modal');
             modal.classList.add('active');
-            
-            // Пауза аудио при закрытии
-            const audio = modal.querySelector('audio');
-            if (audio) {
-                // Если захотим, можно автоматически включать
-            }
         }
 
         function closeModal() {
@@ -285,22 +280,15 @@
             }
         }
 
-        // --- Режим разработчика (для проверки) ---
+        // --- Режим разработчика ---
         function toggleDevMode() {
-            devMode = !devMode;
-            document.getElementById('dev-toggle').innerText = `[Режим разработчика: ${devMode ? 'Вкл' : 'Выкл'}]`;
-            
-            // Перезагружаем страницу, чтобы применить изменения
+            // Инвертируем текущее состояние
+            let newMode = !(localStorage.getItem('devMode') === 'true');
+            // Сохраняем в память браузера
+            localStorage.setItem('devMode', newMode);
+            // Перезагружаем страницу
             location.reload();
         }
-
-        // Чтобы devMode сохранялся при перезагрузке (для удобства)
-        if (localStorage.getItem('devMode') === 'true') {
-            devMode = true;
-            document.getElementById('dev-toggle').innerText = '[Режим разработчика: Вкл]';
-        }
-        localStorage.setItem('devMode', devMode);
-
     </script>
 </body>
 </html>
