@@ -82,33 +82,25 @@
         .hotspot:hover span { opacity: 1; bottom: -35px; }
 
         /* --- КООРДИНАТЫ ЗОН --- */
-        /* Окно */
         #spot-window { top: 15%; left: 5%; width: 30%; height: 45%; }
-        /* Телевизор */
         #spot-tv { top: 20%; right: 5%; width: 22%; height: 28%; }
-        /* Шкаф под теликом */
         #spot-cabinet { top: 52%; right: 5%; width: 22%; height: 25%; }
-        /* Книга/блокнот на столе */
         #spot-book { bottom: 5%; right: 5%; width: 20%; height: 20%; }
-        /* Фотографии на стене */
         #spot-photos { top: 25%; left: 42%; width: 10%; height: 15%; }
-        /* Носок */
         #spot-stocking { top: 45%; right: 2%; width: 10%; height: 18%; }
-        /* Мишка */
         #spot-bear { bottom: 15%; left: 62%; width: 10%; height: 15%; }
         
-        /* Игрушки на елке (5 штук) */
-        #spot-ornament-1 { top: 20%; left: 55%; width: 5%; height: 8%; } /* Звезда */
-        #spot-ornament-2 { top: 35%; left: 48%; width: 6%; height: 8%; } /* Шар слева */
-        #spot-ornament-3 { top: 45%; left: 62%; width: 6%; height: 8%; } /* Шар справа */
-        #spot-ornament-4 { top: 60%; left: 52%; width: 5%; height: 8%; } /* Свеча */
-        #spot-ornament-5 { top: 70%; left: 65%; width: 5%; height: 8%; } /* Фигурка */
+        /* Игрушки на елке */
+        #spot-ornament-1 { top: 20%; left: 55%; width: 5%; height: 8%; }
+        #spot-ornament-2 { top: 35%; left: 48%; width: 6%; height: 8%; }
+        #spot-ornament-3 { top: 45%; left: 62%; width: 6%; height: 8%; }
+        #spot-ornament-4 { top: 60%; left: 52%; width: 5%; height: 8%; }
+        #spot-ornament-5 { top: 70%; left: 65%; width: 5%; height: 8%; }
 
-        /* Подарки (3 штуки) */
+        /* Подарки */
         #spot-gift-1 { bottom: 5%; left: 45%; width: 8%; height: 10%; }
         #spot-gift-2 { bottom: 5%; left: 55%; width: 8%; height: 10%; }
         #spot-gift-3 { bottom: 8%; left: 75%; width: 10%; height: 12%; }
-
 
         /* --- МОДАЛЬНЫЕ ОКНА --- */
         .modal {
@@ -274,7 +266,7 @@
         </div>
     </div>
 
-    <!-- Фото на стене (Ссылка на летний архив) -->
+    <!-- Фото на стене -->
     <div class="modal" id="modal-photos">
         <div class="modal-content" style="text-align: center;">
             <span class="close-btn" onclick="closeModal('modal-photos')">&times;</span>
@@ -313,7 +305,6 @@
     <div class="modal" id="modal-gift1"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-gift1')">&times;</span><h2>Подарок</h2><div class="old-paper">«Внутри — вязаные носки. Очень теплые. Отличный обмен на патроны».</div></div></div>
     <div class="modal" id="modal-gift2"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-gift2')">&times;</span><h2>Подарок</h2><div class="old-paper">«Коробка конфет. Срок годности истек 4 года назад. Но мы все равно их съедим».</div></div></div>
     <div class="modal" id="modal-gift3"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-gift3')">&times;</span><h2>Большой подарок</h2><div class="old-paper">«Внутри — новая бейсбольная бита. Ниган будет счастлив. Надеюсь, он не будет использовать ее на нас».</div></div></div>
-
 
     <script>
         // --- Снег за окном ---
