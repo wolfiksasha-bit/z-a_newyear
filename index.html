@@ -15,52 +15,61 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { background: var(--bg); color: var(--text); font-family: 'Courier Prime', monospace; overflow: hidden; height: 100vh; }
 
-        /* Падающий снег (CSS) */
-        .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+        /* Падающий снег (только за окном) */
+        .snow-container {
+            position: absolute; top: 15%; left: 6%; width: 33%; height: 45%;
+            pointer-events: none; z-index: 90; overflow: hidden;
+        }
         .snowflake {
-            position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.7;
+            position: absolute; top: -10px; background: white; border-radius: 50%; opacity: 0.8;
             animation: fall linear infinite;
         }
-        @keyframes fall { to { transform: translateY(100vh); } }
+        @keyframes fall { to { transform: translateY(100%); } }
 
         /* Игровая сцена (Комната) */
         #room {
             position: relative; width: 100vw; height: 100vh;
-            background-image: url('assets/images/room_bg.jpg'); /* ТВОЙ ФОН */
-            background-size: cover; background-position: center;
+            background-image: url('winter_room.jpg'); /* Имя твоей картинки */
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
             display: flex; justify-content: center; align-items: center;
         }
 
         /* Заголовок */
         .title-overlay {
             position: absolute; top: 20px; left: 20px; z-index: 10;
-            text-shadow: 2px 2px 4px #000;
+            text-shadow: 2px 2px 4px #000; pointer-events: none;
         }
-        .title-overlay h1 { font-family: 'Caveat', cursive; font-size: 3rem; color: var(--accent); }
+        .title-overlay h1 { font-family: 'Caveat', cursive; font-size: 3.5rem; color: var(--accent); }
 
         /* Хотспоты (Кликабельные зоны) */
         .hotspot {
             position: absolute; cursor: pointer; z-index: 20;
             border: 2px solid transparent; transition: all 0.3s;
             display: flex; justify-content: center; align-items: center;
-            background: rgba(255, 255, 255, 0); border-radius: 10px;
-            box-shadow: 0 0 0 rgba(217,119,54,0);
+            border-radius: 10px;
         }
         .hotspot:hover {
-            border: 2px solid var(--accent); background: rgba(217, 119, 54, 0.1);
-            box-shadow: 0 0 20px rgba(217, 119, 54, 0.5);
+            border: 2px solid var(--accent); 
+            background: rgba(217, 119, 54, 0.15);
+            box-shadow: inset 0 0 20px rgba(217, 119, 54, 0.4), 0 0 15px rgba(217, 119, 54, 0.3);
         }
+        
+        /* Подсказки при наведении */
         .hotspot span {
-            background: rgba(0,0,0,0.8); color: #fff; padding: 5px 10px;
-            border-radius: 20px; font-size: 0.8rem; opacity: 0; transition: 0.3s;
+            background: rgba(0,0,0,0.85); color: #fff; padding: 6px 12px;
+            border-radius: 20px; font-size: 0.9rem; opacity: 0; transition: 0.3s;
+            pointer-events: none; border: 1px solid var(--accent);
         }
-        .hotspot:hover span { opacity: 1; }
+        .hotspot:hover span { opacity: 1; transform: translateY(-10px); }
 
-        /* Примерные координаты (тебе нужно будет подогнать под свою картинку) */
-        #spot-window { top: 20%; left: 10%; width: 25%; height: 40%; }
-        #spot-tree   { bottom: 10%; right: 25%; width: 30%; height: 60%; }
-        #spot-tv     { top: 25%; right: 10%; width: 20%; height: 25%; }
-        #spot-radio  { bottom: 10%; left: 10%; width: 15%; height: 15%; }
+        /* Координаты под твою картинку (в процентах) */
+        #spot-window { top: 12%; left: 4%; width: 34%; height: 48%; }
+        #spot-tree   { top: 8%; left: 43%; width: 32%; height: 78%; }
+        #spot-tv     { top: 15%; right: 2%; width: 22%; height: 30%; }
+        #spot-radio  { top: 62%; left: 8%; width: 16%; height: 16%; }
+        #spot-bear   { top: 80%; left: 65%; width: 6%; height: 12%; } /* Сюрприз - мишка! */
 
         /* Модальные окна */
         .modal {
@@ -84,20 +93,19 @@
         /* Контент внутри окон */
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        
         audio { width: 100%; margin-top: 20px; filter: sepia(50%) contrast(120%); }
 
         /* Снеговик (Мини-игра) */
         .snowman-game { display: flex; flex-direction: column; align-items: center; }
         .snow-piles { display: flex; gap: 20px; margin: 20px 0; }
         .pile {
-            width: 80px; height: 80px; background: #fff; border-radius: 50% 50% 10% 10%;
+            width: 100px; height: 100px; background: #fff; border-radius: 50% 50% 10% 10%;
             cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center;
-            font-size: 2rem; color: #333; box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2);
+            font-size: 2.5rem; color: #333; box-shadow: inset 0 -15px 20px rgba(0,0,0,0.2);
         }
         .pile:hover { transform: scale(1.1); }
         .pile.found { background: #666; cursor: default; color: #999; box-shadow: none; }
-        .snowman-display { font-size: 5rem; margin-top: 20px; }
+        .snowman-display { font-size: 6rem; margin-top: 20px; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
 
         /* Поздравления (Елка) */
         .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
@@ -112,66 +120,76 @@
         .card-text { display: none; margin-top: 10px; font-size: 1.1rem; font-family: 'Courier Prime', monospace; text-align: left; border-top: 1px dashed #ccc; padding-top: 10px; }
         .card.open .card-text { display: block; }
         .card-title { font-weight: bold; font-size: 1.6rem; }
-
+        
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            #room { background-size: cover; } /* На телефоне картинка может обрезаться, это нормально */
+            .title-overlay h1 { font-size: 2.5rem; }
+            .hotspot span { display: none; } /* Скрываем подсказки, чтобы не мешали */
+        }
     </style>
 </head>
 <body>
 
-    <!-- Падающий снег -->
-    <div class="snow" id="snow"></div>
+    <!-- Снег за окном -->
+    <div class="snow-container" id="snow"></div>
 
     <!-- Игровая комната -->
     <div id="room">
         <div class="title-overlay">
-            <h1>Снежный Балаган</h1>
-            <p>Нажми на объекты, чтобы взаимодействовать</p>
+            <h1>Зимний Балаган</h1>
+            <p>Нажми на объекты, чтобы исследовать</p>
         </div>
 
         <!-- Хотспоты -->
         <div class="hotspot" id="spot-window" onclick="openModal('modal-window')">
-            <span>Выйти на улицу</span>
+            <span>Выглянуть в окно</span>
         </div>
         <div class="hotspot" id="spot-tree" onclick="openModal('modal-tree')">
-            <span>Елка</span>
+            <span>Рассмотреть ёлку</span>
         </div>
         <div class="hotspot" id="spot-tv" onclick="openModal('modal-tv')">
-            <span>Телевизор</span>
+            <span>Включить телевизор</span>
         </div>
         <div class="hotspot" id="spot-radio" onclick="openModal('modal-radio')">
-            <span>Радиоприёмник</span>
+            <span>Настроить радио</span>
+        </div>
+        <div class="hotspot" id="spot-bear" onclick="openModal('modal-bear')">
+            <span>Потрепать мишку</span>
         </div>
     </div>
 
     <!-- МОДАЛЬНЫЕ ОКНА -->
 
-    <!-- Окно: Телевизор (Видео) -->
+    <!-- Окно: Телевизор -->
     <div class="modal" id="modal-tv">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-tv')">&times;</span>
-            <h2>Новогоднее обращение</h2>
+            <h2>Старая кассета</h2>
+            <p style="text-align:center; margin-bottom:15px; color:#888;">Кажется, это запись с прошлого праздника...</p>
             <div class="video-wrapper">
                 <iframe src="https://player.vimeo.com/video/1251049698?title=0&byline=0&portrait=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- Окно: Радио (Музыка) -->
+    <!-- Окно: Радио -->
     <div class="modal" id="modal-radio">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-radio')">&times;</span>
-            <h2>Радиоузел Острова</h2>
-            <p style="text-align:center; margin-bottom:15px;">Поймана волна. Кажется, кто-то украл ложку и поет об этом.</p>
+            <h2>Радиоузел</h2>
+            <p style="text-align:center; margin-bottom:15px; color:#888;">Сквозь помехи пробивается знакомая мелодия.</p>
             <audio controls>
                 <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
             </audio>
         </div>
     </div>
 
-    <!-- Окно: Елка (Поздравления) -->
+    <!-- Окно: Елка -->
     <div class="modal" id="modal-tree">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-tree')">&times;</span>
-            <h2>Игрушки на ёлке</h2>
+            <h2>Самодельные игрушки</h2>
             <p style="text-align:center; margin-bottom:15px; color:#888;">Нажми на открытку, чтобы прочитать послание.</p>
             <div class="cards-grid">
                 <div class="card" onclick="this.classList.toggle('open')">
@@ -190,11 +208,19 @@
                     <div class="card-title">Перо</div>
                     <div class="card-text">«Самый лучший трюк на этот Новый год — остаться в живых. У меня пока получается! Сайлас».</div>
                 </div>
+                <div class="card" onclick="this.classList.toggle('open')">
+                    <div class="card-title">Металлическое сердце</div>
+                    <div class="card-text">«Спасибо за этот год. Я слышу ваши мысли, и они... теплые. С Новым годом. — Элеонора».</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('open')">
+                    <div class="card-title">Плюшевый мишка</div>
+                    <div class="card-text">«Не все потеряно, если мы все еще вместе. С праздником. — Элис».</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Окно: Окно (Снеговик / Мини-игра) -->
+    <!-- Окно: Окно (Снеговик) -->
     <div class="modal" id="modal-window">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-window')">&times;</span>
@@ -202,9 +228,9 @@
             <div class="snowman-game">
                 <p style="text-align:center; margin-bottom:10px;">Собери снеговика! Найди 3 детали в сугробах.</p>
                 <div class="snow-piles">
-                    <div class="pile" onclick="findPart(this, 'Тело')">?</div>
-                    <div class="pile" onclick="findPart(this, 'Голова')">?</div>
-                    <div class="pile" onclick="findPart(this, 'Ведро')">?</div>
+                    <div class="pile" onclick="findPart(this, 1)">?</div>
+                    <div class="pile" onclick="findPart(this, 2)">?</div>
+                    <div class="pile" onclick="findPart(this, 3)">?</div>
                 </div>
                 <div class="snowman-display" id="snowman-result">❄️❄️❄️</div>
                 <p id="game-status" style="margin-top:15px; color:var(--accent); font-weight:bold; text-align:center;"></p>
@@ -212,15 +238,30 @@
         </div>
     </div>
 
+    <!-- Окно: Мишка (Пасхалка) -->
+    <div class="modal" id="modal-bear">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-bear')">&times;</span>
+            <h2>Плюшевый мишка</h2>
+            <p style="text-align:center; margin-top:20px; font-family:'Caveat'; font-size:1.8rem; color:#d4d0c8;">
+                «Тот самый мишка. Кажется, он пережил еще один год. И все еще охраняет подарки».
+            </p>
+            <p style="text-align:center; margin-top:10px; color:#888;">Вспомнилось прошлое лето?</p>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="https://wolfiksasha-bit.github.io/z-a_birthday/" target="_blank" class="btn" style="display:inline-block; padding: 10px 20px; border: 2px solid var(--accent); color: var(--accent); text-decoration: none; border-radius: 5px;">Вернуться в летний архив</a>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- 1. Генерация падающего снега ---
         const snowContainer = document.getElementById('snow');
-        for (let i = 0; i < 50; i++) {
+        for (let i = 0; i < 40; i++) {
             let flake = document.createElement('div');
             flake.classList.add('snowflake');
-            flake.style.left = Math.random() * 100 + 'vw';
-            flake.style.width = flake.style.height = (Math.random() * 5 + 2) + 'px';
-            flake.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.width = flake.style.height = (Math.random() * 4 + 2) + 'px';
+            flake.style.animationDuration = (Math.random() * 4 + 2) + 's';
             flake.style.animationDelay = Math.random() * 5 + 's';
             snowContainer.appendChild(flake);
         }
@@ -231,7 +272,6 @@
         }
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
-            // Ставим аудио на паузу при закрытии радио
             if(id === 'modal-radio') {
                 const audio = document.querySelector('audio');
                 if(audio) audio.pause();
@@ -241,15 +281,15 @@
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
                 event.target.classList.remove('active');
+                const audio = document.querySelector('audio');
+                if(audio) audio.pause();
             }
         }
 
         // --- 3. Мини-игра со снеговиком ---
         let partsFound = 0;
-        const partsNeeded = 3;
-
-        function findPart(element, partName) {
-            if (element.classList.contains('found')) return; // Уже нашли
+        function findPart(element, partNumber) {
+            if (element.classList.contains('found')) return;
 
             element.classList.add('found');
             element.innerHTML = '✔️';
@@ -257,16 +297,13 @@
 
             let display = document.getElementById('snowman-result');
             
-            if (partsFound === 1) display.innerHTML = '⚪'; // Тело
-            if (partsFound === 2) display.innerHTML = '☃️'; // Голова
+            // Анимация сборки
+            if (partsFound === 1) display.innerHTML = '⚪';
+            if (partsFound === 2) display.innerHTML = '☃️';
             if (partsFound === 3) {
-                display.innerHTML = '⛄'; // С ведром
-                document.getElementById('game-status').innerHTML = 'Снеговик собран! Ниган доволен.';
-                
-                // Бонус: можно добавить логику открытия картинки в галерею
-                setTimeout(() => {
-                    alert("Вы собрали снеговика! Теперь в галерее есть фото.");
-                }, 500);
+                display.innerHTML = '⛄';
+                document.getElementById('game-status').innerHTML = 'Снеговик собран! Ниган в восторге.';
+                // Тут можно добавить логику добавления картинки в галерею, если захочешь
             }
         }
     </script>
