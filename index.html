@@ -163,6 +163,252 @@
         .day-box.opened { background: #1a1512; border-color: #3a2d25; transform: scale(0.95); box-shadow: inset 0 0 15px #000; }
         .day-box.opened .day-number { opacity: 0.2; }
 
+        /* --- ПОЛНОЭКРАННАЯ ДОСКА АДВЕНТА --- */
+        #modal-advent.advent-board-modal {
+            padding: 0;
+            overflow: hidden;
+            background: rgba(5, 5, 5, 0.88);
+            backdrop-filter: blur(5px);
+        }
+        #modal-advent .advent-board-content {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            max-width: none;
+            max-height: none;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            border-radius: 0;
+            text-align: center;
+            background-color: #171310;
+            background-image:
+                linear-gradient(rgba(7, 6, 6, .08), rgba(7, 6, 6, .16)),
+                url('advent_board.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            box-shadow: none;
+        }
+        #modal-advent .advent-board-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(224, 184, 145, .55);
+            border-radius: 50%;
+            color: #ead7c2;
+            background: rgba(15, 12, 10, .78);
+            font-size: 2rem;
+            line-height: 1;
+            text-shadow: 0 2px 6px #000;
+            box-shadow: 0 4px 14px rgba(0,0,0,.55);
+        }
+        #modal-advent .advent-board-close:hover {
+            color: #fff;
+            border-color: #efbd87;
+            background: rgba(92, 48, 30, .88);
+        }
+        #modal-advent .advent-board-heading {
+            position: absolute;
+            z-index: 5;
+            top: 7.5%;
+            left: 18%;
+            width: 64%;
+            color: #f0dfcb;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0 2px 9px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.85);
+        }
+        #modal-advent .advent-board-kicker {
+            display: block;
+            margin-bottom: 4px;
+            color: #c7a98e;
+            font-family: 'Courier Prime', monospace;
+            font-size: clamp(.58rem, 1vw, .78rem);
+            letter-spacing: .24em;
+        }
+        #modal-advent .advent-board-heading h2 {
+            margin: 0;
+            color: #f3e2cf;
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 0 3px 8px #000, 0 0 18px rgba(218, 145, 88, .22);
+        }
+        #modal-advent .advent-board-heading p {
+            margin-top: 7px;
+            color: #d3c1ad;
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: clamp(.8rem, 1.35vw, 1.05rem);
+            letter-spacing: .04em;
+        }
+        #modal-advent .advent-grid {
+            position: absolute;
+            z-index: 8;
+            top: 23%;
+            left: 19%;
+            width: 62%;
+            height: 56%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: repeat(4, minmax(0, 1fr));
+            gap: clamp(8px, 1.15vw, 16px);
+            margin: 0;
+        }
+        #modal-advent .day-box {
+            position: relative;
+            min-width: 0;
+            min-height: 0;
+            aspect-ratio: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            overflow: hidden;
+            border: 1px solid rgba(192, 154, 119, .55);
+            border-radius: 4px;
+            color: #e8d6c1;
+            background:
+                linear-gradient(145deg, rgba(83, 61, 47, .94), rgba(30, 25, 22, .96)),
+                repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.025) 5px 6px);
+            box-shadow: 0 7px 17px rgba(0,0,0,.58), inset 0 0 0 3px rgba(9,8,7,.28), inset 0 1px 0 rgba(255,230,205,.12);
+            cursor: pointer;
+            transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, filter .24s ease, background .24s ease;
+        }
+        #modal-advent .day-box::before {
+            content: '';
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle at 35% 30%, #c4a17d, #4a382b 68%);
+            box-shadow: 0 1px 3px #000, 0 0 5px rgba(0,0,0,.55);
+        }
+        #modal-advent .day-number {
+            display: block;
+            margin-top: 3px;
+            color: #e8d5be;
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 4.1vw, 3.6rem);
+            font-weight: 700;
+            line-height: .95;
+            text-shadow: 0 2px 7px rgba(0,0,0,.9), 0 0 12px rgba(218,160,111,.12);
+            transition: color .24s ease, text-shadow .24s ease, opacity .24s ease;
+        }
+        #modal-advent .day-caption {
+            display: block;
+            color: rgba(203, 180, 157, .76);
+            font-family: 'Courier Prime', monospace;
+            font-size: clamp(.48rem, .8vw, .65rem);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+        #modal-advent .day-box.unlocked:hover,
+        #modal-advent .day-box.unlocked:focus-visible {
+            z-index: 2;
+            outline: none;
+            transform: translateY(-4px) scale(1.025);
+            border-color: rgba(244, 190, 139, .95);
+            background: linear-gradient(145deg, rgba(112, 71, 48, .97), rgba(43, 29, 23, .98));
+            box-shadow: 0 10px 24px rgba(0,0,0,.68), 0 0 20px rgba(219,139,79,.24), inset 0 0 0 3px rgba(239,185,137,.09);
+        }
+        #modal-advent .day-box.unlocked:hover .day-number,
+        #modal-advent .day-box.unlocked:focus-visible .day-number {
+            color: #fff0dc;
+            text-shadow: 0 0 14px rgba(243,173,111,.55), 0 2px 7px #000;
+        }
+        #modal-advent .day-box.locked {
+            filter: grayscale(.82) brightness(.66);
+            cursor: not-allowed;
+        }
+        #modal-advent .day-box.locked::after {
+            content: '⌑';
+            position: absolute;
+            top: 8px;
+            right: 9px;
+            color: rgba(197, 184, 170, .65);
+            font-family: Georgia, serif;
+            font-size: clamp(.85rem, 1.3vw, 1.15rem);
+            opacity: .8;
+            text-shadow: 0 1px 3px #000;
+        }
+        #modal-advent .day-box.opened {
+            border-color: rgba(197, 139, 88, .75);
+            background: linear-gradient(145deg, rgba(87, 57, 39, .96), rgba(35, 25, 20, .97));
+            filter: none;
+            transform: none;
+            box-shadow: 0 5px 14px rgba(0,0,0,.5), inset 0 0 18px rgba(219,143,81,.1);
+        }
+        #modal-advent .day-box.opened::after {
+            content: '✓';
+            position: absolute;
+            top: 7px;
+            right: 9px;
+            color: #d8a777;
+            font-family: Georgia, serif;
+            font-size: clamp(.8rem, 1.2vw, 1rem);
+            text-shadow: 0 0 8px rgba(232,148,79,.3);
+        }
+        #modal-advent .day-box.opened .day-number { color: #f1d0ad; opacity: .92; }
+        #modal-advent .day-box.opened .day-caption { color: #c69b75; }
+        #modal-advent .day-box:nth-child(13) { grid-column: 2; }
+        #modal-advent .day-box:nth-child(14) { grid-column: 3; }
+        #modal-advent .advent-board-footer {
+            position: absolute;
+            z-index: 5;
+            left: 22%;
+            bottom: 7.5%;
+            width: 56%;
+            color: rgba(204, 179, 155, .8);
+            font-family: 'Caveat', cursive;
+            font-size: clamp(.9rem, 1.5vw, 1.2rem);
+            letter-spacing: .04em;
+            text-align: center;
+            text-shadow: 0 2px 7px #000;
+            pointer-events: none;
+        }
+        @media (max-width: 700px) {
+            #modal-advent .advent-board-content {
+                background-position: center;
+                background-size: cover;
+            }
+            #modal-advent .advent-board-close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 1.7rem; }
+            #modal-advent .advent-board-heading { top: 6%; left: 8%; width: 84%; }
+            #modal-advent .advent-board-kicker { font-size: .5rem; letter-spacing: .16em; }
+            #modal-advent .advent-board-heading h2 { font-size: clamp(1.8rem, 7vw, 2.45rem); }
+            #modal-advent .advent-board-heading p { max-width: 88%; margin: 5px auto 0; font-size: .82rem; }
+            #modal-advent .advent-grid {
+                top: 21%; left: 9%; width: 82%; height: 68%;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: repeat(7, minmax(0, 1fr));
+                gap: 7px;
+            }
+            #modal-advent .day-box:nth-child(13) { grid-column: auto; }
+            #modal-advent .day-box:nth-child(14) { grid-column: auto; }
+            #modal-advent .day-box::before { top: 4px; width: 5px; height: 5px; }
+            #modal-advent .day-number { font-size: clamp(1.65rem, 7vw, 2.4rem); }
+            #modal-advent .day-caption { font-size: .45rem; letter-spacing: .15em; }
+            #modal-advent .day-box.locked::after,
+            #modal-advent .day-box.opened::after { top: 4px; right: 6px; font-size: .75rem; }
+            #modal-advent .advent-board-footer { bottom: 2.5%; left: 8%; width: 84%; font-size: .85rem; }
+        }
+        @media (max-width: 380px) {
+            #modal-advent .advent-grid { top: 22%; height: 65%; gap: 5px; }
+            #modal-advent .day-number { font-size: 1.6rem; }
+        }
+
+
         @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
         .shake { animation: shake 0.4s; border-color: #ff3333 !important; }
 
@@ -260,13 +506,17 @@
 
     <!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
 
-    <!-- 1. АДВЕНТ-КАЛЕНДАРЬ -->
-    <div class="modal" id="modal-advent">
-        <div class="modal-content" style="max-width: 600px;">
-            <span class="close-btn" onclick="closeModal('modal-advent')">&times;</span>
-            <h2>Подарки под ёлкой</h2>
-            <p>Открывай по одному дню.</p>
+    <!-- 1. АДВЕНТ-КАЛЕНДАРЬ: ПОЛНОЭКРАННАЯ ПОСТАПОКАЛИПТИЧЕСКАЯ ДОСКА -->
+    <div class="modal advent-board-modal" id="modal-advent">
+        <div class="modal-content advent-board-content">
+            <span class="close-btn advent-board-close" onclick="closeModal('modal-advent')">&times;</span>
+            <div class="advent-board-heading">
+                <span class="advent-board-kicker">ЗАПИСИ И НАХОДКИ УБЕЖИЩА</span>
+                <h2>Декабрьский календарь</h2>
+                <p>Открывай по одному дню. Остальное пока под замком.</p>
+            </div>
             <div class="advent-grid" id="advent-grid"></div>
+            <div class="advent-board-footer">14 дней до Нового года · держимся вместе</div>
         </div>
     </div>
 
@@ -1677,7 +1927,7 @@
         for (let day = 18; day <= 31; day++) {
             const box = document.createElement('div');
             box.className = 'day-box';
-            box.innerHTML = `<span class="day-number">${day}</span>`;
+            box.innerHTML = `<span class="day-number">${day}</span><span class="day-caption">декабря</span>`;
             
             const targetDate = new Date(YEAR, MONTH, day);
             const isLocked = (today < targetDate) && !devMode;
