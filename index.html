@@ -45,8 +45,16 @@
         .hotspot { position: absolute; z-index: 20; display: flex; justify-content: center; align-items: center; }
         
         /* КАСТОМНЫЙ КУРСОР (Светящаяся точка) */
-        .hotspot:hover { 
+        .hotspot:not(.is-locked):hover { 
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="%23d97736" opacity="0.9"/><circle cx="16" cy="16" r="12" fill="none" stroke="%23d97736" stroke-width="2" opacity="0.6"/></svg>') 16 16, pointer; 
+        }
+        /* Пока предмет не открыт адвентом, показываем обычный серый курсор ожидания. */
+        .hotspot.is-locked,
+        .hotspot.is-locked:hover { cursor: not-allowed !important; }
+        .hotspot.is-locked span {
+            color: #bcbcbc;
+            border-color: rgba(170,170,170,.45);
+            background: rgba(28,28,28,.94);
         }
 
         /* Подсказки */
@@ -76,7 +84,11 @@
             opacity: 0; transition: opacity 0.3s; pointer-events: none;
             animation: sparkleAnim 1s infinite alternate;
         }
-        #spot-tree:hover .sparkle-overlay { opacity: 1; }
+        #spot-tree:not(.is-locked):hover .sparkle-overlay { opacity: 1; }
+
+        /* До своего дня предметы не активны: серый курсор и спокойная подсказка без подсветки. */
+        .hotspot.is-locked:hover span { color: #bcbcbc; border-color: rgba(170,170,170,.45); }
+        #spot-tree.is-locked:hover .sparkle-overlay { opacity: 0; }
         @keyframes sparkleAnim { 0% { filter: brightness(1); } 100% { filter: brightness(1.5); } }
 
         /* Всплывающие пожелания */
@@ -229,21 +241,21 @@
         </div>
 
         <!-- Елка с искрами -->
-        <div class="hotspot" id="spot-tree">
+        <div class="hotspot" id="spot-tree" data-feature="tree">
             <div class="sparkle-overlay"></div>
             <span>Потрогать игрушки</span>
         </div>
 
         <!-- Остальные хотспоты -->
         <div class="hotspot" id="spot-calendar" onclick="openModal('modal-advent')"><span>Подарки под елкой (Адвент)</span></div>
-        <div class="hotspot" id="spot-window" onclick="openWindow()"><span>Выглянуть в окно</span></div>
-        <div class="hotspot" id="spot-tv" onclick="openModal('modal-tv')"><span>Включить телевизор</span></div>
-        <div class="hotspot" id="spot-book" onclick="openModal('modal-book')"><span>Записи фотографа</span></div>
-        <div class="hotspot" id="spot-photos" onclick="openModal('modal-gallery')"><span>Старые фото</span></div>
-        <div class="hotspot" id="spot-stocking" onclick="openModal('modal-stocking')"><span>Носок</span></div>
-        <div class="hotspot" id="spot-bear" onclick="openModal('modal-bear')"><span>Плюшевый мишка</span></div>
-        <div class="hotspot" id="spot-radio" onclick="toggleRadio()"><span>Включить радио</span></div>
-        <div class="hotspot" id="spot-tarot" onclick="openModal('modal-tarot')"><span>Старый шкаф — карты Таро</span></div>
+        <div class="hotspot" id="spot-window" data-feature="window" onclick="openWindow()"><span>Выглянуть в окно</span></div>
+        <div class="hotspot" id="spot-tv" data-feature="tv" onclick="openModal('modal-tv')"><span>Включить телевизор</span></div>
+        <div class="hotspot" id="spot-book" data-feature="book" onclick="openModal('modal-book')"><span>Записи фотографа</span></div>
+        <div class="hotspot" id="spot-photos" data-feature="photos" onclick="openModal('modal-gallery')"><span>Старые фото</span></div>
+        <div class="hotspot" id="spot-stocking" data-feature="stocking" onclick="openModal('modal-stocking')"><span>Носок</span></div>
+        <div class="hotspot" id="spot-bear" data-feature="bear" onclick="openModal('modal-bear')"><span>Плюшевый мишка</span></div>
+        <div class="hotspot" id="spot-radio" data-feature="radio" onclick="toggleRadio()"><span>Включить радио</span></div>
+        <div class="hotspot" id="spot-tarot" data-feature="tarot" onclick="openModal('modal-tarot')"><span>Старый шкаф — карты Таро</span></div>
     </div>
 
     <!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
@@ -498,9 +510,7 @@
 #tarotMsg .tm-gallery-open {
   position: absolute;
   z-index: 10;
-  top: 33%;
-    right: 0%;
-    rotate: -75deg;
+  top: 33%; right: 0%; rotate: -75deg;
   transform: translateX(-50%);
   padding: .3rem .9rem;
   border: 1px solid rgba(224,174,128,.5);
@@ -688,8 +698,8 @@
   animation: tm-deck-shuffle .28s ease-in-out infinite;
 }
 #tarotMsg .tm-deck-hit:disabled { animation: none; background: transparent; box-shadow: none; }
-#tarotMsg .tm-deck-hit {     top: 30.5%;    left: 75.5%;    width: 11%;    height: 34%;    rotate: 15deg;}
-#tarotMsg .tm-advice-hit {     top: 53%;    left: 1%;    width: 13%;    height: 38%;    rotate: -58deg;}
+#tarotMsg .tm-deck-hit { top: 30.5%; left: 75.5%; width: 11%; height: 34%; rotate: 15deg; }
+#tarotMsg .tm-advice-hit { top: 53%; left: 1%; width: 13%; height: 38%; rotate: -58deg; }
 #tarotMsg .tm-advice-hit::after { bottom: 5%; }
 
 /* РАСКЛАД. ПЯТЬ КАРТ СДВИНУТЫ ВЛЕВО, ЧТОБЫ НЕ ЗАДЕВАТЬ ПРАВУЮ КОЛОДУ. */
@@ -941,7 +951,7 @@
   #tarotMsg .tm-subtitle { font-size: clamp(.72rem,2.8vw,.95rem); }
   #tarotMsg .tm-mode-switch { top: 23%; left: 12%; width: 66%; gap: 4px; }
   #tarotMsg .tm-mode-btn { padding: .25rem .4rem; font-size: .8rem; }
-  #tarotMsg .tm-deck-hit {    top: 30.5%;    left: 75.5%;    width: 11%;    height: 34%;    rotate: 15deg;}
+  #tarotMsg .tm-deck-hit { top: 30.5%; left: 75.5%; width: 11%; height: 34%; rotate: 15deg; }
   #tarotMsg .tm-spread { top: 50px; left: 50%; width: 62%; gap: 4px; }
   #tarotMsg .tm-spread.is-detailed { left: 50%; width: 64%; gap: 3px; }
   #tarotMsg .tm-card { width: clamp(31px,9vw,45px); }
@@ -1584,6 +1594,53 @@
         let devMode = localStorage.getItem('devMode') === 'true';
         document.getElementById('dev-toggle').innerText = `[Режим разработчика: ${devMode ? 'Вкл' : 'Выкл'}]`;
 
+
+        // --- РАЗБЛОКИРОВКА КОМНАТЫ ЧЕРЕЗ АДВЕНТ ---
+        // Номер дня совпадает с датой декабрьского календаря (18–31 декабря).
+        // Предмет открывается автоматически в тот же день, когда становится доступен соответствующий сюрприз.
+        const roomUnlocks = {
+            book:     { day: 18, name: 'Записи фотографа' },
+            window:   { day: 19, name: 'Окно' },
+            radio:    { day: 20, name: 'Радио' },
+            bear:     { day: 21, name: 'Плюшевый мишка' },
+            tree:     { day: 22, name: 'Ёлка' },
+            photos:   { day: 23, name: 'Фотогалерея' },
+            stocking: { day: 24, name: 'Новогодний носок' },
+            tarot:    { day: 25, name: 'Таро в старом шкафу' },
+            tv:       { day: 31, name: 'Телевизор' }
+        };
+
+        function isRoomFeatureUnlocked(featureKey, now = new Date()) {
+            const feature = roomUnlocks[featureKey];
+            if (!feature) return false;
+            if (devMode) return true;
+            const unlockDate = new Date(YEAR, MONTH, feature.day, 0, 0, 0, 0);
+            return now >= unlockDate;
+        }
+
+        function refreshRoomUnlocks() {
+            document.querySelectorAll('#room .hotspot[data-feature]').forEach(hotspot => {
+                const key = hotspot.dataset.feature;
+                const feature = roomUnlocks[key];
+                if (!feature) return;
+
+                const locked = !isRoomFeatureUnlocked(key);
+                hotspot.classList.toggle('is-locked', locked);
+                hotspot.setAttribute('aria-disabled', locked ? 'true' : 'false');
+                hotspot.title = locked
+                    ? `${feature.name} откроется ${feature.day} декабря`
+                    : feature.name;
+
+                const hint = hotspot.querySelector('span');
+                if (hint) {
+                    if (!hotspot.dataset.readyHint) hotspot.dataset.readyHint = hint.textContent.trim();
+                    hint.textContent = locked
+                        ? `Откроется ${feature.day} декабря`
+                        : hotspot.dataset.readyHint;
+                }
+            });
+        }
+
         // --- КАРТИНКИ ДЛЯ ОКНА ---
         const windowImages = [
             "https://upforme.ru/uploads/001c/a8/16/2/612729.jpg", // Лес
@@ -1665,6 +1722,23 @@
         // --- 3. ЕЛКА (Искры и пожелания) ---
         const treeSpot = document.getElementById('spot-tree');
         const room = document.getElementById('room');
+
+        // Заблокированные предметы остаются видимыми и показывают дату открытия,
+        // но не запускают обработчики до наступления своего дня адвента.
+        room.addEventListener('click', event => {
+            const hotspot = event.target.closest('.hotspot[data-feature]');
+            if (!hotspot) return;
+            if (isRoomFeatureUnlocked(hotspot.dataset.feature)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+        }, true);
+
+        // Первый экран сразу получает корректные состояния, затем проверка повторяется,
+        // чтобы предметы открывались и без перезагрузки страницы в полночь.
+        refreshRoomUnlocks();
+        window.setInterval(refreshRoomUnlocks, 60 * 1000);
+
         const wishes = [
             "С Новым годом!", "Мы выжили!", "За Фроста!", 
             "Люсиль одобряет", "Не ешьте желтый снег", "Торт — это механизм",
@@ -1673,6 +1747,7 @@
         ];
 
         treeSpot.addEventListener('mouseenter', () => {
+            if (!isRoomFeatureUnlocked('tree')) return;
             for(let i=0; i < 4; i++) {
                 setTimeout(createFloatingWish, i * 300);
             }
