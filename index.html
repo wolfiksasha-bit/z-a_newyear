@@ -178,6 +178,35 @@
         /* Режим разработчика */
         #dev-toggle { position: fixed; bottom: 10px; right: 10px; font-size: 0.8rem; color: #555; cursor: pointer; background: transparent; border: 1px solid #333; padding: 5px 10px; border-radius: 5px; transition: 0.3s; z-index: 1000; }
         #dev-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+
+        /* ТАРО В ШКАФУ: зона попадает на нижние дверцы шкафа справа от телевизора. */
+        #spot-tarot { top: 62%; left: 80%; width: 12.5%; height: 15%; border-radius: 10px; }
+        /* Для шкафа, как и для остальных предметов, меняется только курсор. */
+        #spot-tarot span { bottom: -30px; }
+
+        /* ОКНО ТАРО — открывается из шкафа, не меняет расположение остальных предметов. */
+        #modal-tarot { z-index: 160; padding: 14px; overflow-y: auto; }
+        #modal-tarot .modal-content {
+            width: min(1220px, 96vw); max-width: 1220px; max-height: 94vh;
+            padding: 14px; overflow: visible; text-align: left;
+            background: linear-gradient(145deg, rgba(29,20,15,.98), rgba(12,9,7,.98));
+            border: 1px solid rgba(217,119,54,.48);
+            box-shadow: 0 20px 70px rgba(0,0,0,.9), inset 0 0 34px rgba(217,119,54,.045);
+        }
+        #modal-tarot .close-btn { top: 5px; right: 10px; color: #e5aa78; }
+        #modal-tarot .tarot-cabinet-note {
+            margin: 0 42px 10px 4px; color: #d9c6b3; text-align: center;
+            font-family: 'Caveat', cursive; font-size: 1.25rem;
+            text-shadow: 0 2px 5px #000;
+        }
+        @media (max-width: 700px) {
+            #spot-tarot { top: 64%; left: 77%; width: 17%; height: 13%; }
+            #modal-tarot { padding: 6px; }
+            #modal-tarot .modal-content { width: 98vw; padding: 8px; max-height: 96vh; }
+            #modal-tarot .tarot-cabinet-note { font-size: 1rem; margin-bottom: 5px; }
+        }
+
     </style>
 </head>
 <body>
@@ -214,6 +243,7 @@
         <div class="hotspot" id="spot-stocking" onclick="openModal('modal-stocking')"><span>Носок</span></div>
         <div class="hotspot" id="spot-bear" onclick="openModal('modal-bear')"><span>Плюшевый мишка</span></div>
         <div class="hotspot" id="spot-radio" onclick="toggleRadio()"><span>Включить радио</span></div>
+        <div class="hotspot" id="spot-tarot" onclick="openModal('modal-tarot')"><span>Старый шкаф — карты Таро</span></div>
     </div>
 
     <!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
@@ -314,6 +344,1235 @@
         </div>
     </div>
 
+
+
+    <!-- 9. СТАРЫЙ ШКАФ: ВНУТРИ НАШЛАСЬ КОЛОДА ТАРО -->
+    <div class="modal" id="modal-tarot">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-tarot')">&times;</span>
+            <p class="tarot-cabinet-note">За дверцей шкафа обнаружилась небольшая бархатная скатерть, свечи и кем-то оставленная колода.</p>
+            <div id="tarotMsg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* КОМНАТА — ОСНОВНОЙ ФОН. ЗАМЕНИ URL НА ЗАГРУЖЕННУЮ КАРТИНКУ КОМНАТЫ. */
+#tarotMsg {
+  --tm-accent: #d17b3f;
+  --tm-light: #f0bf8e;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  min-height: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  color: #e6d9c8;
+  background: transparent;
+  box-shadow: none;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+#tarotMsg * { box-sizing: border-box; }
+#tarotMsg button { font: inherit; }
+
+/* ТЁПЛОЕ СВЕЧЕНИЕ И ИСКРЫ */
+#tarotMsg .tm-bg-glow {
+  position: absolute;
+  z-index: 0;
+  left: 50%; top: 68%;
+  width: 75%; height: 45%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(232,148,79,.16), rgba(209,123,63,.045) 48%, transparent 72%);
+  animation: tm-pulse 6s ease-in-out infinite;
+}
+@keyframes tm-pulse {
+  0%,100% { opacity: .65; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.07); }
+}
+#tarotMsg .tm-sparks { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+#tarotMsg .tm-spark {
+  position: absolute; bottom: -8px; width: 2px; height: 2px;
+  border-radius: 50%; background: #ffcf9e;
+  box-shadow: 0 0 5px #e8944f, 0 0 9px #d17b3f;
+  opacity: 0; animation: tm-rise linear infinite;
+}
+@keyframes tm-rise {
+  0% { transform: translate3d(0,0,0) scale(.6); opacity: 0; }
+  15% { opacity: .4; }
+  75% { opacity: .2; }
+  100% { transform: translate3d(var(--tm-drift),-500px,0) scale(1.1); opacity: 0; }
+}
+
+/* ИГРОВОЙ КОВЁР. ЗАМЕНИ URL НА ЗАГРУЖЕННУЮ КАРТИНКУ СТОЛА С КОЛОДОЙ. */
+#tarotMsg .tm-table {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  border-radius: 11px;
+  background-color: #24120f;
+  background-image:
+    linear-gradient(rgba(8,4,3,.12), rgba(8,4,3,.12)),
+    url('tarot_table.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 16px 36px rgba(0,0,0,.58), inset 0 0 35px rgba(0,0,0,.18);
+}
+
+/* ВСЕ НАДПИСИ И УПРАВЛЕНИЕ — НА БОРДОВОЙ ТКАНИ */
+#tarotMsg .tm-header {
+  position: absolute;
+  z-index: 8;
+  top: 10.5%; left: 23%; width: 54%;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 9px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.8);
+}
+#tarotMsg .tm-title {
+  color: #f5dfc5;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem,2.6vw,1.9rem);
+  line-height: 1.08;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-shadow: 0 0 13px rgba(232,148,79,.5), 0 3px 8px #000;
+}
+#tarotMsg .tm-subtitle {
+  margin-top: .2rem;
+  color: #e6b987;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.85rem,1.8vw,1.25rem);
+  line-height: 1.15;
+}
+#tarotMsg .tm-mode-switch {
+  position: absolute;
+  z-index: 10;
+  top: 25.5%; left: 22%; width: 54%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(4px,.8vw,9px);
+}
+#tarotMsg .tm-mode-btn {
+  padding: .32rem clamp(.45rem,1vw,.85rem);
+  border: 1px solid rgba(224,174,128,.48);
+  border-radius: 4px;
+  color: #e9d4bd;
+  background: rgba(25,10,9,.62);
+  box-shadow: 0 2px 7px rgba(0,0,0,.35), inset 0 0 12px rgba(232,148,79,.04);
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.78rem,1.5vw,1.08rem);
+  line-height: 1.1;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+#tarotMsg .tm-mode-btn span {
+  margin-left: .2rem;
+  color: #c49a75;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: .82em;
+}
+#tarotMsg .tm-mode-btn:hover,
+#tarotMsg .tm-mode-btn:focus-visible,
+#tarotMsg .tm-mode-btn.active {
+  outline: none;
+  color: #fff3e4;
+  border-color: rgba(250,193,137,.9);
+  background: rgba(101,46,31,.72);
+  box-shadow: 0 0 13px rgba(232,148,79,.18), inset 0 0 12px rgba(232,148,79,.09);
+}
+#tarotMsg .tm-mode-btn.active span { color: #f0bf8e; }
+
+/* КНОПКА ПРОСМОТРА КОЛОДЫ — НА СКАТЕРТИ, ПОД ПЕРЕКЛЮЧАТЕЛЕМ РАСКЛАДА. */
+#tarotMsg .tm-gallery-open {
+  position: absolute;
+  z-index: 10;
+  top: 35.5%; left: 50%;
+  transform: translateX(-50%);
+  padding: .3rem .9rem;
+  border: 1px solid rgba(224,174,128,.5);
+  border-radius: 4px;
+  color: #f0d7bd;
+  background: rgba(22,9,7,.78);
+  box-shadow: 0 3px 10px rgba(0,0,0,.4), inset 0 0 12px rgba(232,148,79,.05);
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.78rem,1.45vw,1.04rem);
+  line-height: 1.1;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  white-space: nowrap;
+}
+#tarotMsg .tm-gallery-open:hover,
+#tarotMsg .tm-gallery-open:focus-visible {
+  outline: none;
+  color: #fff5e8;
+  border-color: rgba(250,193,137,.95);
+  background: rgba(101,46,31,.88);
+  box-shadow: 0 0 16px rgba(232,148,79,.24), inset 0 0 12px rgba(232,148,79,.1);
+}
+
+/* ГАЛЕРЕЯ: показывает все карты, заведённые в массиве tarotCards. */
+#tarotMsg .tm-gallery-layer {
+  position: absolute;
+  z-index: 900000;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px,2vw,20px);
+  border-radius: 10px;
+  background: rgba(7,5,4,.91);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+#tarotMsg .tm-gallery-layer.open { display: flex; }
+#tarotMsg .tm-gallery-panel {
+  position: relative;
+  width: min(940px,100%);
+  max-height: 94%;
+  overflow: auto;
+  padding: 20px clamp(12px,2vw,24px) 24px;
+  border: 1px solid rgba(217,123,63,.58);
+  border-radius: 9px;
+  color: #e8d8c6;
+  background: radial-gradient(ellipse at 50% 0%,rgba(150,78,43,.2),transparent 55%), rgba(22,15,11,.98);
+  box-shadow: 0 18px 55px rgba(0,0,0,.78), inset 0 0 30px rgba(209,123,63,.05);
+}
+#tarotMsg .tm-gallery-head { margin: 0 38px 16px; text-align: center; }
+#tarotMsg .tm-gallery-title {
+  margin: 0 0 4px;
+  color: #f1c99f;
+  font-family: 'Cinzel',Georgia,serif;
+  font-size: clamp(1.05rem,2.1vw,1.5rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#tarotMsg .tm-gallery-subtitle {
+  color: #d7b99b;
+  font-family: 'Caveat',cursive;
+  font-size: clamp(.9rem,1.6vw,1.15rem);
+}
+#tarotMsg .tm-gallery-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  margin: -7px -8px 0 0;
+  border: 1px solid rgba(232,148,79,.4);
+  border-radius: 50%;
+  color: #efc49e;
+  background: rgba(9,6,5,.88);
+  font: 22px/1 Arial,sans-serif;
+  cursor: pointer;
+}
+#tarotMsg .tm-gallery-close:hover { color: #fff; border-color: #e9a365; }
+#tarotMsg .tm-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(104px,1fr));
+  gap: clamp(8px,1.3vw,14px);
+}
+#tarotMsg .tm-gallery-card {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid rgba(215,166,123,.22);
+  border-radius: 6px;
+  color: #ead8c5;
+  background: rgba(45,28,21,.62);
+  cursor: pointer;
+  text-align: center;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+#tarotMsg .tm-gallery-card:hover,
+#tarotMsg .tm-gallery-card:focus-visible {
+  outline: none;
+  transform: translateY(-3px);
+  border-color: rgba(236,174,119,.8);
+  background: rgba(87,48,31,.78);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35), 0 0 12px rgba(232,148,79,.12);
+}
+#tarotMsg .tm-gallery-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #17100c;
+  box-shadow: 0 4px 12px rgba(0,0,0,.48);
+}
+#tarotMsg .tm-gallery-art .tm-card-img { display:block; width:100%; height:100%; object-fit:contain; }
+#tarotMsg .tm-gallery-art .tm-fallback { position:absolute; inset:0; }
+#tarotMsg .tm-gallery-art .tm-symbol { font-size: 1.7rem; }
+#tarotMsg .tm-gallery-art .tm-name { font-size: .64rem; }
+#tarotMsg .tm-gallery-card-name {
+  display: block;
+  margin-top: 7px;
+  color: #f0d2b2;
+  font-family: 'Cinzel',Georgia,serif;
+  font-size: .69rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#tarotMsg .tm-gallery-missing {
+  display: block;
+  margin-top: 3px;
+  color: #a98d75;
+  font-family: 'Caveat',cursive;
+  font-size: .78rem;
+}
+
+/* ПОДСВЕЧИВАЕМ ВСЮ ОБЛАСТЬ КОЛОДЫ, А НЕ ТОЛЬКО КОНТУР КАРТ */
+#tarotMsg .tm-hotspot {
+  position: absolute;
+  z-index: 6;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease, opacity .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#tarotMsg .tm-hotspot::after {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%; bottom: 7%;
+  transform: translate(-50%,7px);
+  padding: 4px 9px;
+  border: 1px solid rgba(232,148,79,.32);
+  border-radius: 4px;
+  color: #fff0dc;
+  background: rgba(13,8,6,.86);
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.75rem,1.35vw,1rem);
+  line-height: 1.05;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  text-shadow: 0 1px 5px #000;
+}
+#tarotMsg .tm-hotspot:hover,
+#tarotMsg .tm-hotspot:focus-visible {
+  outline: none;
+  border-color: rgba(245,174,107,.9);
+  background: rgba(232,148,79,.09);
+  box-shadow: 0 0 0 2px rgba(232,148,79,.08), 0 0 25px rgba(232,148,79,.38), inset 0 0 24px rgba(232,148,79,.1);
+}
+#tarotMsg .tm-hotspot:hover::after,
+#tarotMsg .tm-hotspot:focus-visible::after { opacity: 1; transform: translate(-50%,0); }
+#tarotMsg .tm-hotspot:disabled { pointer-events: none; cursor: default; }
+@keyframes tm-deck-shuffle {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-1.5deg) scale(1.015); }
+  55% { transform: rotate(1.5deg) scale(1.02); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+#tarotMsg .tm-deck-hit.busy {
+  background: rgba(232,148,79,.16);
+  box-shadow: 0 0 27px rgba(232,148,79,.42), inset 0 0 28px rgba(232,148,79,.14);
+  animation: tm-deck-shuffle .28s ease-in-out infinite;
+}
+#tarotMsg .tm-deck-hit:disabled { animation: none; background: transparent; box-shadow: none; }
+#tarotMsg .tm-deck-hit { top: 25.5%; left: 71.5%; width: 19%; height: 40%; }
+#tarotMsg .tm-advice-hit { top: 53%; left: 1%; width: 23%; height: 44%; }
+#tarotMsg .tm-advice-hit::after { bottom: 5%; }
+
+/* РАСКЛАД. ПЯТЬ КАРТ СДВИНУТЫ ВЛЕВО, ЧТОБЫ НЕ ЗАДЕВАТЬ ПРАВУЮ КОЛОДУ. */
+#tarotMsg .tm-spread {
+  position: absolute;
+  z-index: 7;
+  top: 55%; left: 47%;
+  width: 58%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px,1vw,12px);
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+#tarotMsg .tm-spread.is-detailed { left: 42%; width: 55%; gap: clamp(4px,.7vw,9px); }
+#tarotMsg .tm-slot {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(18px) scale(.96);
+  transition: opacity .45s ease, transform .45s ease;
+  pointer-events: auto;
+}
+#tarotMsg .tm-slot.dealt { opacity: 1; transform: translateY(0) scale(1); }
+#tarotMsg .tm-slot.leaving { opacity: 0; transform: translateY(-14px) scale(.92); }
+#tarotMsg .tm-slot-label {
+  min-height: 1.2em;
+  max-width: 100%;
+  margin-bottom: 5px;
+  padding: 3px 7px;
+  border: 1px solid rgba(225,171,122,.35);
+  border-radius: 4px;
+  color: #fff0dc;
+  background: rgba(16,7,6,.86);
+  box-shadow: 0 2px 8px rgba(0,0,0,.5);
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.67rem,1.35vw,.96rem);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #000;
+}
+#tarotMsg .tm-card {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(50px,7vw,78px);
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0 !important;
+  outline: 0;
+  border-radius: 5px;
+  background: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#tarotMsg .tm-spread.is-detailed .tm-card { width: clamp(43px,6vw,65px); }
+#tarotMsg .tm-card:focus-visible { outline: 2px solid rgba(255,215,166,.8); outline-offset: 3px; }
+#tarotMsg .tm-card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform .72s cubic-bezier(.175,.885,.32,1.275);
+}
+#tarotMsg .tm-card.flipped .tm-card-inner { transform: rotateY(180deg); }
+#tarotMsg .tm-card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.72);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+#tarotMsg .tm-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at center, rgba(209,123,63,.3), transparent 68%),
+    repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(209,123,63,.11) 6px, rgba(209,123,63,.11) 12px),
+    #17100c;
+}
+#tarotMsg .tm-back::after {
+  content: '☽'; color: #e3a76f;
+  font-size: clamp(1.3rem,3vw,2.2rem);
+  opacity: .8; text-shadow: 0 0 15px rgba(232,148,79,.65);
+}
+#tarotMsg .tm-front { transform: rotateY(180deg); background: #17100c; }
+#tarotMsg .tm-card-img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+  background: #17100c;
+}
+#tarotMsg .tm-fallback {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 5px; padding: 5px; text-align: center;
+  color: #292016; background: linear-gradient(145deg,#e9d8bb,#b9956c);
+}
+#tarotMsg .tm-symbol { font-size: clamp(1.05rem,2.5vw,1.9rem); line-height: 1; }
+#tarotMsg .tm-name {
+  font-family: 'Cinzel', Georgia, serif; font-size: clamp(.42rem,.95vw,.68rem);
+  font-weight: 700; line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere;
+}
+
+/* ЛЕВАЯ СТОПКА — ОДНА ДОПОЛНИТЕЛЬНАЯ КАРТА-СОВЕТ */
+#tarotMsg .tm-advice-slot {
+  position: absolute; z-index: 9;
+  top: 61%; left: 9.5%; width: clamp(38px,7vw,70px);
+  display: flex; flex-direction: column; align-items: center;
+  opacity: 0; transform: translateY(9px) rotate(-5deg);
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+}
+#tarotMsg .tm-advice-slot.show { opacity: 1; transform: translateY(0) rotate(-5deg); pointer-events: auto; }
+#tarotMsg .tm-advice-label {
+  margin-bottom: 4px; padding: 1px 5px; border-radius: 3px;
+  color: #ffe0bd; background: rgba(18,10,7,.82);
+  font-family: 'Caveat', cursive; font-size: clamp(.65rem,1.3vw,.9rem); white-space: nowrap;
+}
+#tarotMsg .tm-advice-slot .tm-card { width: 100%; }
+
+/* ПОДСКАЗКА, ИТОГ И КНОПКА — В НИЖНЕЙ ЧАСТИ КОВРА */
+#tarotMsg .tm-hint {
+  position: absolute; z-index: 11;
+  top: 71.5%; left: 16%; width: 68%;
+  min-height: 1.8em;
+  display: flex; align-items: center; justify-content: center;
+  padding: 5px 12px;
+  border: 1px solid rgba(225,171,122,.38);
+  border-radius: 5px;
+  color: #fff0dc;
+  background: rgba(16,7,6,.84);
+  box-shadow: 0 3px 10px rgba(0,0,0,.45), inset 0 0 15px rgba(232,148,79,.04);
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.76rem,1.5vw,1.05rem);
+  line-height: 1.15;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+#tarotMsg .tm-summary-shell {
+  position: absolute; z-index: 12;
+  top: 79%; left: 16%; width: 68%; height: 11%;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+#tarotMsg .tm-summary {
+  width: 100%; max-height: 100%; overflow: hidden;
+  padding: 6px 12px;
+  border: 1px solid rgba(225,171,122,.43);
+  border-radius: 5px;
+  background: rgba(16,7,6,.88);
+  box-shadow: 0 4px 12px rgba(0,0,0,.48), inset 0 0 15px rgba(232,148,79,.05);
+  color: #f8d7b2; text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(.72rem,1.3vw,.98rem);
+  line-height: 1.12;
+  text-shadow: 0 1px 5px #160907, 0 0 9px #160907;
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity .5s ease, transform .5s ease, visibility .5s ease;
+}
+#tarotMsg .tm-summary.show { opacity: 1; visibility: visible; transform: translateY(0); }
+#tarotMsg .tm-summary::before,
+#tarotMsg .tm-summary::after { display: block; color: #dca06d; content: '✦  ✧  ✦'; font-size: .75em; letter-spacing: .28em; }
+#tarotMsg .tm-summary::before { margin-bottom: 2px; }
+#tarotMsg .tm-summary::after { margin-top: 2px; }
+#tarotMsg .tm-summary-title {
+  display: block; margin-bottom: 2px; color: #f5d0a6;
+  font-family: 'Cinzel', Georgia, serif; font-size: .72em;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+#tarotMsg .tm-summary-text { display: block; }
+
+/* УВЕЛИЧЕННОЕ ОКНО КАРТЫ */
+#tarotMsg .tm-viewer {
+  position: absolute; z-index: 999999; inset: 0;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  background: transparent;
+}
+#tarotMsg .tm-viewer.open { opacity: 1; visibility: visible; }
+#tarotMsg .tm-viewer-panel {
+  position: absolute; left: 8px; top: 8px;
+  display: grid; grid-template-columns: minmax(112px,145px) minmax(190px,1fr);
+  align-items: center; gap: 16px;
+  width: min(430px, calc(100% - 16px)); max-height: min(72vh,460px); overflow: auto;
+  padding: 18px;
+  border: 1px solid rgba(232,148,79,.58); border-radius: 9px;
+  color: #ddd6c8;
+  background: radial-gradient(ellipse at 18% 30%,rgba(209,123,63,.15),transparent 55%), rgba(23,18,14,.97);
+  box-shadow: 0 16px 48px rgba(0,0,0,.78), inset 0 0 28px rgba(0,0,0,.42);
+  transform: translateY(8px) scale(.97); opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+  pointer-events: auto;
+}
+#tarotMsg .tm-viewer.open .tm-viewer-panel { transform: translateY(0) scale(1); opacity: 1; }
+#tarotMsg .tm-viewer-close {
+  position: absolute; z-index: 2; top: 6px; right: 7px;
+  width: 28px; height: 28px; border: 1px solid rgba(232,148,79,.35); border-radius: 50%;
+  color: #eec49d; background: rgba(10,7,5,.65);
+  font-family: Arial, sans-serif; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#tarotMsg .tm-viewer-close:hover,
+#tarotMsg .tm-viewer-close:focus-visible { outline: none; color: #fff; border-color: #e9a365; box-shadow: 0 0 12px rgba(232,148,79,.3); }
+#tarotMsg .tm-viewer-art {
+  width: 100%; aspect-ratio: 2 / 3; justify-self: center; overflow: hidden;
+  border: 0; border-radius: 5px; background: #17100c;
+  box-shadow: 0 8px 22px rgba(0,0,0,.68), 0 0 16px rgba(232,148,79,.12);
+}
+#tarotMsg .tm-viewer-art .tm-card-img,
+#tarotMsg .tm-viewer-art .tm-fallback { width: 100%; height: 100%; }
+#tarotMsg .tm-viewer-art .tm-symbol { font-size: 2.5rem; }
+#tarotMsg .tm-viewer-art .tm-name { font-size: .85rem; }
+#tarotMsg .tm-viewer-copy { padding: .2rem .1rem; }
+#tarotMsg .tm-viewer-position { margin-bottom: .35rem; color: #c58a5a; font-family: 'Cinzel', Georgia, serif; font-size: .67rem; letter-spacing: .13em; text-transform: uppercase; }
+#tarotMsg .tm-viewer-name { margin: 0 0 .5rem; color: #f3c08e; font-family: 'Cinzel', Georgia, serif; font-size: 1.28rem; line-height: 1.2; }
+#tarotMsg .tm-viewer-text { color: #f0e5d8; font-size: 1.05rem; font-style: italic; line-height: 1.48; }
+#tarotMsg .tm-viewer-foot { margin-top: .7rem; color: #bca58e; font-family: 'Caveat', cursive; font-size: .97rem; }
+#tarotMsg .tm-viewer.modal-view {
+  position: fixed; inset: 0; display: grid; place-items: center; padding: 16px;
+  background: rgba(5,4,3,.86); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  pointer-events: auto;
+}
+#tarotMsg .tm-viewer.modal-view .tm-viewer-panel {
+  position: relative; left: auto; top: auto;
+  width: min(660px,100%); max-height: 88vh;
+  grid-template-columns: minmax(120px,190px) minmax(0,1fr);
+  gap: 20px; padding: 24px;
+}
+#tarotMsg .tm-viewer.modal-view .tm-viewer-art { max-width: 190px; }
+
+@media (max-width: 700px) {
+  #tarotMsg { min-height: 0; padding: 0; }
+  #tarotMsg .tm-gallery-open { top: 33.5%; left: 44%; font-size: .75rem; padding: .22rem .5rem; }
+  #tarotMsg .tm-table {
+    width: 100%; aspect-ratio: auto; height: 485px;
+    background-size: auto 100%; background-position: 70% center;
+  }
+  #tarotMsg .tm-header { top: 9%; left: 19%; width: 58%; }
+  #tarotMsg .tm-title { font-size: clamp(.95rem,4vw,1.25rem); letter-spacing: .09em; }
+  #tarotMsg .tm-subtitle { font-size: clamp(.72rem,2.8vw,.95rem); }
+  #tarotMsg .tm-mode-switch { top: 23%; left: 12%; width: 66%; gap: 4px; }
+  #tarotMsg .tm-mode-btn { padding: .25rem .4rem; font-size: .8rem; }
+  #tarotMsg .tm-deck-hit { top: 24%; left: 77%; width: 20%; height: 42%; }
+  #tarotMsg .tm-spread { top: 55%; left: 47%; width: 62%; gap: 4px; }
+  #tarotMsg .tm-spread.is-detailed { left: 42%; width: 64%; gap: 3px; }
+  #tarotMsg .tm-card { width: clamp(31px,9vw,45px); }
+  #tarotMsg .tm-spread.is-detailed .tm-card { width: clamp(27px,7.4vw,36px); }
+  #tarotMsg .tm-slot-label { font-size: clamp(.58rem,2vw,.72rem); padding: 1px 2px; margin-bottom: 2px; }
+  #tarotMsg .tm-advice-hit, #tarotMsg .tm-advice-slot { display: none; }
+  #tarotMsg .tm-hint { top: 69%; left: 9%; width: 82%; font-size: .83rem; }
+  #tarotMsg .tm-summary-shell { top: 78%; left: 8%; width: 82%; height: 13%; }
+  #tarotMsg .tm-summary { font-size: .78rem; padding: 2px 4px; }
+  #tarotMsg .tm-gallery-layer { padding: 6px; }
+  #tarotMsg .tm-gallery-panel { max-height: 96%; padding: 14px 9px 16px; }
+  #tarotMsg .tm-gallery-grid { grid-template-columns: repeat(auto-fill,minmax(76px,1fr)); gap: 7px; }
+  #tarotMsg .tm-gallery-card { padding: 5px; }
+  #tarotMsg .tm-gallery-card-name { font-size: .6rem; }
+  #tarotMsg .tm-gallery-missing { font-size: .68rem; }
+  #tarotMsg .tm-gallery-head { margin: 0 30px 10px; }
+  #tarotMsg .tm-viewer.modal-view { padding: 12px; }
+  #tarotMsg .tm-viewer.modal-view .tm-viewer-panel { grid-template-columns: minmax(88px,125px) minmax(0,1fr); gap: 13px; padding: 38px 13px 17px; max-height: 90vh; }
+  #tarotMsg .tm-viewer.modal-view .tm-viewer-art { width: 100%; }
+  #tarotMsg .tm-viewer-text { font-size: .98rem; }
+  #tarotMsg .tm-viewer-name { font-size: 1.05rem; }
+  #tarotMsg .tm-viewer-position { font-size: .62rem; }
+}
+@media (max-width: 390px) {
+  #tarotMsg .tm-table { height: 450px; background-position: 72% center; }
+  #tarotMsg .tm-viewer.modal-view .tm-viewer-panel { grid-template-columns: 1fr; justify-items: center; gap: 12px; padding-top: 42px; }
+  #tarotMsg .tm-viewer.modal-view .tm-viewer-art { width: 112px; }
+  #tarotMsg .tm-viewer-copy { text-align: center; }
+  #tarotMsg .tm-viewer-foot { margin-top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tarotMsg *, #tarotMsg *::before, #tarotMsg *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+<div class="tm-bg-glow"></div>
+<div class="tm-sparks" id="tmSparks"></div>
+
+<div class="tm-table" aria-label="Интерактивный новогодний стол для гадания на Таро">
+  <div class="tm-header">
+    <div class="tm-title">Карты судьбы</div>
+    <div class="tm-subtitle">Выбери расклад и позволь картам рассказать свою историю</div>
+  </div>
+
+  <div class="tm-mode-switch" role="group" aria-label="Выбор расклада">
+    <button class="tm-mode-btn active" type="button" data-mode="general" aria-pressed="true">Общий расклад <span>3 карты</span></button>
+    <button class="tm-mode-btn" type="button" data-mode="detailed" aria-pressed="false">Подробный расклад <span>5 карт</span></button>
+  </div>
+
+  <button class="tm-gallery-open" id="tmGalleryOpen" type="button">✦ Посмотреть колоду ✦</button>
+
+  <button class="tm-hotspot tm-deck-hit" id="tmDeck" type="button" data-hint="Вытянуть карты" aria-label="Перемешать колоду и разложить карты" title="Нажми, чтобы разложить карты"></button>
+  <button class="tm-hotspot tm-advice-hit" id="tmAdviceHit" type="button" data-hint="Вытянуть карту-совет" aria-label="Вытянуть дополнительную карту-совет" title="Карта-совет" disabled></button>
+  <div class="tm-spread" id="tmSpread"></div>
+  <div class="tm-advice-slot" id="tmAdviceSlot"></div>
+
+  <div class="tm-hint" id="tmHint" aria-live="polite">Нажми на колоду справа, чтобы начать. Слева после расклада можно будет вытянуть карту-совет.</div>
+
+  <div class="tm-summary-shell">
+    <div class="tm-summary" id="tmSummary" aria-live="polite">
+      <span class="tm-summary-title" id="tmSummaryTitle"></span>
+      <span class="tm-summary-text" id="tmSummaryText"></span>
+    </div>
+  </div>
+</div>
+
+<!-- УВЕЛИЧЕННАЯ КАРТА И ТОЛКОВАНИЕ ОТКРЫВАЮТСЯ ПОВЕРХ СТОЛА, НЕ РАСТЯГИВАЯ ЕГО. -->
+<div class="tm-viewer" id="tmViewer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Значение карты">
+  <div class="tm-viewer-panel" role="document">
+    <button class="tm-viewer-close" id="tmViewerClose" type="button" aria-label="Закрыть">×</button>
+    <div class="tm-viewer-art" id="tmViewerArt"></div>
+    <div class="tm-viewer-copy">
+      <div class="tm-viewer-position" id="tmViewerPosition"></div>
+      <h3 class="tm-viewer-name" id="tmViewerName"></h3>
+      <div class="tm-viewer-text" id="tmViewerText"></div>
+      <div class="tm-viewer-foot">Аркан остаётся в раскладе. Наведи курсор на другую карту или вернись к этой, чтобы снова прочитать её значение.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ГАЛЕРЕЯ КОЛОДЫ. Открывается отдельно и не влияет на случайную раздачу. -->
+<div class="tm-gallery-layer" id="tmGallery" aria-hidden="true">
+  <div class="tm-gallery-panel" role="dialog" aria-modal="true" aria-label="Галерея карт Таро">
+    <button class="tm-gallery-close" id="tmGalleryClose" type="button" aria-label="Закрыть галерею">×</button>
+    <div class="tm-gallery-head">
+      <h3 class="tm-gallery-title">Колода Таро</h3>
+      <div class="tm-gallery-subtitle" id="tmGallerySubtitle">Старшие Арканы — нажми на карту, чтобы прочитать её значение</div>
+    </div>
+    <div class="tm-gallery-grid" id="tmGalleryGrid"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const wrap = document.getElementById('tarotMsg');
+  if (!wrap || wrap.dataset.init === '1') return;
+  wrap.dataset.init = '1';
+
+  /* НАСТРОЙКИ ИЗОБРАЖЕНИЙ.
+     Ссылки на рубашку можно добавить в CARD_BACK_IMAGE.
+     Все изображения лицевых сторон добавляются в поле img ниже.
+  */
+  const CARD_BACK_IMAGE = '';
+
+  /* КОЛОДА: сейчас внесены 22 Старших Аркана.
+     Вставляй прямые ссылки на свои изображения в img: 'https://...'
+     Для ещё не добавленных карт временно появится аккуратная заглушка.
+  */
+  const tarotCards = [
+    { name: 'Шут', symbol: '🎒', mood: 'positive', img: '', text: 'Новый этап. Не бойся сделать шаг в неизвестность — впереди приключение.' },
+    { name: 'Маг', symbol: '🪄', mood: 'positive', img: '', text: 'У тебя есть все инструменты для успеха. Время действовать.' },
+    { name: 'Жрица', symbol: '🔮', mood: 'neutral', img: '', text: 'Доверься интуиции. Ответы уже внутри тебя.' },
+    { name: 'Императрица', symbol: '🌹', mood: 'positive', img: '', text: 'Изобилие, забота и плоды трудов. Хороший знак.' },
+    { name: 'Император', symbol: '👑', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/788032.png', text: 'Порядок и стабильность. Возьми ситуацию в свои руки.' },
+    { name: 'Иерофант', symbol: '📜', mood: 'neutral', img: '', text: 'Мудрость традиций. Найди наставника или обратись к опыту.' },
+    { name: 'Влюблённые', symbol: '💞', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/290070.png', text: 'Важный выбор в отношениях. Слушай сердце — оно знает.' },
+    { name: 'Колесница', symbol: '🛡️', mood: 'positive', img: '', text: 'Движение вперёд, победа и триумф над препятствиями.' },
+    { name: 'Сила', symbol: '🦁', mood: 'positive', img: '', text: 'Внутренняя сила. Ты справишься с любыми трудностями.' },
+    { name: 'Отшельник', symbol: '🕯️', mood: 'neutral', img: '', text: 'Время уединения и поиска истины. Загляни внутрь себя.' },
+    { name: 'Колесо Фортуны', symbol: '🎡', mood: 'positive', img: '', text: 'Судьба делает поворот. Удача на твоей стороне.' },
+    { name: 'Справедливость', symbol: '⚖️', mood: 'neutral', img: '', text: 'Каждый получит по заслугам. Ищи истину.' },
+    { name: 'Повешенный', symbol: '🙃', mood: 'challenging', img: '', text: 'Остановка и смена перспективы. Отпусти — и двигайся дальше.' },
+    { name: 'Смерть', symbol: '💀', mood: 'challenging', img: '', text: 'Трансформация. Прошлое больше не нужно, отпусти его.' },
+    { name: 'Умеренность', symbol: '🏺', mood: 'neutral', img: '', text: 'Гармония и баланс. Найди золотую середину.' },
+    { name: 'Дьявол', symbol: '😈', mood: 'challenging', img: '', text: 'Соблазны и ограничения. Осознай, что держит тебя на месте.' },
+    { name: 'Башня', symbol: '🏰', mood: 'challenging', img: '', text: 'Встряска, которая изменит всё. Старое рушится ради нового.' },
+    { name: 'Звезда', symbol: '🌟', mood: 'positive', img: '', text: 'Надежда и вдохновение. Вселенная на твоей стороне.' },
+    { name: 'Луна', symbol: '🌙', mood: 'challenging', img: '', text: 'Тайны и иллюзии. Доверься внутреннему голосу.' },
+    { name: 'Солнце', symbol: '☀️', mood: 'positive', img: '', text: 'Тепло, успех и радость. Год будет наполнен светом.' },
+    { name: 'Суд', symbol: '📯', mood: 'neutral', img: '', text: 'Пробуждение и важное решение. Пора подвести итоги.' },
+    { name: 'Мир', symbol: '🌍', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/742789.png', text: 'Завершение цикла и гармония. Всё складывается в единую картину.' }
+  ];
+
+  const SPREADS = {
+    general: {
+      count: 3,
+      labels: ['Прошлое', 'Настоящее', 'Будущее'],
+      summaryTitle: 'Твоё послание',
+      hint: 'Наведи курсор на карту, чтобы увидеть её значение.'
+    },
+    detailed: {
+      count: 5,
+      labels: ['Что уходит', 'Что приходит', 'Главный шанс', 'Главный вызов', 'Совет на год'],
+      summaryTitle: 'Напутствие на год',
+      hint: 'Наводи курсор на карты: последняя откроет общее послание.'
+    }
+  };
+
+  const summaries = {
+    positive: [
+      'Пусть новый год принесёт больше поводов улыбаться, людей, рядом с которыми спокойно, и моментов, которые захочется сохранить.',
+      'Впереди время, когда маленькие шаги могут привести к большим переменам. Не обесценивай собственные победы и не отказывайся от хорошего.',
+      'Пусть удача чаще оказывается на твоей стороне, а всё доброе, что ты отдаёшь миру, однажды возвращается к тебе.'
+    ],
+    neutral: [
+      'Не обязательно знать весь путь заранее. Достаточно замечать открывающиеся двери, беречь силы и не забывать о том, что действительно важно.',
+      'Пусть в новом году будет достаточно терпения для сложного, смелости для нового и мудрости, чтобы отличить одно от другого.',
+      'Не торопи события. Иногда самое важное происходит тихо — пока ты просто живёшь, пробуешь и выбираешь.'
+    ],
+    challenging: [
+      'Даже если путь окажется не самым простым, пусть рядом найдутся поддержка и силы не потерять себя. Перемены не всегда приходят, чтобы что-то отнять.',
+      'Оставь в прошлом то, что больше не помогает тебе расти. Не бойся начинать заново — в этом тоже есть своя сила.',
+      'Пусть трудности не заставят забыть о хорошем. Береги себя, не требуй от себя невозможного и помни: любой долгий путь состоит из небольших шагов.'
+    ]
+  };
+
+  const sparksBox = wrap.querySelector('#tmSparks');
+  const deck = wrap.querySelector('#tmDeck');
+  const adviceHit = wrap.querySelector('#tmAdviceHit');
+  const adviceSlot = wrap.querySelector('#tmAdviceSlot');
+  const spread = wrap.querySelector('#tmSpread');
+  const hint = wrap.querySelector('#tmHint');
+  const summary = wrap.querySelector('#tmSummary');
+  const summaryTitle = wrap.querySelector('#tmSummaryTitle');
+  const summaryText = wrap.querySelector('#tmSummaryText');
+  const modeButtons = Array.from(wrap.querySelectorAll('.tm-mode-btn'));
+
+  const viewer = wrap.querySelector('#tmViewer');
+  const viewerClose = wrap.querySelector('#tmViewerClose');
+  const viewerArt = wrap.querySelector('#tmViewerArt');
+  const viewerPosition = wrap.querySelector('#tmViewerPosition');
+  const viewerName = wrap.querySelector('#tmViewerName');
+  const viewerText = wrap.querySelector('#tmViewerText');
+  const gallery = wrap.querySelector('#tmGallery');
+  const galleryOpen = wrap.querySelector('#tmGalleryOpen');
+  const galleryClose = wrap.querySelector('#tmGalleryClose');
+  const galleryGrid = wrap.querySelector('#tmGalleryGrid');
+  const gallerySubtitle = wrap.querySelector('#tmGallerySubtitle');
+
+  let currentMode = 'general';
+  let currentCards = [];
+  let adviceCard = null;
+  let busy = false;
+  let hasSpread = false;
+  let summaryTimer = null;
+  let lastFocusedElement = null;
+
+  /* ИСКРЫ */
+  if (sparksBox) {
+    for (let i = 0; i < 12; i++) {
+      const spark = document.createElement('span');
+      spark.className = 'tm-spark';
+      spark.style.left = (Math.random() * 100) + '%';
+      spark.style.animationDuration = (8 + Math.random() * 5) + 's';
+      spark.style.animationDelay = (Math.random() * 8) + 's';
+      spark.style.setProperty('--tm-drift', ((Math.random() - .5) * 90) + 'px');
+      sparksBox.appendChild(spark);
+    }
+  }
+
+  function shuffle(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function addFallback(container, card) {
+    const fallback = document.createElement('div');
+    fallback.className = 'tm-fallback';
+    const symbol = document.createElement('div');
+    symbol.className = 'tm-symbol';
+    symbol.textContent = card.symbol || '☽';
+    const name = document.createElement('div');
+    name.className = 'tm-name';
+    name.textContent = card.name;
+    fallback.appendChild(symbol);
+    fallback.appendChild(name);
+    container.appendChild(fallback);
+  }
+
+  function addCardImage(container, card) {
+    if (!card.img) {
+      addFallback(container, card);
+      return;
+    }
+    const img = document.createElement('img');
+    img.className = 'tm-card-img';
+    img.src = card.img;
+    img.alt = card.name;
+    img.loading = 'eager';
+    img.addEventListener('error', function() {
+      img.remove();
+      addFallback(container, card);
+    }, { once: true });
+    container.appendChild(img);
+  }
+
+  function makeCardFace(card) {
+    const face = document.createElement('div');
+    face.className = 'tm-card-face tm-front';
+    addCardImage(face, card);
+    return face;
+  }
+
+  function makeBackFace() {
+    const back = document.createElement('div');
+    back.className = 'tm-card-face tm-back';
+    if (CARD_BACK_IMAGE) {
+      back.style.backgroundImage = 'url("' + CARD_BACK_IMAGE + '")';
+      back.style.backgroundSize = 'cover';
+      back.style.backgroundPosition = 'center';
+    }
+    return back;
+  }
+
+  /* ГАЛЕРЕЯ КОЛОДЫ: берёт данные из того же массива, что и раздача. */
+  function renderGallery() {
+    if (!galleryGrid) return;
+    galleryGrid.innerHTML = '';
+    const readyImages = tarotCards.filter(card => Boolean(card.img)).length;
+    gallerySubtitle.textContent = 'Старшие Арканы · ' + tarotCards.length + ' карт · ' + readyImages + ' иллюстраций добавлено';
+
+    tarotCards.forEach(card => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'tm-gallery-card';
+      item.setAttribute('aria-label', 'Посмотреть карту ' + card.name + ' и её значение');
+
+      const art = document.createElement('div');
+      art.className = 'tm-gallery-art';
+      addCardImage(art, card);
+
+      const name = document.createElement('span');
+      name.className = 'tm-gallery-card-name';
+      name.textContent = card.name;
+      item.appendChild(art);
+      item.appendChild(name);
+
+      if (!card.img) {
+        const missing = document.createElement('span');
+        missing.className = 'tm-gallery-missing';
+        missing.textContent = 'иллюстрация добавится';
+        item.appendChild(missing);
+      }
+
+      item.addEventListener('click', () => {
+        openViewer(card, 'Галерея колоды', item, true);
+      });
+      galleryGrid.appendChild(item);
+    });
+  }
+
+  function openGallery() {
+    closeViewer();
+    renderGallery();
+    gallery.classList.add('open');
+    gallery.setAttribute('aria-hidden', 'false');
+    galleryOpen.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeGallery() {
+    gallery.classList.remove('open');
+    gallery.setAttribute('aria-hidden', 'true');
+    galleryOpen.setAttribute('aria-expanded', 'false');
+  }
+
+  const viewerPanel = wrap.querySelector('.tm-viewer-panel');
+  const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let viewerCloseTimer = null;
+  let hoverOpenTimer = null;
+  let viewerIsModal = false;
+
+  function positionHoverViewer(sourceButton) {
+    if (!sourceButton) return;
+    const rootRect = wrap.getBoundingClientRect();
+    const cardRect = sourceButton.getBoundingClientRect();
+    const panelWidth = Math.min(430, Math.max(260, rootRect.width - 16));
+    const panelHeight = viewerPanel.offsetHeight || 250;
+    let left = cardRect.right - rootRect.left + 12;
+    if (left + panelWidth > rootRect.width - 8) {
+      left = cardRect.left - rootRect.left - panelWidth - 12;
+    }
+    left = Math.max(8, Math.min(left, rootRect.width - panelWidth - 8));
+    let top = cardRect.top - rootRect.top + cardRect.height / 2 - panelHeight / 2;
+    top = Math.max(8, Math.min(top, Math.max(8, rootRect.height - panelHeight - 8)));
+    viewerPanel.style.left = left + 'px';
+    viewerPanel.style.top = top + 'px';
+    viewerPanel.style.width = panelWidth + 'px';
+  }
+
+  function openViewer(card, position, sourceButton, asModal) {
+    lastFocusedElement = sourceButton || document.activeElement;
+    viewerArt.innerHTML = '';
+    addCardImage(viewerArt, card);
+    viewerPosition.textContent = position;
+    viewerName.textContent = card.name;
+    viewerText.textContent = card.text;
+    viewerIsModal = Boolean(asModal);
+    viewer.classList.toggle('modal-view', viewerIsModal);
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    viewer.setAttribute('aria-modal', viewerIsModal ? 'true' : 'false');
+    if (viewerIsModal) {
+      document.documentElement.style.overflow = 'hidden';
+      window.setTimeout(() => viewerClose.focus(), 30);
+    } else {
+      document.documentElement.style.overflow = '';
+      requestAnimationFrame(() => positionHoverViewer(sourceButton));
+    }
+  }
+
+  function closeViewer() {
+    if (!viewer.classList.contains('open')) return;
+    window.clearTimeout(viewerCloseTimer);
+    window.clearTimeout(hoverOpenTimer);
+    viewer.classList.remove('open', 'modal-view');
+    viewer.setAttribute('aria-hidden', 'true');
+    viewer.setAttribute('aria-modal', 'false');
+    viewerIsModal = false;
+    document.documentElement.style.overflow = '';
+    viewerPanel.style.left = '';
+    viewerPanel.style.top = '';
+    viewerPanel.style.width = '';
+  }
+
+  function scheduleViewerClose() {
+    window.clearTimeout(viewerCloseTimer);
+    viewerCloseTimer = window.setTimeout(() => {
+      const panelHovered = viewerPanel && viewerPanel.matches(':hover');
+      const cardHovered = lastFocusedElement && lastFocusedElement.matches && lastFocusedElement.matches(':hover');
+      if (!panelHovered && !cardHovered && !viewerIsModal) closeViewer();
+    }, 360);
+  }
+
+  function bindHoverPreview(cardButton, card, position) {
+    if (!supportsHover) return;
+    cardButton.addEventListener('mouseenter', () => {
+      window.clearTimeout(viewerCloseTimer);
+      window.clearTimeout(hoverOpenTimer);
+      if (!cardButton.classList.contains('flipped')) {
+        cardButton.classList.add('flipped');
+        cardButton.setAttribute('aria-pressed', 'true');
+        checkSpreadComplete();
+      }
+      hoverOpenTimer = window.setTimeout(() => openViewer(card, position, cardButton, false), 140);
+    });
+    cardButton.addEventListener('mouseleave', scheduleViewerClose);
+    cardButton.addEventListener('focus', () => openViewer(card, position, cardButton, false));
+    cardButton.addEventListener('blur', scheduleViewerClose);
+  }
+
+  function moodOf(cards) {
+    const positive = cards.filter(card => card.mood === 'positive').length;
+    const challenging = cards.filter(card => card.mood === 'challenging').length;
+    const threshold = Math.ceil(cards.length * .4);
+    if (positive >= threshold && positive > challenging) return 'positive';
+    if (challenging >= threshold && challenging > positive) return 'challenging';
+    return 'neutral';
+  }
+
+  function showSummary() {
+    const mood = moodOf(currentCards);
+    const options = summaries[mood];
+    summaryTitle.textContent = SPREADS[currentMode].summaryTitle;
+    summaryText.textContent = options[Math.floor(Math.random() * options.length)];
+    summary.classList.add('show');
+    hint.textContent = 'Расклад завершён. Наводи курсор на карты, чтобы перечитать значения. Коснись правой колоды для нового расклада.';
+  }
+
+  function checkSpreadComplete() {
+    const flippedCount = spread.querySelectorAll('.tm-card.flipped').length;
+    if (flippedCount === currentCards.length && !summary.classList.contains('show')) {
+      window.clearTimeout(summaryTimer);
+      summaryTimer = window.setTimeout(showSummary, 550);
+    }
+  }
+
+  function revealCard(card, position, cardButton) {
+    if (!cardButton.classList.contains('flipped')) {
+      cardButton.classList.add('flipped');
+      cardButton.setAttribute('aria-pressed', 'true');
+      checkSpreadComplete();
+    }
+    openViewer(card, position, cardButton, true);
+  }
+
+  function makeTableCard(card, position, index) {
+    const slot = document.createElement('div');
+    slot.className = 'tm-slot';
+
+    const label = document.createElement('div');
+    label.className = 'tm-slot-label';
+    label.textContent = position;
+
+    const cardButton = document.createElement('button');
+    cardButton.type = 'button';
+    cardButton.className = 'tm-card';
+    cardButton.setAttribute('aria-label', 'Открыть карту: ' + position + ' — ' + card.name);
+    cardButton.setAttribute('aria-pressed', 'false');
+    cardButton.title = 'Наведи курсор, чтобы открыть значение карты';
+
+    const inner = document.createElement('div');
+    inner.className = 'tm-card-inner';
+    inner.appendChild(makeBackFace());
+    inner.appendChild(makeCardFace(card));
+    cardButton.appendChild(inner);
+    bindHoverPreview(cardButton, card, position);
+    cardButton.addEventListener('click', () => { if (!supportsHover) revealCard(card, position, cardButton); else { if (!cardButton.classList.contains('flipped')) { cardButton.classList.add('flipped'); cardButton.setAttribute('aria-pressed', 'true'); checkSpreadComplete(); } openViewer(card, position, cardButton, false); } });
+
+    slot.appendChild(label);
+    slot.appendChild(cardButton);
+    spread.appendChild(slot);
+    window.setTimeout(() => slot.classList.add('dealt'), 100 + index * 150);
+  }
+
+  function clearAdviceCard() {
+    adviceCard = null;
+    adviceSlot.innerHTML = '';
+    adviceSlot.classList.remove('show');
+  }
+
+  function clearSpreadElements() {
+    window.clearTimeout(summaryTimer);
+    spread.querySelectorAll('.tm-slot').forEach(slot => slot.classList.add('leaving'));
+    clearAdviceCard();
+    summary.classList.remove('show');
+    summaryTitle.textContent = '';
+    summaryText.textContent = '';
+  }
+
+  function setBusy(value) {
+    busy = value;
+    // Колода остаётся единственной кнопкой повторного замешивания: после раздачи подсказка меняется.
+    deck.disabled = value;
+    // Левая стопка доступна как дополнительная карта-совет только после основного расклада и один раз.
+    adviceHit.disabled = value || !hasSpread || Boolean(adviceCard);
+    deck.classList.toggle('busy', value);
+    adviceHit.classList.toggle('busy', value);
+  }
+
+  function deal() {
+    if (busy) return;
+    closeViewer();
+    setBusy(true);
+    hint.textContent = 'Колода перемешивается...';
+    summary.classList.remove('show');
+    summaryTitle.textContent = '';
+    summaryText.textContent = '';
+    spread.innerHTML = '';
+    spread.classList.remove('is-detailed');
+    clearAdviceCard();
+    hasSpread = true;
+
+    const config = SPREADS[currentMode];
+    currentCards = shuffle(tarotCards).slice(0, config.count);
+    spread.classList.toggle('is-detailed', currentMode === 'detailed');
+    currentCards.forEach((card, index) => makeTableCard(card, config.labels[index], index));
+
+    deck.dataset.hint = 'Новый расклад';
+    window.setTimeout(() => {
+      hint.textContent = config.hint + ' Чтобы начать заново, снова коснись правой колоды. Слева можно вытянуть карту-совет.';
+      setBusy(false);
+    }, 100 + config.count * 150 + 350);
+  }
+
+  function startNewSpread() {
+    if (busy) return;
+    if (!hasSpread) {
+      deal();
+      return;
+    }
+    closeViewer();
+    setBusy(true);
+    hint.textContent = 'Старый расклад исчезает...';
+    clearSpreadElements();
+    window.setTimeout(() => {
+      spread.innerHTML = '';
+      hasSpread = false;
+      setBusy(false);
+      deal();
+    }, 320);
+  }
+
+  function drawAdvice() {
+    if (busy || !hasSpread) return;
+    if (adviceCard) {
+      const existingButton = adviceSlot.querySelector('.tm-card');
+      openViewer(adviceCard, 'Карта-совет', existingButton);
+      return;
+    }
+
+    setBusy(true);
+    const used = new Set(currentCards);
+    const remaining = tarotCards.filter(card => !used.has(card));
+    const source = remaining.length ? remaining : tarotCards;
+    adviceCard = shuffle(source)[0];
+
+    adviceSlot.innerHTML = '';
+    const label = document.createElement('div');
+    label.className = 'tm-advice-label';
+    label.textContent = 'Совет';
+
+    const cardButton = document.createElement('button');
+    cardButton.type = 'button';
+    cardButton.className = 'tm-card';
+    cardButton.setAttribute('aria-label', 'Открыть карту-совет: ' + adviceCard.name);
+    cardButton.setAttribute('aria-pressed', 'false');
+    cardButton.title = 'Наведи курсор, чтобы открыть карту-совет';
+    const inner = document.createElement('div');
+    inner.className = 'tm-card-inner';
+    inner.appendChild(makeBackFace());
+    inner.appendChild(makeCardFace(adviceCard));
+    cardButton.appendChild(inner);
+    bindHoverPreview(cardButton, adviceCard, 'Карта-совет');
+    cardButton.addEventListener('click', () => {
+      if (!cardButton.classList.contains('flipped')) {
+        cardButton.classList.add('flipped');
+        cardButton.setAttribute('aria-pressed', 'true');
+      }
+      openViewer(adviceCard, 'Карта-совет', cardButton, !supportsHover);
+    });
+
+    adviceSlot.appendChild(label);
+    adviceSlot.appendChild(cardButton);
+    requestAnimationFrame(() => adviceSlot.classList.add('show'));
+    hint.textContent = 'Колода оставила для тебя отдельный совет. Наведи курсор на карту, чтобы прочитать его.';
+    window.setTimeout(() => cardButton.classList.add('flipped'), 120);
+    if (!supportsHover) window.setTimeout(() => openViewer(adviceCard, 'Карта-совет', cardButton, true), 390);
+    window.setTimeout(() => {
+      hint.textContent = 'Карта-совет открыта. Для нового расклада коснись правой колоды.';
+      setBusy(false);
+    }, 420);
+  }
+
+  function changeMode(mode) {
+    if (!SPREADS[mode] || mode === currentMode || busy) return;
+    currentMode = mode;
+    modeButtons.forEach(button => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    closeViewer();
+    clearSpreadElements();
+    spread.innerHTML = '';
+    spread.classList.remove('is-detailed');
+    currentCards = [];
+    hasSpread = false;
+    setBusy(false);
+    deck.dataset.hint = mode === 'general' ? 'Вытянуть три карты' : 'Вытянуть пять карт';
+    hint.textContent = mode === 'general'
+      ? 'Общий расклад: три карты. Нажми на колоду справа, чтобы начать.'
+      : 'Подробный расклад: пять карт. Нажми на колоду справа, чтобы начать.';
+  }
+
+  /* СОБЫТИЯ */
+  deck.addEventListener('click', startNewSpread);
+  adviceHit.addEventListener('click', drawAdvice);
+  modeButtons.forEach(button => button.addEventListener('click', () => changeMode(button.dataset.mode)));
+  galleryOpen.addEventListener('click', openGallery);
+  galleryClose.addEventListener('click', closeGallery);
+  gallery.addEventListener('click', event => { if (event.target === gallery) closeGallery(); });
+  viewerClose.addEventListener('click', closeViewer);
+  viewerPanel.addEventListener('mouseenter', () => window.clearTimeout(viewerCloseTimer));
+  viewerPanel.addEventListener('mouseleave', scheduleViewerClose);
+  viewer.addEventListener('click', event => {
+    if (viewerIsModal && event.target === viewer) closeViewer();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (viewer.classList.contains('open')) closeViewer();
+    else if (gallery.classList.contains('open')) closeGallery();
+  });
+  // Начальное состояние: можно выбрать колоду и вытянуть основной расклад.
+  setBusy(false);
+})();
+</script>
+</div>
+        </div>
+    </div>
+
     <button id="dev-toggle" onclick="toggleDevMode()">[Режим разработчика: Выкл]</button>
 
     <script>
@@ -328,7 +1587,7 @@
             "https://images.unsplash.com/photo-1547754980-3df97fed72a8?q=80&w=1000&auto=format&fit=crop", // Лес
             "https://images.unsplash.com/photo-1477601263568-180e2c6d046e?q=80&w=1000&auto=format&fit=crop", // Снеговики
             "https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=1000&auto=format&fit=crop", // Поляна
-            "assets/images/winter_room.jpg" // Запасной вариант
+            "winter_room.jpg" // Запасной вариант
         ];
         let currentWindowImg = 0;
 
@@ -434,6 +1693,11 @@
         function openModal(id) { document.getElementById(id).classList.add('active'); }
         function closeModal(id) {
             document.getElementById(id).classList.remove('active');
+            if (id === 'modal-tarot') {
+                const viewer = document.querySelector('#tarotMsg .tm-viewer');
+                if (viewer) { viewer.classList.remove('open', 'modal-view'); viewer.setAttribute('aria-hidden', 'true'); }
+                document.documentElement.style.overflow = '';
+            }
             if (id === 'modal-gift' || id === 'modal-advent') {
                 const audios = document.querySelectorAll('audio');
                 audios.forEach(a => { if(a.id !== 'bg-radio') a.pause(); });
@@ -507,6 +1771,7 @@
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
                 if (event.target.id === 'modal-gift') closeModal('modal-gift');
+                else if (event.target.id === 'modal-tarot') closeModal('modal-tarot');
                 else event.target.classList.remove('active');
             }
         }
