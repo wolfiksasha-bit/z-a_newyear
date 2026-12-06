@@ -495,7 +495,365 @@
             #modal-tarot .tarot-cabinet-note { font-size: 1rem; margin-bottom: 5px; }
         }
 
-    </style>
+    
+
+        /* ======================================================
+           ДОПОЛНИТЕЛЬНЫЕ ИНТЕРАКТИВЫ КОМНАТЫ
+           Все эффекты привязаны к предметам, а не к большим зонам.
+           ====================================================== */
+
+        /* Снег снаружи начинает идти только при наведении на окно. */
+        #spot-window { top: 13%; left: 5%; width: 37%; height: 48%; }
+        #spot-radio { top: 60%; left: 12%; width: 12%; height: 15%; }
+        #spot-window .window-hover-snow {
+            position: absolute;
+            top: 8%; left: 7%; width: 84%; height: 83%;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s ease;
+            clip-path: inset(0 round 2px);
+        }
+        #spot-window:not(.is-locked):hover .window-hover-snow { opacity: 1; }
+        .window-hover-flake {
+            position: absolute;
+            top: -8%;
+            border-radius: 50%;
+            background: rgba(245, 249, 255, .95);
+            box-shadow: 0 0 5px rgba(220,238,255,.75);
+            opacity: .8;
+            animation: windowHoverSnow linear infinite;
+        }
+        @keyframes windowHoverSnow {
+            0% { transform: translate3d(0,-8px,0); opacity: 0; }
+            12% { opacity: .85; }
+            88% { opacity: .7; }
+            100% { transform: translate3d(var(--snow-drift), 115%, 0); opacity: 0; }
+        }
+
+        /* Телевизор: мерцает именно экран, а не вся зона телевизора. */
+        #spot-tv .tv-flicker {
+            position: absolute;
+            top: 10%; left: 7%; width: 86%; height: 72%;
+            overflow: hidden;
+            border-radius: 7px;
+            opacity: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(112deg, transparent 0 22%, rgba(196,225,255,.12) 36%, transparent 52%),
+                radial-gradient(ellipse at 50% 45%, rgba(152,205,255,.16), rgba(75,133,190,.05) 58%, transparent 76%);
+            mix-blend-mode: screen;
+            transition: opacity .2s ease;
+        }
+        #spot-tv:not(.is-locked):hover .tv-flicker {
+            opacity: .95;
+            animation: tvScreenFlicker .16s steps(2, end) infinite;
+        }
+        @keyframes tvScreenFlicker {
+            0%, 100% { filter: brightness(.9); opacity: .5; }
+            35% { filter: brightness(1.45); opacity: .95; }
+            62% { filter: brightness(.72); opacity: .38; }
+        }
+
+        /* Ёлка: отдельные лампочки, без подсветки всей области. */
+        #spot-tree { top: 8%; left: 43%; width: 37%; height: 78%; }
+        #spot-tree .sparkle-overlay { background: none !important; animation: none !important; opacity: 0 !important; }
+        #spot-tree .tree-lights {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        #spot-tree .tree-bulb {
+            position: absolute;
+            width: clamp(4px, .48vw, 7px);
+            height: clamp(4px, .48vw, 7px);
+            border-radius: 50%;
+            background: var(--bulb-color, #ffd78b);
+            opacity: .36;
+            box-shadow: 0 0 3px 1px var(--bulb-color, #ffd78b), 0 0 8px 2px rgba(255,185,91,.25);
+            transform: scale(.85);
+            transition: opacity .2s ease;
+        }
+        #spot-tree:not(.is-locked):hover .tree-bulb {
+            animation: treeBulbTwinkle var(--bulb-speed, 1.8s) ease-in-out infinite alternate;
+            animation-delay: var(--bulb-delay, 0s);
+        }
+        @keyframes treeBulbTwinkle {
+            0% { opacity: .22; transform: scale(.72); filter: brightness(.9); }
+            55% { opacity: .98; transform: scale(1.3); filter: brightness(1.6); }
+            100% { opacity: .55; transform: scale(.95); filter: brightness(1.1); }
+        }
+
+        /* Верхушка ёлки — отдельная зона, которую можно зажечь. */
+        #spot-star {
+            top: 7.5%; left: 58.5%; width: 6.5%; height: 10%;
+            z-index: 27;
+            border-radius: 50%;
+        }
+        #spot-star .star-aura {
+            position: absolute;
+            inset: -35%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,225,153,.48), rgba(255,190,92,.14) 38%, transparent 72%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+        }
+        #spot-star:not(.is-locked):hover .star-aura,
+        #spot-star.is-lit .star-aura { opacity: 1; }
+        #spot-star.is-lit .star-aura { animation: starPulse 1.8s ease-in-out infinite; }
+        @keyframes starPulse {
+            0%,100% { transform: scale(.88); filter: brightness(.9); }
+            50% { transform: scale(1.2); filter: brightness(1.65); }
+        }
+        .room-meteor {
+            position: absolute;
+            z-index: 19;
+            left: 7.5%; top: 29%;
+            width: 25%; height: 2px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-120%, -20px) rotate(13deg);
+            transform-origin: left center;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.08) 18%, rgba(218,237,255,.92) 78%, #fff 100%);
+            box-shadow: 0 0 7px 2px rgba(197,225,255,.7);
+        }
+        #room.meteor-active .room-meteor { animation: meteorAcrossWindow 1.15s ease-out forwards; }
+        @keyframes meteorAcrossWindow {
+            0% { opacity: 0; transform: translate(-120%, -24px) rotate(13deg); }
+            15% { opacity: 1; }
+            75% { opacity: .95; }
+            100% { opacity: 0; transform: translate(125%, 18px) rotate(13deg); }
+        }
+
+        /* Кружки: пар появляется над конкретной чашкой. */
+        #spot-mug { top: 66.5%; left: 24.5%; width: 5.5%; height: 9%; }
+        #spot-window-mug { top: 50%; left: 14%; width: 6%; height: 10%; }
+        .mug-steam {
+            position: absolute;
+            left: 22%; top: -39%;
+            width: 58%; height: 60%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+        }
+        #spot-mug:not(.is-locked):hover .mug-steam,
+        #spot-window-mug:not(.is-locked):hover .mug-steam { opacity: .95; }
+        .mug-steam i {
+            position: absolute;
+            bottom: 0;
+            width: 6px; height: 85%;
+            border-left: 1.5px solid rgba(238,232,218,.65);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: mugSteam 2.4s ease-in-out infinite;
+        }
+        .mug-steam i:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .mug-steam i:nth-child(2) { left: 43%; height: 100%; animation-delay: .65s; }
+        .mug-steam i:nth-child(3) { left: 75%; height: 72%; animation-delay: 1.25s; }
+        @keyframes mugSteam {
+            0% { transform: translate(0, 7px) scale(.7); opacity: 0; }
+            25% { opacity: .7; }
+            100% { transform: translate(5px, -20px) scale(1.25); opacity: 0; }
+        }
+
+        /* Фонарь и свеча: подсвечиваем только стекло и пламя, не прямоугольник хотспота. */
+        #spot-lantern { top: 47%; left: 36.5%; width: 6.5%; height: 15%; }
+        #spot-candle { top: 49%; left: 7%; width: 5.8%; height: 13%; }
+        #spot-lantern::before,
+        #spot-candle::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(255,178,78,.4), rgba(255,145,54,.12) 42%, transparent 72%);
+            opacity: .12;
+            filter: blur(5px);
+            pointer-events: none;
+            transition: opacity .35s ease;
+        }
+        #spot-lantern:not(.is-locked):hover::before,
+        #spot-candle:not(.is-locked):hover::before,
+        #room.lantern-lit #spot-lantern::before,
+        #room.candle-lit #spot-candle::before { opacity: 1; }
+        #spot-lantern .flame-flicker,
+        #spot-candle .flame-flicker {
+            position: absolute;
+            left: 42%; top: 27%; width: 16%; height: 24%;
+            border-radius: 50% 50% 45% 45%;
+            background: radial-gradient(ellipse, rgba(255,245,190,.95), rgba(255,177,73,.55) 58%, transparent 76%);
+            filter: blur(2px);
+            opacity: .18;
+            pointer-events: none;
+            transition: opacity .25s ease;
+        }
+        #spot-lantern:not(.is-locked):hover .flame-flicker,
+        #spot-candle:not(.is-locked):hover .flame-flicker,
+        #room.lantern-lit #spot-lantern .flame-flicker,
+        #room.candle-lit #spot-candle .flame-flicker {
+            opacity: 1;
+            animation: flameWaver .22s ease-in-out infinite alternate;
+        }
+        @keyframes flameWaver {
+            from { transform: scale(.86) rotate(-4deg); filter: blur(2px) brightness(.9); }
+            to { transform: scale(1.14) rotate(4deg); filter: blur(1px) brightness(1.35); }
+        }
+
+        /* Подарки под ёлкой — 14 самостоятельных точек адвента. */
+        #gift-cluster {
+            position: absolute;
+            z-index: 26;
+            left: 44.5%; bottom: 5.5%;
+            width: 22%; height: 15%;
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: clamp(2px, .28vw, 5px);
+            pointer-events: none;
+        }
+        #gift-cluster .room-present {
+            position: relative !important;
+            inset: auto !important;
+            width: 100%; height: 100%;
+            min-width: 0; min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 2px;
+            background: transparent;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform .22s ease, filter .22s ease, opacity .22s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #gift-cluster .room-present .present-box {
+            position: absolute;
+            left: 8%; top: 26%; width: 84%; height: 66%;
+            border: 1px solid rgba(24,16,12,.8);
+            border-radius: 2px;
+            background: linear-gradient(135deg, var(--gift-color, #785044), color-mix(in srgb, var(--gift-color, #785044) 70%, #17110e));
+            box-shadow: 0 3px 7px rgba(0,0,0,.7), inset 0 1px 2px rgba(255,230,205,.18);
+        }
+        #gift-cluster .present-ribbon-v {
+            position: absolute; top: 0; left: 43%; width: 16%; height: 100%;
+            background: rgba(196,157,112,.78);
+            box-shadow: 0 0 2px rgba(0,0,0,.35);
+        }
+        #gift-cluster .present-ribbon-h {
+            position: absolute; top: 38%; left: 0; width: 100%; height: 15%;
+            background: rgba(196,157,112,.72);
+        }
+        #gift-cluster .present-bow {
+            position: absolute; top: -17%; left: 34%; width: 32%; height: 24%;
+            border: 2px solid rgba(220,177,127,.9);
+            border-radius: 70% 70% 20% 70%;
+            transform: rotate(12deg);
+        }
+        #gift-cluster .present-number {
+            position: absolute; right: 2px; bottom: 1px;
+            color: rgba(255,238,218,.9);
+            font-family: 'Courier Prime', monospace;
+            font-size: clamp(7px, .7vw, 10px);
+            line-height: 1;
+            text-shadow: 0 1px 3px #000;
+        }
+        #gift-cluster .room-present.is-locked { filter: grayscale(1) brightness(.55); opacity: .72; cursor: not-allowed !important; }
+        #gift-cluster .room-present:not(.is-locked):hover {
+            z-index: 4;
+            transform: translateY(-4px) scale(1.12) rotate(-2deg);
+            filter: brightness(1.25);
+        }
+        #gift-cluster .room-present.opened { filter: brightness(1.12); }
+        #gift-cluster .room-present.opened .present-box { border-color: rgba(235,190,137,.9); box-shadow: 0 0 10px rgba(224,150,87,.4), 0 3px 7px rgba(0,0,0,.7); }
+        #gift-cluster .room-present:focus-visible { outline: 1px dashed #f0c08e; outline-offset: 1px; }
+
+        /* Короткие реакции предметов. */
+        #room-toast {
+            position: absolute;
+            z-index: 85;
+            left: 50%; bottom: 17%;
+            max-width: min(80vw, 460px);
+            padding: 9px 16px;
+            border: 1px solid rgba(217,119,54,.55);
+            border-radius: 5px;
+            color: #f0dfca;
+            background: rgba(16,12,10,.9);
+            box-shadow: 0 5px 18px rgba(0,0,0,.65);
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1rem, 1.8vw, 1.35rem);
+            text-align: center;
+            text-shadow: 0 1px 4px #000;
+            opacity: 0;
+            transform: translate(-50%, 8px);
+            pointer-events: none;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        #room-toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+        /* Карта зон для настройки координат. В обычном режиме полностью выключена. */
+        #zone-map-toggle {
+            position: fixed;
+            z-index: 1002;
+            right: 190px; bottom: 10px;
+            padding: 5px 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: #666;
+            background: rgba(10,10,10,.88);
+            font: 0.8rem 'Courier Prime', monospace;
+            cursor: pointer;
+            transition: .25s;
+        }
+        #zone-map-toggle:hover { color: var(--accent); border-color: var(--accent); }
+        body.zone-map-on .hotspot {
+            outline: 1px dashed rgba(91,220,255,.95) !important;
+            background: rgba(60,185,220,.13) !important;
+        }
+        body.zone-map-on .hotspot::after {
+            content: attr(data-map-label);
+            position: absolute;
+            left: 50%; top: 50%;
+            transform: translate(-50%,-50%);
+            max-width: 95%;
+            padding: 3px 5px;
+            border: 1px solid rgba(91,220,255,.65);
+            border-radius: 3px;
+            color: #e9fbff;
+            background: rgba(0,10,16,.88);
+            font: 10px/1.2 'Courier Prime', monospace;
+            text-align: center;
+            white-space: normal;
+            text-shadow: 0 1px 3px #000;
+            pointer-events: none;
+            opacity: 1;
+        }
+        body.zone-map-on #gift-cluster .room-present::after {
+            content: attr(data-map-label);
+            top: auto; bottom: 100%;
+            width: max-content;
+            font-size: 8px;
+        }
+        body.zone-map-on #zone-map-toggle { color: #fff0dc; border-color: var(--accent); }
+
+        @media (max-width: 700px) {
+            #spot-tree { top: 7%; left: 41%; width: 40%; height: 79%; }
+            #spot-star { top: 7%; left: 57%; width: 9%; height: 11%; }
+            #spot-mug { top: 67%; left: 24%; width: 8%; height: 10%; }
+            #spot-window-mug { top: 50%; left: 12%; width: 9%; height: 11%; }
+            #spot-lantern { top: 47%; left: 35%; width: 9%; height: 16%; }
+            #spot-candle { top: 49%; left: 5%; width: 9%; height: 14%; }
+            #gift-cluster { left: 39%; bottom: 5%; width: 27%; height: 17%; gap: 2px; }
+            #gift-cluster .present-number { font-size: 7px; }
+            #zone-map-toggle { right: 10px; bottom: 58px; }
+            #room-toast { bottom: 20%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .window-hover-flake, #spot-tree .tree-bulb, .mug-steam i,
+            #spot-tv .tv-flicker, .flame-flicker, .room-meteor { animation-duration: .01ms !important; }
+        }
+</style>
 </head>
 <body>
 
@@ -519,19 +877,53 @@
         <!-- Елка с искрами -->
         <div class="hotspot" id="spot-tree" data-feature="tree">
             <div class="sparkle-overlay"></div>
-            <span>Потрогать игрушки</span>
+            <div class="tree-lights" id="tree-lights" aria-hidden="true"></div>
+            <span>Гирлянды на ёлке</span>
         </div>
 
         <!-- Остальные хотспоты -->
-        <div class="hotspot" id="spot-calendar" onclick="openModal('modal-advent')"><span>Подарки под елкой (Адвент)</span></div>
-        <div class="hotspot" id="spot-window" data-feature="window" onclick="openWindow()"><span>Выглянуть в окно</span></div>
-        <div class="hotspot" id="spot-tv" data-feature="tv" onclick="openModal('modal-tv')"><span>Включить телевизор</span></div>
+        <div class="hotspot" id="spot-calendar" data-map-label="Адвент-календарь" onclick="openModal('modal-advent')"><span>Подарки под елкой (Адвент)</span></div>
+        <div class="hotspot" id="spot-window" data-feature="window" onclick="openWindow()">
+            <div class="window-hover-snow" id="window-hover-snow" aria-hidden="true"></div>
+            <span>Выглянуть в окно</span>
+        </div>
+        <div class="hotspot" id="spot-tv" data-feature="tv" onclick="openModal('modal-tv')">
+            <i class="tv-flicker" aria-hidden="true"></i>
+            <span>Включить телевизор</span>
+        </div>
         <div class="hotspot" id="spot-book" data-feature="book" onclick="openModal('modal-book')"><span>Записи фотографа</span></div>
         <div class="hotspot" id="spot-photos" data-feature="photos" onclick="openModal('modal-gallery')"><span>Старые фото</span></div>
         <div class="hotspot" id="spot-stocking" data-feature="stocking" onclick="openModal('modal-stocking')"><span>Носок</span></div>
         <div class="hotspot" id="spot-bear" data-feature="bear" onclick="openModal('modal-bear')"><span>Плюшевый мишка</span></div>
         <div class="hotspot" id="spot-radio" data-feature="radio" onclick="toggleRadio()"><span>Включить радио</span></div>
         <div class="hotspot" id="spot-tarot" data-feature="tarot" onclick="openModal('modal-tarot')"><span>Старый шкаф — карты Таро</span></div>
+
+        <!-- Новые маленькие интерактивы -->
+        <div class="hotspot" id="spot-star" data-feature="star" onclick="lightStar()">
+            <i class="star-aura" aria-hidden="true"></i>
+            <span>Зажечь звезду — загадать желание</span>
+        </div>
+        <div class="hotspot" id="spot-mug" data-feature="mug" onclick="showMugNote('radio')">
+            <div class="mug-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>Кружка у радиоприёмника</span>
+        </div>
+        <div class="hotspot" id="spot-window-mug" data-feature="mug" onclick="showMugNote('window')">
+            <div class="mug-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>Чья-то недопитая кружка</span>
+        </div>
+        <div class="hotspot" id="spot-lantern" data-feature="lantern" onclick="toggleRoomLight('lantern')">
+            <i class="flame-flicker" aria-hidden="true"></i>
+            <span>Зажечь фонарь</span>
+        </div>
+        <div class="hotspot" id="spot-candle" data-feature="candle" onclick="toggleRoomLight('candle')">
+            <i class="flame-flicker" aria-hidden="true"></i>
+            <span>Зажечь свечу</span>
+        </div>
+
+        <!-- Каждый из четырнадцати подарков открывается в свой день адвента. -->
+        <div id="gift-cluster" aria-label="Отдельные новогодние подарки"></div>
+        <div class="room-meteor" aria-hidden="true"></div>
+        <div id="room-toast" aria-live="polite" aria-atomic="true"></div>
     </div>
 
     <!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
@@ -1383,6 +1775,43 @@
 }
 
     
+
+
+        /* --- ТОЧНАЯ ПОДГОНКА ИНТЕРАКТИВНЫХ ЗОН ПОД ТЕКУЩУЮ КОМНАТУ --- */
+        /* Экран телевизора и корпус полностью попадают в активную область. */
+        #spot-tv { top: 16.5%; right: 2.5%; width: 18%; height: 30%; }
+
+        /* Кружка на подоконнике — справа, рядом с фонарём; вторая кружка остаётся у радио. */
+        #spot-window-mug { top: 49.5%; left: 33.2%; width: 4.1%; height: 9%; }
+        #spot-mug { top: 70.5%; left: 25%; width: 4.1%; height: 7.5%; }
+
+        /* Фонарь и свеча попадают на сами предметы, не захватывая большое окно. */
+        #spot-lantern { top: 44%; left: 37.5%; width: 5%; height: 14%; }
+        #spot-candle { top: 49%; left: 8.5%; width: 5.2%; height: 9%; }
+
+        /* Ряд подарков охватывает все коробки под ёлкой. */
+        #gift-cluster { left: 44.5%; bottom: 10%; width: 31%; height: 15%; }
+        #gift-cluster .room-present { min-height: 0; }
+        #gift-cluster .room-present:hover .present-number,
+        #gift-cluster .room-present:focus-visible .present-number {
+            color: #fff8e9;
+            text-shadow: 0 0 7px rgba(255,215,157,.9), 0 1px 3px #000;
+        }
+
+        /* При касании на устройствах без hover можно закрепить мерцание гирлянды нажатием. */
+        #spot-tree.tree-active .tree-bulb {
+            animation: treeBulbTwinkle var(--bulb-speed, 1.8s) ease-in-out infinite alternate;
+            animation-delay: var(--bulb-delay, 0s);
+        }
+
+        @media (max-width: 700px) {
+            #spot-tv { top: 17%; right: 1.5%; width: 20%; height: 31%; }
+            #spot-window-mug { top: 49%; left: 30.5%; width: 6%; height: 10%; }
+            #spot-mug { top: 70%; left: 23.5%; width: 7%; height: 9%; }
+            #spot-lantern { top: 43%; left: 36%; width: 8%; height: 16%; }
+            #spot-candle { top: 48%; left: 6.5%; width: 8%; height: 12%; }
+            #gift-cluster { left: 37%; bottom: 8%; width: 34%; height: 17%; }
+        }
 </style>
 <div class="tm-bg-glow"></div>
 <div class="tm-sparks" id="tmSparks"></div>
@@ -1984,6 +2413,7 @@
     </div>
 
     <button id="dev-toggle" onclick="toggleDevMode()">[Режим разработчика: Выкл]</button>
+    <button id="zone-map-toggle" type="button" onclick="toggleZoneMap()">[Карта зон: Выкл]</button>
 
     <script>
         // --- НАСТРОЙКИ ---
@@ -2005,8 +2435,17 @@
             photos:   { day: 23, name: 'Фотогалерея' },
             stocking: { day: 24, name: 'Новогодний носок' },
             tarot:    { day: 25, name: 'Таро в старом шкафу' },
-            tv:       { day: 31, name: 'Телевизор' }
+            mug:      { day: 26, name: 'Кружки и горячий чай' },
+            lantern:  { day: 27, name: 'Фонарь' },
+            candle:   { day: 28, name: 'Свеча' },
+            tv:       { day: 31, name: 'Телевизор' },
+            star:     { day: 22, name: 'Звезда на ёлке' }
         };
+
+        // Отдельная зона для каждого подарка: 18–31 декабря.
+        for (let giftDay = 18; giftDay <= 31; giftDay++) {
+            roomUnlocks[`gift-${giftDay}`] = { day: giftDay, name: `Подарок ${giftDay} декабря` };
+        }
 
         function isRoomFeatureUnlocked(featureKey, now = new Date()) {
             const feature = roomUnlocks[featureKey];
@@ -2028,6 +2467,7 @@
                 hotspot.title = locked
                     ? `${feature.name} откроется ${feature.day} декабря`
                     : feature.name;
+                hotspot.dataset.mapLabel = feature.name;
 
                 const hint = hotspot.querySelector('span');
                 if (hint) {
@@ -2068,6 +2508,26 @@
             31: { title: "С Новым Годом!", type: "text", content: "<h3 style='color:var(--accent);'>Поздравляем!</h3><br>Живите, боритесь и помните: хорошие воспоминания тоже нуждаются в убежище.<br><br><b>Ваш Фотограф.</b>" }
         };
 
+        // --- ПОДАРКИ ПОД ЁЛКОЙ: КАЖДЫЙ ДЕНЬ — ОТДЕЛЬНЫЙ ПРЕДМЕТ ---
+        const giftCluster = document.getElementById('gift-cluster');
+        const giftPalette = ['#80503f', '#596b55', '#8a6847', '#704b50', '#6a6250', '#795b3e', '#50636a'];
+        for (let day = 18; day <= 31; day++) {
+            const gift = document.createElement('button');
+            gift.type = 'button';
+            gift.className = 'hotspot room-present is-locked';
+            gift.id = `gift-spot-${day}`;
+            gift.dataset.day = String(day);
+            gift.dataset.feature = `gift-${day}`;
+            gift.style.setProperty('--gift-color', giftPalette[(day - 18) % giftPalette.length]);
+            gift.setAttribute('aria-label', `Подарок ${day} декабря`);
+            gift.innerHTML = `<i class="present-box"><i class="present-ribbon-v"></i><i class="present-ribbon-h"></i><i class="present-bow"></i><b class="present-number">${day}</b></i>`;
+            gift.title = `Подарок откроется ${day} декабря`;
+            gift.addEventListener('click', () => {
+                if (isRoomFeatureUnlocked(gift.dataset.feature)) openGift(day, gift);
+            });
+            giftCluster.appendChild(gift);
+        }
+
         // --- 1. ГЕНЕРАЦИЯ АДВЕНТА ---
         const adventGrid = document.getElementById('advent-grid');
         const today = new Date();
@@ -2075,6 +2535,7 @@
         for (let day = 18; day <= 31; day++) {
             const box = document.createElement('div');
             box.className = 'day-box';
+            box.dataset.day = String(day);
             box.innerHTML = `<span class="day-number">${day}</span><span class="day-caption">декабря</span>`;
             
             const targetDate = new Date(YEAR, MONTH, day);
@@ -2089,6 +2550,21 @@
             }
             adventGrid.appendChild(box);
         }
+
+        // Состояния календаря пересчитываются отдельно от подарков комнаты,
+        // чтобы новый день открывался без перезагрузки страницы.
+        function refreshAdventCalendar(now = new Date()) {
+            adventGrid.querySelectorAll('.day-box').forEach(box => {
+                if (box.classList.contains('opened')) return;
+                const day = Number(box.dataset.day);
+                const unlocked = devMode || now >= new Date(YEAR, MONTH, day, 0, 0, 0, 0);
+                box.classList.toggle('locked', !unlocked);
+                box.classList.toggle('unlocked', unlocked);
+                box.title = unlocked ? `Открыть подарок за ${day} декабря` : `Откроется ${day} декабря`;
+                box.onclick = unlocked ? () => openGift(day, box) : () => shakeBox(box);
+            });
+        }
+        refreshAdventCalendar();
 
         // --- 2. ОКНО (Снег внутри) ---
         function openWindow() {
@@ -2121,12 +2597,53 @@
         const treeSpot = document.getElementById('spot-tree');
         const room = document.getElementById('room');
 
+        // Снежинки на фоне окна: включаются CSS только при наведении на само окно.
+        const hoverSnow = document.getElementById('window-hover-snow');
+        if (hoverSnow && !hoverSnow.dataset.ready) {
+            hoverSnow.dataset.ready = '1';
+            for (let i = 0; i < 34; i++) {
+                const flake = document.createElement('i');
+                flake.className = 'window-hover-flake';
+                flake.style.left = `${Math.random() * 100}%`;
+                const size = 1.5 + Math.random() * 3.2;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.animationDuration = `${3.8 + Math.random() * 5.5}s`;
+                flake.style.animationDelay = `${-Math.random() * 9}s`;
+                flake.style.setProperty('--snow-drift', `${(Math.random() - .5) * 28}px`);
+                hoverSnow.appendChild(flake);
+            }
+        }
+
+        // Лампочки располагаются по силуэту ёлки и мерцают по отдельности.
+        const treeLights = document.getElementById('tree-lights');
+        if (treeLights && !treeLights.dataset.ready) {
+            treeLights.dataset.ready = '1';
+            const bulbPoints = [
+                [47,5],[61,12],[32,17],[75,22],[51,26],[20,31],[66,36],
+                [39,42],[84,47],[57,51],[26,57],[71,63],[43,68],[17,74],
+                [59,79],[34,85],[76,90],[52,96]
+            ];
+            const bulbColors = ['#ffcf83','#fff0c4','#e7b96d','#f6d89c'];
+            bulbPoints.forEach((point, index) => {
+                const bulb = document.createElement('i');
+                bulb.className = 'tree-bulb';
+                bulb.style.left = `${point[0]}%`;
+                bulb.style.top = `${point[1]}%`;
+                bulb.style.setProperty('--bulb-delay', `${-(index * .27)}s`);
+                bulb.style.setProperty('--bulb-speed', `${1.2 + (index % 5) * .28}s`);
+                bulb.style.setProperty('--bulb-color', bulbColors[index % bulbColors.length]);
+                treeLights.appendChild(bulb);
+            });
+        }
+
         // Заблокированные предметы остаются видимыми и показывают дату открытия,
         // но не запускают обработчики до наступления своего дня адвента.
         room.addEventListener('click', event => {
             const hotspot = event.target.closest('.hotspot[data-feature]');
             if (!hotspot) return;
             if (isRoomFeatureUnlocked(hotspot.dataset.feature)) return;
+            if (hotspot.classList.contains('room-present')) shakeBox(hotspot);
             event.preventDefault();
             event.stopPropagation();
             event.stopImmediatePropagation();
@@ -2135,7 +2652,7 @@
         // Первый экран сразу получает корректные состояния, затем проверка повторяется,
         // чтобы предметы открывались и без перезагрузки страницы в полночь.
         refreshRoomUnlocks();
-        window.setInterval(refreshRoomUnlocks, 60 * 1000);
+        window.setInterval(() => { refreshRoomUnlocks(); refreshAdventCalendar(); }, 60 * 1000);
 
         const wishes = [
             "С Новым годом!", "Мы выжили!", "За Фроста!", 
@@ -2148,6 +2665,23 @@
             if (!isRoomFeatureUnlocked('tree')) return;
             for(let i=0; i < 4; i++) {
                 setTimeout(createFloatingWish, i * 300);
+            }
+        });
+
+        // На сенсорных экранах нет наведения: нажатие закрепляет/снимает мерцание гирлянды.
+        treeSpot.setAttribute('role', 'button');
+        treeSpot.setAttribute('tabindex', '0');
+        treeSpot.setAttribute('aria-label', 'Включить или выключить мерцание гирлянды на ёлке');
+        function toggleTreeLights() {
+            if (!isRoomFeatureUnlocked('tree')) return;
+            const active = treeSpot.classList.toggle('tree-active');
+            showRoomToast(active ? 'Гирлянда на ёлке мерцает чуть ярче.' : 'Гирлянда снова мерцает вполсилы.');
+        }
+        treeSpot.addEventListener('click', toggleTreeLights);
+        treeSpot.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleTreeLights();
             }
         });
 
@@ -2181,20 +2715,71 @@
             }
         }
 
+        let roomToastTimer = null;
+        function showRoomToast(message) {
+            const toast = document.getElementById('room-toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('visible');
+            window.clearTimeout(roomToastTimer);
+            roomToastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2600);
+        }
+
+        function showMugNote(place) {
+            if (place === 'window') {
+                showRoomToast('Чай ещё тёплый. Кто-то только что отошёл от окна.');
+            } else {
+                showRoomToast('Кружка пережила ещё одну зиму. Чай, кажется, тоже.');
+            }
+        }
+
+        function toggleRoomLight(which) {
+            const className = which === 'lantern' ? 'lantern-lit' : 'candle-lit';
+            const spot = document.getElementById(which === 'lantern' ? 'spot-lantern' : 'spot-candle');
+            const isOn = room.classList.toggle(className);
+            const hint = spot ? spot.querySelector('span') : null;
+            if (hint) hint.textContent = isOn
+                ? (which === 'lantern' ? 'Погасить фонарь' : 'Погасить свечу')
+                : (which === 'lantern' ? 'Зажечь фонарь' : 'Зажечь свечу');
+            if (spot) spot.title = isOn
+                ? (which === 'lantern' ? 'Погасить фонарь' : 'Погасить свечу')
+                : (which === 'lantern' ? 'Зажечь фонарь' : 'Зажечь свечу');
+            showRoomToast(isOn ? 'Маленький огонёк снова освещает убежище.' : 'Огонёк погас.');
+        }
+
+        function lightStar() {
+            if (!isRoomFeatureUnlocked('star')) return;
+            const star = document.getElementById('spot-star');
+            star.classList.add('is-lit');
+            room.classList.remove('meteor-active');
+            // Перезапускаем анимацию падающей звезды при каждом нажатии.
+            void room.offsetWidth;
+            room.classList.add('meteor-active');
+            window.setTimeout(() => room.classList.remove('meteor-active'), 1250);
+            showRoomToast('Загадай желание. Пока никто не смотрит.');
+        }
+
+        function toggleZoneMap() {
+            const enabled = document.body.classList.toggle('zone-map-on');
+            const button = document.getElementById('zone-map-toggle');
+            if (button) button.textContent = `[Карта зон: ${enabled ? 'Вкл' : 'Выкл'}]`;
+        }
+
         function shakeBox(box) {
             box.classList.add('shake');
             setTimeout(() => box.classList.remove('shake'), 400);
         }
 
         function openGift(day, box) {
-            if (!box.classList.contains('opened')) {
-                box.classList.remove('unlocked');
-                box.classList.add('opened');
-            }
-
             const data = adventData[day];
             if (!data) return;
 
+            // При открытии из комнаты и из календаря синхронизируем обе версии подарка.
+            document.querySelectorAll(`[data-day="${day}"].day-box, [data-day="${day}"].room-present`).forEach(item => {
+                item.classList.remove('locked', 'unlocked', 'is-locked');
+                item.classList.add('opened');
+            });
+            if (box) box.classList.add('opened');
             document.getElementById('gift-title').innerText = `День ${day}: ${data.title}`;
             const body = document.getElementById('gift-body');
             body.innerHTML = ''; 
