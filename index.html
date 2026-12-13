@@ -954,8 +954,18 @@
             width: min(1000px,94vw); max-width: 1000px; max-height: 92vh;
             padding: 34px clamp(18px,4vw,48px) 28px;
             border: 1px solid rgba(217,119,54,.6); border-radius: 10px;
-            background: radial-gradient(ellipse at 50% 0%,rgba(137,77,43,.2),transparent 60%),
-                linear-gradient(145deg,rgba(34,27,22,.98),rgba(13,11,10,.98));
+            background-color: #17110d;
+
+background-image:
+    linear-gradient(
+        rgba(10, 8, 6, .48),
+        rgba(10, 8, 6, .58)
+    ),
+    url("/z-a_newyear/modal_background.png");
+
+background-position: center;
+background-size: cover;
+background-repeat: no-repeat;
         }
         #modal-advent .advent-board-heading { position: static; width: auto; margin: 0 35px 22px; text-align:center; }
         #modal-advent .advent-board-heading h2 { color:#f1d7bc; font-size:clamp(2rem,4vw,3rem); }
@@ -1240,7 +1250,7 @@
             background:linear-gradient(transparent,rgba(10,8,7,.9));text-shadow:0 1px 3px #000;
         }
         .character-detail-view {
-            display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:20px;
+            display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
             align-items:stretch;height:100%;min-height:0;
         }
         .character-detail-portrait {
@@ -1319,7 +1329,7 @@ background: #100c09;
         <span>Радио (нажми, чтобы выключить)</span>
     </div>
     <audio id="bg-radio" loop>
-        <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
+        <source src="we_were_here.mp3" type="audio/mpeg">
     </audio>
 
     <div id="room">
