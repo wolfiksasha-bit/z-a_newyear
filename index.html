@@ -992,9 +992,8 @@
             #modal-advent .day-number { font-size:2rem; }
         }
 
-        /* Универсальная карусель: окно и постеры. */
-        .media-carousel-panel { width:min(1100px,94vw);max-width:1100px; }
-        .poster-modal-content { width:min(1100px,96vw);max-width:1100px; }
+        /* Универсальная карусель: окно и постеры. Постеры используют тот же кадр 16:9, что и окно. */
+        .media-carousel-panel,.poster-modal-content { width:min(1100px,94vw);max-width:1100px; }
         .media-carousel,.poster-carousel { position:relative;display:flex;align-items:center;justify-content:center;gap:12px; }
         .media-stage {
             position:relative;width:min(900px,100%);aspect-ratio:16/9;overflow:hidden;
@@ -1011,8 +1010,13 @@
         .media-arrow:hover { color:#fff0df;background:rgba(83,55,37,.92);border-color:#8a6547;box-shadow:0 5px 14px rgba(0,0,0,.4); }
         .media-caption,.media-counter { margin-top:10px;color:#d4c0aa;text-align:center;font-family:'Caveat',cursive;font-size:1.2rem; }
         .media-counter { font: .8rem 'Courier Prime',monospace;letter-spacing:2px;color:#a98d75; }
-        .poster-stage { display:grid;place-items:center;width:min(78vw,900px);height:min(72vh,720px);padding:10px;background:rgba(20,13,9,.18);border:1px solid rgba(83,58,40,.5);border-radius:5px; }
-        .poster-image { display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.62); }
+        .poster-stage {
+            display:grid;place-items:center;position:relative;overflow:hidden;
+            width:min(900px,100%);aspect-ratio:16/9;height:auto;max-height:72vh;
+            padding:0;background:#080808;border:8px solid #241811;border-radius:7px;
+            box-shadow:0 12px 35px rgba(0,0,0,.72);
+        }
+        .poster-image { display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#080808;box-shadow:none; }
         .poster-fallback { width:min(440px,100%);height:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.55); }
         .poster-fallback { display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10% 8%;text-align:center;color:#e6d4bd;background:linear-gradient(145deg,#29332c,#7b4e37 55%,#1a1b19);border:9px solid #2b211b;outline:1px solid #9a7652;outline-offset:-18px; }
         .poster-style-2 { background:linear-gradient(145deg,#252a32,#64705f 50%,#34241f); }
@@ -1152,43 +1156,107 @@
         }
         .advent-zone-link:hover { color:#fff5e8;border-color:#efbd87;box-shadow:0 0 15px rgba(217,119,54,.22);transform:translateY(-2px); }
 
-        /* Фотографии персонажей на стене — отдельная галерея поздравлений. */
-        .character-photo-modal-content { width:min(1080px,95vw);max-width:1080px; }
-        .character-photo-layout { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:20px;align-items:stretch; }
-        .character-photo-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start; }
-        .character-photo {
-            position:relative;min-width:0;aspect-ratio:3/4;padding:7px 7px 24px;
-            border:1px solid #654a35;border-radius:3px;background:#2c2018;
-            box-shadow:0 5px 14px rgba(0,0,0,.68);cursor:pointer;overflow:hidden;
-            transform:rotate(-1deg);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+        /* Портреты и поздравления: компактная сетка 5×2, затем единый режим чтения. */
+        .character-photo-modal-content {
+            width:min(1100px,94vw);max-width:1100px;max-height:90vh;overflow:hidden;
+            padding:22px 28px 18px;border:1px solid rgba(94,66,46,.86);
+            background:linear-gradient(145deg,#241c16 0%,#171310 58%,#120f0d 100%);
+            box-shadow:0 18px 55px rgba(0,0,0,.88),inset 0 0 28px rgba(105,72,48,.08);
         }
-        .character-photo:nth-child(even) { transform:rotate(1.2deg); }
-        .character-photo:hover,.character-photo.active { z-index:3;transform:translateY(-4px) rotate(0) scale(1.025);border-color:#98704e;box-shadow:0 9px 22px rgba(0,0,0,.78),0 0 9px rgba(110,77,52,.22); }
-        .character-photo img { position:absolute;inset:7px 7px 24px;width:calc(100% - 14px);height:calc(100% - 31px);object-fit:contain;background:#1b130f;filter:sepia(.08) contrast(1.03); }
-        .character-photo-fallback { position:absolute;inset:7px 7px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#e8d7c1;background:radial-gradient(circle at 50% 32%,rgba(181,131,84,.34),transparent 44%),linear-gradient(145deg,#42433b,#1f211e 55%,#5a3b2c); }
-        .character-photo-fallback strong { font:2rem 'Cinzel',Georgia,serif;color:#e7c39b;text-shadow:0 2px 6px #000; }
-        .character-photo-fallback small { font:.7rem 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase; }
+        .character-photo-modal-content h2 { margin:0 38px 4px;color:#c5a17e;font-size:clamp(2rem,3vw,2.4rem); }
+        .character-photo-modal-content .modal-subtitle { margin:0 0 15px;color:#a99078;font-size:1.05rem; }
+        .character-photo-layout { display:block;min-height:0; }
+        .character-photo-grid {
+            display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+            grid-template-rows:repeat(2,clamp(108px,17vh,145px));gap:12px;align-content:center;
+            padding:2px 3px 4px;
+        }
+        .character-photo-grid[hidden],.character-detail-view[hidden] { display:none !important; }
+        .character-photo {
+            position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;
+            border:1px solid rgba(103,75,53,.9);border-radius:4px;background:#211811;
+            box-shadow:0 5px 14px rgba(0,0,0,.68),inset 0 0 0 3px rgba(0,0,0,.18);
+            cursor:pointer;overflow:hidden;transform:none;
+            transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+        }
+        .character-photo:hover,.character-photo.active {
+            z-index:3;transform:translateY(-3px) scale(1.035);border-color:#95704f;
+            box-shadow:0 10px 24px rgba(0,0,0,.82),0 0 8px rgba(110,77,52,.16);
+        }
+        .character-photo img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#17110d;filter:sepia(.07) contrast(1.04); }
+        .character-photo-fallback {
+            position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+            color:#e4d3bf;background:radial-gradient(circle at 50% 32%,rgba(151,111,75,.22),transparent 46%),linear-gradient(145deg,#393027,#1b1713 58%,#4a3324);
+        }
+        .character-photo-fallback strong { font:2rem 'Cinzel',Georgia,serif;color:#d6b38e;text-shadow:0 2px 6px #000; }
+        .character-photo-fallback small { max-width:90%;font:.68rem 'Courier Prime',monospace;letter-spacing:.05em;text-transform:uppercase; }
         .character-photo-fallback[hidden] { display:none; }
-        .character-photo::after { content:attr(data-label);position:absolute;left:8px;right:8px;bottom:5px;color:#c1a68b;font: .62rem 'Courier Prime',monospace;text-align:center; }
-        .character-greeting-reader { min-height:250px;max-height:72vh;overflow-y:auto;padding:24px 22px;border:1px solid rgba(91,64,45,.78);border-radius:6px;background:radial-gradient(ellipse at 50% 0%,rgba(101,69,44,.16),transparent 60%),rgba(14,11,9,.82);box-shadow:inset 0 0 22px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:center; }
-        .character-greeting-kicker { color:#b98c67;font:.65rem 'Courier Prime',monospace;letter-spacing:.18em; }
-        .character-greeting-reader h3 { margin:8px 0 5px;color:#e3c09c;font:700 1.8rem 'Caveat',cursive; }
-        .character-greeting-mood { margin:0 0 12px;color:#a98c70;font:italic .92rem/1.35 'EB Garamond',Georgia,serif; }
-        .character-greeting-reader p { color:#e4d7c8;font:1.35rem/1.48 'Caveat',cursive;white-space:pre-line; }
-        @media(max-width:700px) {
-            .character-photo-layout { grid-template-columns:1fr; }
-            .character-photo-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
-            .character-greeting-reader { min-height:170px;padding:17px; }
-            .character-greeting-reader p { font-size:1.15rem; }
+        .character-photo::after {
+            content:attr(data-label);position:absolute;left:0;right:0;bottom:0;padding:18px 5px 7px;
+            color:#eee0cf;font:.68rem 'Courier Prime',monospace;text-align:center;
+            background:linear-gradient(transparent,rgba(10,8,7,.9));text-shadow:0 1px 3px #000;
+        }
+        .character-detail-view {
+            display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:20px;
+            align-items:stretch;height:clamp(340px,58vh,540px);min-height:0;
+        }
+        .character-detail-portrait {
+            display:flex;align-items:center;justify-content:center;justify-self:center;
+            width:fit-content;max-width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;
+            padding:9px;border:1px solid rgba(91,65,46,.88);border-radius:5px;
+            background:radial-gradient(ellipse at 50% 35%,rgba(106,76,51,.18),transparent 58%),linear-gradient(145deg,#1d1712,#100d0b);
+            box-shadow:inset 0 0 22px rgba(0,0,0,.55),0 6px 16px rgba(0,0,0,.38);
+        }
+        .character-detail-portrait img {
+            display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center;
+            border:0;box-shadow:0 8px 24px rgba(0,0,0,.7);
+        }
+        .character-detail-portrait img[hidden] { display:none !important; }
+        .character-detail-fallback { color:#d7b895;font:700 1.6rem 'Cinzel',Georgia,serif;text-align:center; }
+        .character-detail-fallback[hidden] { display:none; }
+        .character-greeting-reader {
+            display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+            padding:clamp(15px,2vw,24px);border:1px solid rgba(91,64,45,.78);border-radius:5px;
+            background:radial-gradient(ellipse at 50% 0%,rgba(101,69,44,.14),transparent 60%),rgba(14,11,9,.78);
+            box-shadow:inset 0 0 22px rgba(0,0,0,.45);
+            text-align:left;
+        }
+        .character-greeting-kicker { color:#a98767;font:.62rem 'Courier Prime',monospace;letter-spacing:.16em; }
+        .character-greeting-reader h3 { margin:6px 0 3px;color:#d2af8a;font:700 clamp(1.55rem,2.4vw,2rem) 'Caveat',cursive; }
+        .character-greeting-mood { margin:0 0 10px;color:#a58a70;font:italic .9rem/1.35 'EB Garamond',Georgia,serif; }
+        .character-greeting-scroll { flex:1;min-height:0;overflow-y:auto;padding:0 9px 0 0; }
+        .character-greeting-reader p { margin:0;color:#e0d2c2;font:clamp(.98rem,1.35vw,1.12rem)/1.32 'EB Garamond',Georgia,serif;white-space:pre-line; }
+        .character-detail-controls { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(91,64,45,.42); }
+        .character-nav-btn {
+            min-width:43px;min-height:37px;padding:5px 13px;border:1px solid rgba(91,64,45,.82);border-radius:4px;
+            color:#d9c4ad;background:rgba(26,19,14,.9);font:1rem 'Courier Prime',monospace;cursor:pointer;transition:.2s;
+        }
+        .character-nav-btn:hover { color:#fff0df;border-color:#8a6547;background:rgba(73,48,33,.88); }
+        .character-nav-btn.return { flex:1;max-width:190px;font:.88rem 'Caveat',cursive; }
+        .character-gallery-footnote { margin:11px 0 0;color:#806d5d;font:.68rem 'Courier Prime',monospace;letter-spacing:.04em; }
+        @media(max-width:760px) {
+            .character-photo-modal-content { max-height:92vh;overflow-y:auto;padding:22px 18px 16px; }
+            .character-photo-grid { grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(100px,18vw,140px);gap:9px; }
+            .character-detail-view { grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);height:58vh; }
+            .character-detail-portrait { padding:7px; }
+            .character-greeting-reader { padding:14px; }
+            .character-greeting-reader p { font-size:1.05rem; }
+            .poster-stage { max-height:60vh; }
             #modal-advent .advent-grid-eleven { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(76px,auto); }
             #modal-advent .advent-grid-eleven .day-box,
             #modal-advent .advent-grid-eleven .day-box:nth-child(10),
             #modal-advent .advent-grid-eleven .day-box:nth-child(11) { grid-column:auto;grid-row:auto; }
             #modal-advent .advent-grid-eleven .day-box:nth-child(11) { grid-column:1/-1;width:50%;justify-self:center; }
         }
-        @media(max-width:420px) {
-            .character-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-            .character-photo-modal-content { padding:22px 14px; }
+        @media(max-width:520px) {
+            .character-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(115px,34vw,160px); }
+            .character-detail-view { grid-template-columns:1fr;grid-template-rows:minmax(160px,35vh) minmax(0,1fr);height:auto;max-height:72vh; }
+            .character-detail-portrait { min-height:160px; }
+            .character-detail-portrait img { max-height:34vh; }
+            .character-greeting-reader { min-height:260px; }
+            .character-photo-modal-content { padding:22px 13px 15px; }
+            .poster-stage { width:calc(96vw - 106px);max-height:48vh; }
+            .poster-carousel .media-arrow { width:34px;height:48px;font-size:17px; }
         }
 </style>
 </head>
@@ -1318,22 +1386,33 @@
         </div>
     </div>
 
-    <!-- ФОТОГРАФИИ НА СТЕНЕ: ПОРТРЕТЫ И НОВОГОДНИЕ ПОЗДРАВЛЕНИЯ ОТ ПЕРСОНАЖЕЙ -->
+    <!-- ФОТОГРАФИИ НА СТЕНЕ: СЕТКА ПОРТРЕТОВ И РЕЖИМ ЧТЕНИЯ ПОЗДРАВЛЕНИЙ -->
     <div class="modal" id="modal-character-photos">
         <div class="modal-content character-photo-modal-content">
             <span class="close-btn" onclick="closeModal('modal-character-photos')">&times;</span>
-            <h2>Те, кто рядом</h2>
-            <p class="modal-subtitle">Несколько фотографий, записок и пожеланий, оставленных для убежища.</p>
+            <h2>Лица нашего убежища</h2>
+            <p class="modal-subtitle">Выбери портрет, чтобы прочитать новогоднее пожелание.</p>
             <div class="character-photo-layout">
                 <div class="character-photo-grid" id="character-photo-grid"></div>
-                <div class="character-greeting-reader" id="character-greeting-reader" aria-live="polite">
-                    <span class="character-greeting-kicker">ЗАПИСКА К ФОТОГРАФИИ</span>
-                    <h3 id="character-greeting-name">Выбери фотографию</h3>
-                    <div class="character-greeting-mood" id="character-greeting-mood"></div>
-                    <p id="character-greeting-text">Нажми на один из снимков, чтобы прочитать поздравление.</p>
+                <div class="character-detail-view" id="character-detail-view" hidden>
+                    <div class="character-detail-portrait">
+                        <span class="character-detail-fallback" id="character-detail-fallback" hidden>Фотография не найдена</span>
+                        <img id="character-detail-image" src="" alt="Портрет персонажа">
+                    </div>
+                    <div class="character-greeting-reader" aria-live="polite">
+                        <span class="character-greeting-kicker">НОВОГОДНЯЯ ЗАПИСКА</span>
+                        <h3 id="character-greeting-name"></h3>
+                        <div class="character-greeting-mood" id="character-greeting-mood"></div>
+                        <div class="character-greeting-scroll"><p id="character-greeting-text"></p></div>
+                        <div class="character-detail-controls">
+                            <button class="character-nav-btn" type="button" onclick="stepCharacterGreeting(-1)" aria-label="Предыдущий персонаж">←</button>
+                            <button class="character-nav-btn return" type="button" onclick="returnToCharacterGrid()">К портретам</button>
+                            <button class="character-nav-btn" type="button" onclick="stepCharacterGreeting(1)" aria-label="Следующий персонаж">→</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <p class="gallery-footnote">Выбери фотографию, чтобы прочитать поздравление от персонажа.</p>
+            <p class="character-gallery-footnote" id="character-gallery-footnote">10 фотографий · нажми на портрет, чтобы открыть поздравление</p>
         </div>
     </div>
 
@@ -2272,71 +2351,88 @@
   */
   const CARD_BACK_IMAGE = '';
 
-  /* КОЛОДА: сейчас внесены 22 Старших Аркана.
-     Вставляй прямые ссылки на свои изображения в img: 'https://...'
-     Для ещё не добавленных карт временно появится аккуратная заглушка.
-  */
+  /* КОЛОДА ТАРО: полные 78 карт — 22 Старших и 56 Младших Арканов.
+     У каждой карты есть собственная иллюстрация и индивидуальное описание. */
   const tarotCards = [
-    { name: 'Шут', img: 'https://upforme.ru/uploads/001c/a8/16/2/527127.png', symbol: '🎒', mood: 'positive', text: 'Новый этап. Не бойся сделать шаг в неизвестность — впереди приключение.' },
-    { name: 'Маг', img:'https://upforme.ru/uploads/001c/a8/16/2/770633.png', symbol: '🪄', mood: 'positive', text: 'У тебя есть все инструменты для успеха. Время действовать.' },
-    { name: 'Жрица', img:'https://upforme.ru/uploads/001c/a8/16/2/340908.png', symbol: '🔮', mood: 'neutral', text: 'Доверься интуиции. Ответы уже внутри тебя.' },
-    { name: 'Императрица', img: 'https://upforme.ru/uploads/001c/a8/16/2/552808.png', symbol: '🌹', mood: 'positive', text: 'Изобилие, забота и плоды трудов. Хороший знак.' },
-    { name: 'Император', img: 'https://upforme.ru/uploads/001c/a8/16/2/788032.png', symbol: '👑', mood: 'positive', text: 'Порядок и стабильность. Возьми ситуацию в свои руки.' },
-    { name: 'Иерофант', img: 'https://upforme.ru/uploads/001c/a8/16/2/790355.png', symbol: '📜', mood: 'neutral', text: 'Мудрость традиций. Найди наставника или обратись к опыту.' },
-    { name: 'Влюблённые', symbol: '💞', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/290070.png', text: 'Важный выбор в отношениях. Слушай сердце — оно знает.' },
-    { name: 'Колесница', img: 'https://upforme.ru/uploads/001c/a8/16/2/477880.png', symbol: '🛡️', mood: 'positive', text: 'Движение вперёд, победа и триумф над препятствиями.' },
-    { name: 'Сила', img: 'https://upforme.ru/uploads/001c/a8/16/2/893090.png', symbol: '🦁', mood: 'positive', text: 'Внутренняя сила. Ты справишься с любыми трудностями.' },
-    { name: 'Отшельник', img: 'https://upforme.ru/uploads/001c/a8/16/2/460162.png', symbol: '🕯️', mood: 'neutral', text: 'Время уединения и поиска истины. Загляни внутрь себя.' },
-    { name: 'Колесо Фортуны', symbol: '🎡', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/415199.png', text: 'Судьба делает поворот. Удача на твоей стороне.' },
-    { name: 'Справедливость', img: 'https://upforme.ru/uploads/001c/a8/16/2/306145.png', symbol: '⚖️', mood: 'neutral', text: 'Каждый получит по заслугам. Ищи истину.' },
-    { name: 'Повешенный', img: 'https://upforme.ru/uploads/001c/a8/16/2/252410.png', symbol: '🙃', mood: 'challenging', text: 'Остановка и смена перспективы. Отпусти — и двигайся дальше.' },
-    { name: 'Смерть', img:'https://upforme.ru/uploads/001c/a8/16/2/495455.png', symbol: '💀', mood: 'challenging', text: 'Трансформация. Прошлое больше не нужно, отпусти его.' },
-    { name: 'Умеренность', img: 'https://upforme.ru/uploads/001c/a8/16/2/290664.png', symbol: '🏺', mood: 'neutral', text: 'Гармония и баланс. Найди золотую середину.' },
-    { name: 'Дьявол', img:'https://upforme.ru/uploads/001c/a8/16/2/483420.png', symbol: '😈', mood: 'challenging', text: 'Соблазны и ограничения. Осознай, что держит тебя на месте.' },
-    { name: 'Башня', symbol: '🏰', mood: 'challenging', img: 'https://upforme.ru/uploads/001c/a8/16/2/454528.png', text: 'Встряска, которая изменит всё. Старое рушится ради нового.' },
-    { name: 'Звезда', img:'https://upforme.ru/uploads/001c/a8/16/2/401026.png', symbol: '🌟', mood: 'positive', text: 'Надежда и вдохновение. Вселенная на твоей стороне.' },
-    { name: 'Луна', img:'https://upforme.ru/uploads/001c/a8/16/2/176500.png', symbol: '🌙', mood: 'challenging', text: 'Тайны и иллюзии. Доверься внутреннему голосу.' },
-    { name: 'Солнце', img:'https://upforme.ru/uploads/001c/a8/16/2/975001.png', symbol: '☀️', mood: 'positive', text: 'Тепло, успех и радость. Год будет наполнен светом.' },
-    { name: 'Суд', symbol: '📯', mood: 'neutral', img: 'https://upforme.ru/uploads/001c/a8/16/2/408529.png', text: 'Пробуждение и важное решение. Пора подвести итоги.' },
-    { name: 'Мир', symbol: '🌍', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/742789.png', text: 'Завершение цикла и гармония. Всё складывается в единую картину.' }
+    { name: "Шут", img: "https://upforme.ru/uploads/001c/a8/16/2/527127.png", symbol: "🎒", mood: "positive", arcana: "major", text: "Оставь прошлое в старом году. Впереди — чистый лист и новые дороги. Рискни, даже если у тебя только рюкзак и нахальная улыбка." },
+    { name: "Маг", img: "https://upforme.ru/uploads/001c/a8/16/2/770633.png", symbol: "🪄", mood: "positive", arcana: "major", text: "Всё в твоих руках. Слова, навыки и ресурсы — это инструменты. Сфокусируйся и создай то, что задумал." },
+    { name: "Жрица", img: "https://upforme.ru/uploads/001c/a8/16/2/340908.png", symbol: "🔮", mood: "neutral", arcana: "major", text: "Не всё то, что лежит на поверхности, является правдой. Доверься внутреннему голосу и храни свои секреты." },
+    { name: "Императрица", img: "https://upforme.ru/uploads/001c/a8/16/2/552808.png", symbol: "🌹", mood: "positive", arcana: "major", text: "Время созидать и заботиться. Пусть твой дом будет полной чашей, а рядом будут те, кого ты любишь." },
+    { name: "Император", img: "https://upforme.ru/uploads/001c/a8/16/2/788032.png", symbol: "👑", mood: "positive", arcana: "major", text: "Порядок и дисциплина спасут тебя. Стань опорой для своей группы и не позволяй хаосу взять верх." },
+    { name: "Иерофант", img: "https://upforme.ru/uploads/001c/a8/16/2/790355.png", symbol: "📜", mood: "neutral", arcana: "major", text: "Ищи мудрости у старших и делись опытом с молодыми. Не забывай правила, которые помогают выживать." },
+    { name: "Влюблённые", img: "https://upforme.ru/uploads/001c/a8/16/2/290070.png", symbol: "💞", mood: "positive", arcana: "major", text: "Тебе предстоит важный выбор. Цени тех, кто рядом, и не бойся открыть своё сердце." },
+    { name: "Колесница", img: "https://upforme.ru/uploads/001c/a8/16/2/477880.png", symbol: "🛡️", mood: "positive", arcana: "major", text: "Двигайся вперёд, невзирая на преграды. Твоя воля и целеустремлённость приведут к победе." },
+    { name: "Сила", img: "https://upforme.ru/uploads/001c/a8/16/2/893090.png", symbol: "🦁", mood: "positive", arcana: "major", text: "Твоя главная сила — не кулаки, а терпение и умение контролировать свои страхи. Приручи своего внутреннего зверя." },
+    { name: "Отшельник", img: "https://upforme.ru/uploads/001c/a8/16/2/460162.png", symbol: "🕯️", mood: "neutral", arcana: "major", text: "Найди время для тишины. В новом году тебе нужно побыть наедине с собой, чтобы понять, куда двигаться дальше." },
+    { name: "Колесо Фортуны", img: "https://upforme.ru/uploads/001c/a8/16/2/415199.png", symbol: "🎡", mood: "positive", arcana: "major", text: "Год принесёт перемены. Пусть колесо судьбы повернётся в твою сторону, а полоса неудач наконец-то сменится белой." },
+    { name: "Справедливость", img: "https://upforme.ru/uploads/001c/a8/16/2/306145.png", symbol: "⚖️", mood: "neutral", arcana: "major", text: "Всё тайное станет явным. Будь честен с собой и другими, и получишь ровно то, что заслужил." },
+    { name: "Повешенный", img: "https://upforme.ru/uploads/001c/a8/16/2/252410.png", symbol: "🙃", mood: "neutral", arcana: "major", text: "Иногда нужно остановиться, чтобы увидеть выход. Взгляни на ситуацию под другим углом и отпусти то, что не можешь изменить." },
+    { name: "Смерть", img: "https://upforme.ru/uploads/001c/a8/16/2/495455.png", symbol: "💀", mood: "challenging", arcana: "major", text: "Всё старое должно уйти. Не цепляйся за прошлое, чтобы освободить место для нового и лучшего." },
+    { name: "Умеренность", img: "https://upforme.ru/uploads/001c/a8/16/2/290664.png", symbol: "🏺", mood: "neutral", arcana: "major", text: "Найди баланс. Не впадай в крайности, береги здоровье и ищи компромиссы." },
+    { name: "Дьявол", img: "https://upforme.ru/uploads/001c/a8/16/2/483420.png", symbol: "😈", mood: "challenging", arcana: "major", text: "Остерегайся ловушек и токсичных связей. Освободись от того, что держит тебя на поводке." },
+    { name: "Башня", img: "https://upforme.ru/uploads/001c/a8/16/2/454528.png", symbol: "🏰", mood: "challenging", arcana: "major", text: "Готовься к неожиданностям. Если что-то рушится, не паникуй — на освободившемся месте можно построить нечто более прочное." },
+    { name: "Звезда", img: "https://upforme.ru/uploads/001c/a8/16/2/401026.png", symbol: "🌟", mood: "positive", arcana: "major", text: "Пусть надежда никогда не гаснет. Ты на верном пути, и свет в конце тоннеля уже виден." },
+    { name: "Луна", img: "https://upforme.ru/uploads/001c/a8/16/2/176500.png", symbol: "🌙", mood: "challenging", arcana: "major", text: "Не дай страхам и ложным обещаниям сбить тебя с толку. Доверяй фактам, а не миражам." },
+    { name: "Солнце", img: "https://upforme.ru/uploads/001c/a8/16/2/975001.png", symbol: "☀️", mood: "positive", arcana: "major", text: "Самый светлый год! Всё будет хорошо. Позволь себе радоваться и делиться теплом с другими." },
+    { name: "Суд", img: "https://upforme.ru/uploads/001c/a8/16/2/408529.png", symbol: "📯", mood: "neutral", arcana: "major", text: "Время подводить итоги. Признай свои ошибки, прости себя и начни всё заново." },
+    { name: "Мир", img: "https://upforme.ru/uploads/001c/a8/16/2/742789.png", symbol: "🌍", mood: "positive", arcana: "major", text: "Круг замкнётся. Ты обретёшь гармонию и почувствуешь, что наконец-то нашёл своё место в этом мире." },
+    { name: "Туз Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/355229.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Новый год подарит тебе мощный заряд энергии. Используй его для реализации самой смелой идеи." },
+    { name: "Двойка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/242966.png", symbol: "🔥", mood: "neutral", arcana: "minor", suit: "wands", text: "Не действуй сгоряча. Составь план, оцени риски и только потом делай шаг." },
+    { name: "Тройка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/327619.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Смотри вдаль. Твои усилия начинают приносить первые плоды, не останавливайся." },
+    { name: "Четвёрка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/564113.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Позволь себе передышку. Отпразднуй свои маленькие победы с теми, кто тебе дорог." },
+    { name: "Пятёрка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/478337.png", symbol: "🔥", mood: "challenging", arcana: "minor", suit: "wands", text: "Столкновение интересов неизбежно. Отстаивай свою позицию, но не трать силы на пустые споры." },
+    { name: "Шестёрка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/459936.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Твои усилия будут оценены. Принимай похвалу и заслуженные награды." },
+    { name: "Семёрка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/608956.png", symbol: "🔥", mood: "challenging", arcana: "minor", suit: "wands", text: "Тебе придётся защищать то, что ты создал. Держи оборону, даже если кажется, что силы на исходе." },
+    { name: "Восьмёрка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/181974.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "События будут развиваться стремительно. Будь готов быстро реагировать на любые изменения." },
+    { name: "Девятка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/118438.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Ты почти у цели. Не сдавайся сейчас, когда осталось совсем немного." },
+    { name: "Десятка Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/560876.png", symbol: "🔥", mood: "challenging", arcana: "minor", suit: "wands", text: "Не бери на себя всё сразу. Научись делегировать задачи, иначе рискуешь выгореть." },
+    { name: "Паж Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/744155.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Не бойся начинать что-то новое. Твой энтузиазм заразителен и поможет преодолеть любые сомнения." },
+    { name: "Рыцарь Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/372070.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Действуй решительно. Твоя энергия и страсть способны свернуть горы." },
+    { name: "Королева Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/960303.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Будь уверен в себе. Твоя харизма поможет повести людей за собой и достичь желаемого." },
+    { name: "Король Жезлов", img: "https://upforme.ru/uploads/001c/a8/16/2/708854.png", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Бери ответственность на себя. Твоё видение и воля помогут создать что-то великое." },
+    { name: "Туз Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/608482.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Сердце откроется для новых чувств. Позволь себе влюбиться, привязаться или просто почувствовать радость жизни." },
+    { name: "Двойка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/811141.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Рядом с тобой появится человек, с которым ты будешь как единое целое. Цени этот союз." },
+    { name: "Тройка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/213460.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Год принесёт много поводов для веселья. Пусть рядом будут друзья, готовые разделить с тобой и радость, и беду." },
+    { name: "Четвёрка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/572840.png", symbol: "💧", mood: "challenging", arcana: "minor", suit: "cups", text: "Не закрывайся в себе. Прими помощь и посмотри на мир вокруг — там есть то, что может тебя порадовать." },
+    { name: "Пятёрка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/88352.png", symbol: "💧", mood: "challenging", arcana: "minor", suit: "cups", text: "Позволь себе погоревать о потерянном, но не забывай о том, что у тебя осталось. Не упусти свой шанс на лучшее." },
+    { name: "Шестёрка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/454663.png", symbol: "💧", mood: "neutral", arcana: "minor", suit: "cups", text: "Тёплые воспоминания согреют в трудную минуту. Но не живи прошлым, ищи радость в настоящем." },
+    { name: "Семёрка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/759516.png", symbol: "💧", mood: "challenging", arcana: "minor", suit: "cups", text: "Не всё то золото, что блестит. Ставь реальные цели и не гонись за призраками." },
+    { name: "Восьмёрка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/122817.png", symbol: "💧", mood: "neutral", arcana: "minor", suit: "cups", text: "Оставь позади то, что больше не приносит радости. Иди навстречу новому с лёгким сердцем." },
+    { name: "Девятка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/17197.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Год исполнения желаний. Позволь себе получить то, чего ты так долго ждал." },
+    { name: "Десятка Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/310050.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Идеальные отношения и полное взаимопонимание. В твоём доме воцарится мир и покой." },
+    { name: "Паж Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/150885.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Не теряй веру в людей. Искренность и доброта — это не слабость, а настоящая сила." },
+    { name: "Рыцарь Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/788284.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Жди приятных сюрпризов. Кто-то захочет сделать твой год более ярким и счастливым." },
+    { name: "Королева Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/544869.png", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Доверяй своему сердцу. Твоя способность чувствовать других поможет избежать многих ошибок." },
+    { name: "Король Кубков", img: "https://upforme.ru/uploads/001c/a8/16/2/981643.png", symbol: "💧", mood: "neutral", arcana: "minor", suit: "cups", text: "Управляй своими эмоциями. Хладнокровие и мудрость — твои главные союзники." },
+    { name: "Туз Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/675615.png", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "В новом году ты узнаешь правду, которая расставит всё по местам. Встречай её с открытым забралом." },
+    { name: "Двойка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/450141.png", symbol: "⚔️", mood: "neutral", arcana: "minor", suit: "swords", text: "Тебе предстоит принять важное решение. Отбрось эмоции и взвесь все «за» и «против»." },
+    { name: "Тройка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/249121.png", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Не позволяй старым обидам отравлять твою жизнь. Найди в себе силы простить и двигаться дальше." },
+    { name: "Четвёрка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/434924.png", symbol: "⚔️", mood: "neutral", arcana: "minor", suit: "swords", text: "Тебе нужен перерыв. Отложи дела и дай себе время просто выспаться и восстановить силы." },
+    { name: "Пятёрка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/999347.png", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Не ввязывайся в бесполезные споры. Победа в них может оказаться пирровой." },
+    { name: "Шестёрка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/294480.png", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Время перемен. Тебе предстоит перебраться в более спокойное место или выйти из сложной ситуации." },
+    { name: "Семёрка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/909902.png", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Будь осторожен. Не все, кто улыбается тебе, являются друзьями. Действуй скрытно, если это необходимо." },
+    { name: "Восьмёрка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/541643.png", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Не позволяй страхам и обстоятельствам загнать себя в угол. Выход есть, просто посмотри внимательнее." },
+    { name: "Девятка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/422887.png", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Твои страхи преувеличены. Не накручивай себя, поделись переживаниями с близкими." },
+    { name: "Десятка Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/199964.png", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Худшее уже позади. Оттолкнись от дна и начни свой путь наверх. Дальше будет только лучше." },
+    { name: "Паж Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/77561.png", symbol: "⚔️", mood: "neutral", arcana: "minor", suit: "swords", text: "Будь внимательным к деталям. Информация, которую ты узнаешь, может оказаться решающей." },
+    { name: "Рыцарь Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/485901.png", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Действуй быстро и решительно. Промедление может стоить тебе победы." },
+    { name: "Королева Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/991428.png", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Включи холодный разум. Отсеки всё лишнее и смотри на вещи трезво." },
+    { name: "Король Мечей", img: "https://upforme.ru/uploads/001c/a8/16/2/233465.png", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Стань голосом разума. Твои знания и логика помогут тебе стать настоящим лидером." },
+    { name: "Туз Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/984444.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Судьба дарит тебе шанс. Новый год принесёт прибыль, находку или выгодное знакомство." },
+    { name: "Двойка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/596454.png", symbol: "🪙", mood: "neutral", arcana: "minor", suit: "pentacles", text: "Тебе придётся совмещать несколько задач. Учись сохранять баланс между работой и личной жизнью." },
+    { name: "Тройка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/644659.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Твой труд принесёт отличные результаты. Работай в команде, и вы добьётесь большего." },
+    { name: "Четвёрка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/722006.png", symbol: "🪙", mood: "challenging", arcana: "minor", suit: "pentacles", text: "Не будь слишком жадным. Научись делиться, иначе рискуешь остаться в одиночестве." },
+    { name: "Пятёрка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/381289.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Пусть этот год принесёт тебе тепло и достаток. Трудные времена закончатся, и ты найдёшь поддержку." },
+    { name: "Шестёрка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/619424.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Помоги тому, кто нуждается. Твоя доброта вернётся к тебе сторицей." },
+    { name: "Семёрка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/18095.png", symbol: "🪙", mood: "neutral", arcana: "minor", suit: "pentacles", text: "Не торопи события. Урожай требует времени. Продолжай трудиться, и ты получишь свою награду." },
+    { name: "Восьмёрка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/998883.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Оттачивай свои навыки. Твой профессионализм станет твоим главным оружием в новом году." },
+    { name: "Девятка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/601844.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Ты заслужил роскошь и комфорт. Позволь себе насладиться плодами своего труда." },
+    { name: "Десятка Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/270632.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Ты создаёшь нечто важное. В новом году ты обретёшь надёжный фундамент для будущей жизни." },
+    { name: "Паж Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/768512.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Не бойся учиться новому. В новом году ты найдёшь для себя интересное увлечение или наставника." },
+    { name: "Рыцарь Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/424305.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Работай методично и упорно. Твой труд обязательно будет вознаграждён." },
+    { name: "Королева Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/708402.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Создай вокруг себя пространство любви и уюта. Заботься о близких, и они ответят тебе тем же." },
+    { name: "Король Пентаклей", img: "https://upforme.ru/uploads/001c/a8/16/2/626717.png", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Ты — хозяин своей жизни. Управляй ресурсами мудро, и ты обеспечишь безопасное будущее для себя и своей группы." }
   ];
-
-  /* МЛАДШИЕ АРКАНЫ: 56 карт четырёх мастей. Иллюстрации можно добавить в img. */
-  const minorSuits = [
-    { key: 'wands', name: 'Жезлов', symbol: '🔥', theme: 'энергии, инициативы и смелости', base: 'В этой карте звучит тема действия, внутреннего огня и готовности двигаться вперёд.' },
-    { key: 'cups', name: 'Кубков', symbol: '🏆', theme: 'чувств, близости и интуиции', base: 'Карта говорит о чувствах, эмоциональной честности и том, что важно сердцу.' },
-    { key: 'swords', name: 'Мечей', symbol: '⚔️', theme: 'мыслей, решений и ясности', base: 'Карта касается выбора, правды, внутреннего диалога и силы разума.' },
-    { key: 'pentacles', name: 'Пентаклей', symbol: '🪙', theme: 'практических дел, дома и устойчивости', base: 'Карта напоминает о материальной опоре, терпении и заботе о том, что создаётся руками.' }
-  ];
-  const minorRanks = [
-    { rank: 'Туз', tone: 'positive', meaning: 'Появляется чистая возможность и первый импульс нового пути.' },
-    { rank: 'Двойка', tone: 'neutral', meaning: 'Пора сопоставить варианты и найти равновесие между двумя направлениями.' },
-    { rank: 'Тройка', tone: 'positive', meaning: 'Небольшое начало получает поддержку и постепенно становится чем-то большим.' },
-    { rank: 'Четвёрка', tone: 'neutral', meaning: 'Перед следующим шагом важно закрепить достигнутое и восстановить силы.' },
-    { rank: 'Пятёрка', tone: 'challenging', meaning: 'Возникает напряжение, но оно помогает понять, что действительно ценно.' },
-    { rank: 'Шестёрка', tone: 'positive', meaning: 'Появляется передышка, помощь или знак, что усилия были не напрасны.' },
-    { rank: 'Семёрка', tone: 'challenging', meaning: 'Путь требует стойкости: не всё получится сразу, и не каждый совет стоит принимать.' },
-    { rank: 'Восьмёрка', tone: 'neutral', meaning: 'Регулярные маленькие действия постепенно меняют ситуацию.' },
-    { rank: 'Девятка', tone: 'positive', meaning: 'Приходит момент увидеть собственный рост и признать, сколько уже пройдено.' },
-    { rank: 'Десятка', tone: 'challenging', meaning: 'Цикл подходит к завершению. Пора решить, что взять с собой дальше, а что оставить.' },
-    { rank: 'Паж', tone: 'positive', meaning: 'Любопытство и открытость дают шанс узнать что-то важное.' },
-    { rank: 'Рыцарь', tone: 'neutral', meaning: 'События ускоряются. Действуй осознанно и не теряй направление.' },
-    { rank: 'Королева', tone: 'positive', meaning: 'Мягкая уверенность, зрелость и умение бережно распоряжаться своей силой.' },
-    { rank: 'Король', tone: 'positive', meaning: 'Опыт и ответственность помогают превратить намерение в устойчивый результат.' }
-  ];
-  minorSuits.forEach(suit => {
-    minorRanks.forEach((rank, index) => {
-      tarotCards.push({
-        name: `${rank.rank} ${suit.name}`,
-        img: '',
-        symbol: suit.symbol,
-        mood: rank.tone,
-        arcana: 'minor',
-        suit: suit.key,
-        text: `${rank.meaning} ${suit.base} Область карты — ${suit.theme}.`
-      });
-    });
-  });
 
   const SPREADS = {
     general: {
@@ -3082,18 +3178,45 @@
             }
         ];
         let characterPhotosRendered = false;
-        function selectCharacterGreeting(character) {
+        let activeCharacterIndex = 0;
+        function selectCharacterGreeting(index) {
+            activeCharacterIndex = (index + characterGreetings.length) % characterGreetings.length;
+            const character = characterGreetings[activeCharacterIndex];
             document.querySelectorAll('.character-photo').forEach(card => {
                 card.classList.toggle('active', card.dataset.character === character.id);
             });
             document.getElementById('character-greeting-name').textContent = character.name;
             document.getElementById('character-greeting-mood').textContent = character.mood || '';
             document.getElementById('character-greeting-text').textContent = `«${character.text}»`;
+
+            const detailImage = document.getElementById('character-detail-image');
+            const detailFallback = document.getElementById('character-detail-fallback');
+            detailFallback.hidden = true;
+            detailImage.hidden = false;
+            detailImage.alt = character.name;
+            detailImage.src = character.file;
+            detailImage.onerror = () => { detailImage.hidden = true; detailFallback.hidden = false; };
+            detailImage.onload = () => { detailImage.hidden = false; detailFallback.hidden = true; };
+
+            document.getElementById('character-photo-grid').hidden = true;
+            document.getElementById('character-detail-view').hidden = false;
+            document.getElementById('character-gallery-footnote').textContent = `${activeCharacterIndex + 1} / ${characterGreetings.length} · используй стрелки, чтобы листать поздравления`;
+            const textScroller = document.querySelector('.character-greeting-scroll');
+            if (textScroller) textScroller.scrollTop = 0;
+        }
+        function stepCharacterGreeting(direction) {
+            if (!characterGreetings.length) return;
+            selectCharacterGreeting(activeCharacterIndex + direction);
+        }
+        function returnToCharacterGrid() {
+            document.getElementById('character-detail-view').hidden = true;
+            document.getElementById('character-photo-grid').hidden = false;
+            document.getElementById('character-gallery-footnote').textContent = `${characterGreetings.length} фотографий · нажми на портрет, чтобы открыть поздравление`;
         }
         function renderCharacterPhotos() {
             if (characterPhotosRendered) return;
             const grid = document.getElementById('character-photo-grid');
-            characterGreetings.forEach(character => {
+            characterGreetings.forEach((character, index) => {
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.className = 'character-photo';
@@ -3113,15 +3236,18 @@
                 image.onload = () => { fallback.hidden = true; };
                 image.onerror = () => image.remove();
                 card.appendChild(image);
-                card.addEventListener('click', () => selectCharacterGreeting(character));
+                card.addEventListener('click', () => selectCharacterGreeting(index));
                 grid.appendChild(card);
             });
+            const detailImage = document.getElementById('character-detail-image');
+            const detailFallback = document.getElementById('character-detail-fallback');
+            detailImage.onerror = () => { detailImage.hidden = true; detailFallback.hidden = false; };
             characterPhotosRendered = true;
-            selectCharacterGreeting(characterGreetings[0]);
         }
         function openCharacterPhotos() {
             if (!isRoomFeatureUnlocked('wallPhotos')) return;
             renderCharacterPhotos();
+            returnToCharacterGrid();
             openModal('modal-character-photos');
         }
 
