@@ -22,7 +22,7 @@
         .ambient-light { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,0.8) 100%); pointer-events: none; z-index: 10; }
 
         /* Комната */
-        #room { position: relative; width: 100vw; height: 100vh; background-image: url('winter_room.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; }
+        #room { position: relative; width: 100vw; height: 100vh; background-image: url('winter_room_new.png'); background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden; }
 
         /* КРАСИВЫЙ ЗАГОЛОВОК */
         .title-overlay { 
@@ -853,6 +853,224 @@
             .window-hover-flake, #spot-tree .tree-bulb, .mug-steam i,
             #spot-tv .tv-flicker, .flame-flicker, .room-meteor { animation-duration: .01ms !important; }
         }
+
+
+        /* ======================================================
+           НОВАЯ КОМНАТА: ИНТЕРАКТИВНЫЕ ЗОНЫ ПОД НОВОЕ ИЗОБРАЖЕНИЕ
+           Фоновая картинка имеет пропорции 16:9.
+           ====================================================== */
+        #room { background-position: center center; }
+        .title-overlay { display: none; }
+        .room-zone {
+            position: absolute;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+        }
+        .room-zone:not(.is-locked):hover {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="%23d97736" opacity="0.9"/><circle cx="16" cy="16" r="12" fill="none" stroke="%23d97736" stroke-width="2" opacity="0.6"/></svg>') 16 16, pointer;
+        }
+        .room-zone.is-locked, .room-zone.is-locked:hover { cursor: not-allowed !important; }
+        .room-zone span {
+            position: absolute;
+            left: 50%; bottom: -34px;
+            transform: translateX(-50%);
+            max-width: min(250px, 85vw);
+            padding: 6px 11px;
+            border: 1px solid rgba(217,119,54,.75);
+            border-radius: 5px;
+            color: #f3e5d6;
+            background: rgba(10,8,7,.92);
+            box-shadow: 0 4px 12px rgba(0,0,0,.65);
+            font: .82rem 'Courier Prime', monospace;
+            text-align: center;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s ease, bottom .2s ease;
+        }
+        .room-zone:hover span { opacity: 1; bottom: -40px; }
+        .room-zone.is-locked span { color: #bbb; border-color: rgba(170,170,170,.45); }
+
+        /* Координаты рассчитаны под winter_room_new.png (1664×936, 16:9). */
+        #spot-advent { left: 72%; top: 23%; width: 20%; height: 27%; }
+        #spot-window { left: 27.5%; top: 7%; width: 22%; height: 36%; }
+        #spot-photos { left: 1%; top: 5%; width: 15%; height: 39%; }
+        #spot-radio { left: 48%; top: 43%; width: 8.5%; height: 13%; }
+        #spot-poster { left: 15%; top: 24%; width: 12%; height: 21%; }
+        #spot-album { left: 47%; top: 80%; width: 24%; height: 17%; }
+        #spot-tv { left: 80%; top: 48%; width: 18%; height: 22%; }
+        #spot-gifts { left: 49%; top: 68%; width: 28%; height: 15%; z-index: 26; }
+        #spot-avatar-card { left: 25%; top: 88%; width: 17%; height: 11%; }
+        #spot-tree { left: 48%; top: 8%; width: 25%; height: 69%; }
+        #spot-star { left: 61.5%; top: 7%; width: 5.5%; height: 10%; z-index: 30; }
+
+        #spot-tree .tree-lights { position: absolute; inset: 0; pointer-events: none; }
+        #spot-tree .tree-bulb {
+            position: absolute; width: clamp(4px,.48vw,7px); height: clamp(4px,.48vw,7px);
+            border-radius: 50%; background: var(--bulb-color,#ffd78b); opacity: .35;
+            box-shadow: 0 0 3px 1px var(--bulb-color,#ffd78b), 0 0 8px 2px rgba(255,185,91,.25);
+            transform: scale(.85);
+        }
+        #spot-tree:not(.is-locked):hover .tree-bulb,
+        #spot-tree.tree-active .tree-bulb {
+            animation: treeBulbTwinkle var(--bulb-speed,1.8s) ease-in-out infinite alternate;
+            animation-delay: var(--bulb-delay,0s);
+        }
+        @keyframes treeBulbTwinkle {
+            0% { opacity: .22; transform: scale(.72); filter: brightness(.9); }
+            55% { opacity: .98; transform: scale(1.3); filter: brightness(1.6); }
+            100% { opacity: .55; transform: scale(.95); filter: brightness(1.1); }
+        }
+        #spot-star .star-aura {
+            position: absolute; inset: -35%; border-radius: 50%;
+            background: radial-gradient(circle,rgba(255,225,153,.48),rgba(255,190,92,.14) 38%,transparent 72%);
+            opacity: 0; pointer-events: none; transition: opacity .3s ease;
+        }
+        #spot-star:not(.is-locked):hover .star-aura,
+        #spot-star.is-lit .star-aura { opacity: 1; }
+        #spot-star.is-lit .star-aura { animation: starPulse 1.8s ease-in-out infinite; }
+        @keyframes starPulse { 0%,100% { transform:scale(.88);filter:brightness(.9); } 50% { transform:scale(1.2);filter:brightness(1.65); } }
+
+        .tv-flicker {
+            position: absolute; inset: 15% 11% 22%; border-radius: 7px; opacity: 0;
+            pointer-events: none; mix-blend-mode: screen;
+            background: linear-gradient(112deg,transparent 0 22%,rgba(196,225,255,.16) 36%,transparent 52%),
+                radial-gradient(ellipse at 50% 45%,rgba(152,205,255,.22),rgba(75,133,190,.05) 58%,transparent 76%);
+        }
+        #spot-tv:hover .tv-flicker { opacity: .95; animation: tvScreenFlicker .16s steps(2,end) infinite; }
+        @keyframes tvScreenFlicker { 0%,100% {filter:brightness(.9);opacity:.5;} 35% {filter:brightness(1.45);opacity:.95;} 62% {filter:brightness(.72);opacity:.38;} }
+
+        /* Новая компактная стилизация десятидневного календаря. */
+        #modal-advent.advent-board-modal { padding: 0; background: rgba(5,5,5,.9); }
+        #modal-advent .advent-board-content {
+            width: min(1000px,94vw); max-width: 1000px; max-height: 92vh;
+            padding: 34px clamp(18px,4vw,48px) 28px;
+            border: 1px solid rgba(217,119,54,.6); border-radius: 10px;
+            background: radial-gradient(ellipse at 50% 0%,rgba(137,77,43,.2),transparent 60%),
+                linear-gradient(145deg,rgba(34,27,22,.98),rgba(13,11,10,.98));
+        }
+        #modal-advent .advent-board-heading { position: static; width: auto; margin: 0 35px 22px; text-align:center; }
+        #modal-advent .advent-board-heading h2 { color:#f1d7bc; font-size:clamp(2rem,4vw,3rem); }
+        #modal-advent .advent-board-heading p { color:#cbb6a0; }
+        #modal-advent .advent-board-kicker { color:#b98c67; }
+        #modal-advent .advent-board-close { top:12px;right:15px;width:34px;height:34px;font-size:1.6rem; }
+        #modal-advent .advent-grid-ten {
+            position: static; width:100%; height:auto; margin:0;
+            display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+            grid-template-rows:repeat(2,minmax(125px,1fr)); gap:12px;
+        }
+        #modal-advent .day-box {
+            min-height:125px; aspect-ratio:auto; border:1px solid rgba(186,142,104,.5);
+            border-radius:5px; background:linear-gradient(145deg,rgba(91,67,48,.9),rgba(28,24,21,.98));
+            box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.18);
+        }
+        #modal-advent .day-number { color:#f0dfcc; font-size:clamp(2rem,3.8vw,3.1rem); }
+        #modal-advent .day-box.unlocked:hover { transform:translateY(-4px) scale(1.025);border-color:#efbd87;box-shadow:0 0 20px rgba(217,119,54,.23),0 8px 18px rgba(0,0,0,.55); }
+        #modal-advent .day-box.opened { background:linear-gradient(145deg,rgba(110,72,48,.95),rgba(43,31,25,.98)); }
+        #modal-advent .day-box:nth-child(13), #modal-advent .day-box:nth-child(14) { grid-column:auto; }
+        #modal-advent .advent-board-footer { position:static; width:auto; margin-top:20px; color:#b89e86; }
+        @media(max-width:700px) {
+            #modal-advent .advent-board-content { width:96vw;padding:36px 12px 18px;max-height:94vh;overflow-y:auto; }
+            #modal-advent .advent-board-heading { margin:0 18px 15px; }
+            #modal-advent .advent-grid-ten { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(76px,auto);gap:8px; }
+            #modal-advent .day-box { min-height:76px; }
+            #modal-advent .day-number { font-size:2rem; }
+        }
+
+        /* Универсальная карусель: окно и постеры. */
+        .media-carousel-panel { width:min(1100px,94vw);max-width:1100px; }
+        .media-carousel,.poster-carousel { position:relative;display:flex;align-items:center;justify-content:center;gap:12px; }
+        .media-stage {
+            position:relative;width:min(900px,100%);aspect-ratio:16/9;overflow:hidden;
+            border:8px solid #241811;border-radius:7px;background:#080808;box-shadow:0 12px 35px rgba(0,0,0,.72);
+        }
+        .media-stage img { display:block;width:100%;height:100%;object-fit:cover; }
+        .window-snow-container { position:absolute;inset:0;pointer-events:none;overflow:hidden; }
+        .window-snowflake { position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:fallInWindow linear infinite; }
+        @keyframes fallInWindow { to { transform:translateY(115vh); } }
+        .media-arrow {
+            flex:0 0 auto;width:46px;height:58px;border:1px solid rgba(217,119,54,.55);border-radius:5px;
+            color:#f0d8bd;background:rgba(20,15,12,.82);font-size:23px;cursor:pointer;transition:.2s;
+        }
+        .media-arrow:hover { color:#fff;background:rgba(217,119,54,.65);box-shadow:0 0 14px var(--glow); }
+        .media-caption,.media-counter { margin-top:10px;color:#d4c0aa;text-align:center;font-family:'Caveat',cursive;font-size:1.2rem; }
+        .media-counter { font: .8rem 'Courier Prime',monospace;letter-spacing:2px;color:#a98d75; }
+        .poster-stage { display:grid;place-items:center;width:min(520px,72vw);height:min(68vh,680px);padding:16px;background:rgba(0,0,0,.24); }
+        .poster-image,.poster-fallback { width:100%;height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.55); }
+        .poster-fallback { display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10% 8%;text-align:center;color:#e6d4bd;background:linear-gradient(145deg,#29332c,#7b4e37 55%,#1a1b19);border:9px solid #2b211b;outline:1px solid #9a7652;outline-offset:-18px; }
+        .poster-style-2 { background:linear-gradient(145deg,#252a32,#64705f 50%,#34241f); }
+        .poster-style-3 { background:linear-gradient(145deg,#171717,#69433a 52%,#272c28); }
+        .poster-stamp { padding:5px 10px;border:1px solid rgba(239,220,193,.65);font:.68rem 'Courier Prime',monospace;letter-spacing:.15em; }
+        .poster-fallback strong { max-width:90%;font:700 clamp(1.5rem,4vw,2.7rem) 'Cinzel',Georgia,serif;line-height:1.15;letter-spacing:.08em;text-shadow:0 3px 9px #000; }
+        .poster-fallback small { font:1.25rem 'Caveat',cursive;color:#e4c9a8; }
+        .poster-fallback i { font-style:normal;font-size:2rem;color:#caa071; }
+
+        /* Фотоархив и увеличенный просмотр. */
+        .gallery-modal-content { width:min(1000px,94vw);max-width:1000px; }
+        .modal-subtitle { margin:-8px 0 18px;color:#bda993;font:1.2rem 'Caveat',cursive; }
+        .gallery-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:8px; }
+        .gallery-grid img { display:block;width:100%;height:190px;object-fit:cover;padding:5px;background:#e6dfd0;border:0;border-radius:2px;box-shadow:0 5px 14px rgba(0,0,0,.55);cursor:pointer;transition:transform .2s,box-shadow .2s; }
+        .gallery-grid img:nth-child(even) { transform:rotate(1.5deg); }
+        .gallery-grid img:hover { transform:translateY(-3px) scale(1.035) rotate(0);box-shadow:0 0 18px var(--glow); }
+        .gallery-footnote { margin-top:15px;color:#927f6e;font:.78rem 'Courier Prime',monospace; }
+        .photo-viewer { z-index:1200; }
+        @media(max-width:700px) { .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }.gallery-grid img { height:130px; }.media-arrow { width:35px;height:48px;font-size:17px; }.media-stage { border-width:5px; } }
+
+        /* Коллекционный альбом: 111 карточек, две независимые даты открытия. */
+        .album-modal-content { width:min(1180px,96vw);max-width:1180px;max-height:94vh;overflow-y:auto; }
+        .album-heading { text-align:center;margin:0 38px 18px; }
+        .album-heading h2 { margin:0 0 10px; }
+        .album-kicker { color:#b68a65;font:.68rem 'Courier Prime',monospace;letter-spacing:.2em;margin-bottom:5px; }
+        .album-tabs { display:flex;justify-content:center;gap:10px;margin:12px 0; }
+        .album-tab { padding:9px 18px;border:1px solid rgba(217,119,54,.45);border-radius:5px;color:#e6d2bd;background:rgba(14,10,8,.78);font:1rem 'Caveat',cursive;cursor:pointer;transition:.2s; }
+        .album-tab span { margin-left:5px;color:#b99a7c;font:.75rem 'Courier Prime',monospace; }
+        .album-tab.active,.album-tab:hover:not(:disabled) { color:#fff2df;border-color:#e6a56c;background:rgba(111,62,39,.65);box-shadow:0 0 13px rgba(217,119,54,.15); }
+        .album-tab:disabled { opacity:.42;cursor:not-allowed;filter:grayscale(1); }
+        .album-tab i { margin-left:6px;font-style:normal;font-size:.75rem; }
+        .album-unlock-note { min-height:22px;margin:5px 0 12px;color:#bda58e;text-align:center;font:.76rem 'Courier Prime',monospace; }
+        .album-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:14px;padding:8px 12px 22px; }
+        .album-card { position:relative;z-index:1;aspect-ratio:2/3;min-width:0;padding:5px;border:1px solid rgba(216,172,132,.34);border-radius:5px;background:#211914;box-shadow:0 4px 12px rgba(0,0,0,.52);transition:transform .22s ease,box-shadow .22s ease;transform-origin:center; }
+        .album-card:hover { z-index:5;transform:translateY(-7px) scale(1.18);box-shadow:0 12px 28px rgba(0,0,0,.8),0 0 14px rgba(217,119,54,.22); }
+        .album-card img { display:block;width:100%;height:100%;object-fit:cover;border-radius:2px; }
+        .album-card-label { position:absolute;right:8px;bottom:8px;padding:2px 4px;border-radius:2px;color:#f2dfc9;background:rgba(0,0,0,.66);font:.58rem 'Courier Prime',monospace; }
+        .album-card-fallback { display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:space-around;padding:12px 5px;color:#ead8c3;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(173,117,75,.25),transparent 55%),linear-gradient(145deg,#33302a,#171411);border:1px solid rgba(205,163,118,.35); }
+        .album-card-fallback span { color:#d5a77b;font-size:1.2rem; }
+        .album-card-fallback strong { font:1.25rem 'Cinzel',Georgia,serif;letter-spacing:.12em; }
+        .album-card-fallback small { color:#a98d75;font:.48rem 'Courier Prime',monospace;letter-spacing:.12em; }
+        .album-locked-message { grid-column:1/-1;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d8c4ad;border:1px dashed rgba(200,158,119,.35);border-radius:7px;background:rgba(0,0,0,.2); }
+        .album-locked-message span { font-size:2rem;opacity:.7; }.album-locked-message small { color:#a99179; }
+        @media(max-width:700px) { .album-grid { grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px;padding:5px; }.album-card:hover { transform:translateY(-3px) scale(1.08); }.album-tabs { gap:5px; }.album-tab { padding:8px 9px;font-size:.9rem; } }
+
+        /* Подарочная аватарка, лежащая отдельной карточкой на столе. */
+        .avatar-modal-content { width:min(620px,92vw);max-width:620px; }
+        .avatar-gift-frame { display:grid;place-items:center;min-height:260px;padding:20px;border:1px solid rgba(217,119,54,.35);border-radius:6px;background:radial-gradient(ellipse,rgba(121,76,45,.18),transparent 70%),rgba(0,0,0,.2); }
+        .avatar-gift-frame img { display:block;max-width:min(100%,420px);max-height:65vh;object-fit:contain;border:5px solid #e8dfd1;box-shadow:0 8px 25px rgba(0,0,0,.65); }
+        .avatar-gift-fallback { width:min(320px,100%);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:25px;border:7px solid #e6dece;color:#f0ddc7;text-align:center;background:linear-gradient(145deg,#394138,#7a523a 55%,#211c18);box-shadow:0 8px 25px rgba(0,0,0,.65); }
+        .avatar-gift-fallback[hidden] { display:none; }
+        .avatar-gift-fallback span { color:#edc18d;font-size:2rem; }.avatar-gift-fallback strong { font:1.5rem 'Caveat',cursive; }.avatar-gift-fallback small { color:#cfb49a;font:.68rem 'Courier Prime',monospace; }
+
+        /* Карта зон для новой композиции. */
+        body.zone-map-on .room-zone { outline:2px dashed rgba(78,220,255,.95)!important;background:rgba(60,185,220,.15)!important; }
+        body.zone-map-on .room-zone::after { content:attr(data-map-label);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;padding:4px 6px;border:1px solid rgba(91,220,255,.7);border-radius:3px;color:#e9fbff;background:rgba(0,10,16,.88);font:10px/1.2 'Courier Prime',monospace;text-align:center;pointer-events:none; }
+        @media(max-width:700px) {
+            #spot-advent { left:72%;top:23%;width:20%;height:27%; }
+            #spot-window { left:24%;top:7%;width:27%;height:38%; }
+            #spot-photos { left:0;top:5%;width:17%;height:40%; }
+            #spot-radio { left:46%;top:44%;width:12%;height:14%; }
+            #spot-poster { left:13%;top:25%;width:14%;height:22%; }
+            #spot-album { left:43%;top:80%;width:30%;height:18%; }
+            #spot-tv { left:78%;top:47%;width:21%;height:24%; }
+            #spot-gifts { left:47%;top:67%;width:32%;height:16%; }
+            #spot-avatar-card { left:23%;top:88%;width:19%;height:11%; }
+            #spot-tree { left:46%;top:8%;width:29%;height:69%; }
+            #spot-star { left:60%;top:6%;width:8%;height:11%; }
+        }
+
 </style>
 </head>
 <body>
@@ -868,91 +1086,77 @@
     </audio>
 
     <div id="room">
-        <!-- Уютный заголовок -->
-        <div class="title-overlay">
-            <h1>Зимнее убежище</h1>
-            <p>Исследуй комнату</p>
+        <!-- НОВАЯ КОМНАТА: зоны подогнаны под winter_room_new.png (16:9). -->
+        <div class="hotspot room-zone" id="spot-advent" data-feature="advent" data-map-label="Адвент-календарь" onclick="openModal('modal-advent')">
+            <span>Открыть адвент-календарь</span>
         </div>
-
-        <!-- Елка с искрами -->
-        <div class="hotspot" id="spot-tree" data-feature="tree">
-            <div class="sparkle-overlay"></div>
-            <div class="tree-lights" id="tree-lights" aria-hidden="true"></div>
-            <span>Гирлянды на ёлке</span>
-        </div>
-
-        <!-- Остальные хотспоты -->
-        <div class="hotspot" id="spot-calendar" data-map-label="Адвент-календарь" onclick="openModal('modal-advent')"><span>Подарки под елкой (Адвент)</span></div>
-        <div class="hotspot" id="spot-window" data-feature="window" onclick="openWindow()">
-            <div class="window-hover-snow" id="window-hover-snow" aria-hidden="true"></div>
+        <div class="hotspot room-zone" id="spot-window" data-feature="window" data-map-label="Окно" onclick="openWindowGallery()">
             <span>Выглянуть в окно</span>
         </div>
-        <div class="hotspot" id="spot-tv" data-feature="tv" onclick="openModal('modal-tv')">
+        <div class="hotspot room-zone" id="spot-photos" data-feature="photos" data-map-label="Фотоархив" onclick="openModal('modal-gallery')">
+            <span>Старые фотографии</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-radio" data-feature="radio" data-map-label="Радио" onclick="toggleRadio()">
+            <span>Включить радио</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-poster" data-feature="poster" data-map-label="Постер" onclick="openPosterGallery()">
+            <span>Посмотреть постеры</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-album" data-feature="album" data-map-label="Коллекционный альбом" onclick="openAlbum()">
+            <span>Открыть коллекционный альбом</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-tv" data-feature="tv" data-map-label="Телевизор" onclick="openModal('modal-tv')">
             <i class="tv-flicker" aria-hidden="true"></i>
             <span>Включить телевизор</span>
         </div>
-        <div class="hotspot" id="spot-book" data-feature="book" onclick="openModal('modal-book')"><span>Записи фотографа</span></div>
-        <div class="hotspot" id="spot-photos" data-feature="photos" onclick="openModal('modal-gallery')"><span>Старые фото</span></div>
-        <div class="hotspot" id="spot-stocking" data-feature="stocking" onclick="openModal('modal-stocking')"><span>Носок</span></div>
-        <div class="hotspot" id="spot-bear" data-feature="bear" onclick="openModal('modal-bear')"><span>Плюшевый мишка</span></div>
-        <div class="hotspot" id="spot-radio" data-feature="radio" onclick="toggleRadio()"><span>Включить радио</span></div>
-        <div class="hotspot" id="spot-tarot" data-feature="tarot" onclick="openModal('modal-tarot')"><span>Старый шкаф — карты Таро</span></div>
-
-        <!-- Новые маленькие интерактивы -->
-        <div class="hotspot" id="spot-star" data-feature="star" onclick="lightStar()">
+        <div class="hotspot room-zone" id="spot-gifts" data-feature="tarot" data-map-label="Подарки под ёлкой" onclick="openModal('modal-tarot')">
+            <span>Развернуть подарки — внутри Таро</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-avatar-card" data-feature="avatar" data-map-label="Подарочная карточка" onclick="openAvatarGift()">
+            <span>Открыть подарочную аватарку</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-tree" data-feature="tree" data-map-label="Ёлка" onclick="toggleTreeLights()">
+            <div class="tree-lights" id="tree-lights" aria-hidden="true"></div>
+            <span>Заставить гирлянду мерцать</span>
+        </div>
+        <div class="hotspot room-zone" id="spot-star" data-feature="star" data-map-label="Звезда на ёлке" onclick="lightStar()">
             <i class="star-aura" aria-hidden="true"></i>
-            <span>Зажечь звезду — загадать желание</span>
+            <span>Зажечь звезду</span>
         </div>
-        <div class="hotspot" id="spot-mug" data-feature="mug" onclick="showMugNote('radio')">
-            <div class="mug-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span>Кружка у радиоприёмника</span>
-        </div>
-        <div class="hotspot" id="spot-window-mug" data-feature="mug" onclick="showMugNote('window')">
-            <div class="mug-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span>Чья-то недопитая кружка</span>
-        </div>
-        <div class="hotspot" id="spot-lantern" data-feature="lantern" onclick="toggleRoomLight('lantern')">
-            <i class="flame-flicker" aria-hidden="true"></i>
-            <span>Зажечь фонарь</span>
-        </div>
-        <div class="hotspot" id="spot-candle" data-feature="candle" onclick="toggleRoomLight('candle')">
-            <i class="flame-flicker" aria-hidden="true"></i>
-            <span>Зажечь свечу</span>
-        </div>
-
-        <!-- Каждый из четырнадцати подарков открывается в свой день адвента. -->
-        <div id="gift-cluster" aria-label="Отдельные новогодние подарки"></div>
-        <div class="room-meteor" aria-hidden="true"></div>
         <div id="room-toast" aria-live="polite" aria-atomic="true"></div>
     </div>
 
     <!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
 
-    <!-- 1. АДВЕНТ-КАЛЕНДАРЬ: ПОЛНОЭКРАННАЯ ПОСТАПОКАЛИПТИЧЕСКАЯ ДОСКА -->
+    <!-- 1. ДЕСЯТИДНЕВНЫЙ АДВЕНТ -->
     <div class="modal advent-board-modal" id="modal-advent">
         <div class="modal-content advent-board-content">
             <span class="close-btn advent-board-close" onclick="closeModal('modal-advent')">&times;</span>
             <div class="advent-board-heading">
                 <span class="advent-board-kicker">ЗАПИСИ И НАХОДКИ УБЕЖИЩА</span>
-                <h2>Декабрьский календарь</h2>
-                <p>Открывай по одному дню. Остальное пока под замком.</p>
+                <h2>Десять дней до Нового года</h2>
+                <p>Каждый день здесь появляется что-то новое.</p>
             </div>
-            <div class="advent-grid" id="advent-grid"></div>
-            <div class="advent-board-footer">14 дней до Нового года · держимся вместе</div>
+            <div class="advent-grid advent-grid-ten" id="advent-grid"></div>
+            <div class="advent-board-footer">22 — 31 декабря · держимся вместе</div>
         </div>
     </div>
 
-    <!-- 2. ОКНО (УВЕЛИЧЕНО, СНЕГ, БЕЗ СНЕГОВИКА) -->
+    <!-- 2. ВИДЫ ИЗ ОКНА: КАРУСЕЛЬ ЗИМНИХ ФОТО -->
     <div class="modal outside-modal" id="modal-outside">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-outside')" style="color:#fff; z-index:100; text-shadow: 0 0 5px #000;">&times;</span>
-            
-            <div class="window-frame">
-                <img id="window-image" src="" class="window-view" alt="Вид из окна">
-                <!-- Снег будет добавляться сюда через JS -->
-                <div class="window-snow-container" id="window-snow"></div>
+        <div class="modal-content media-carousel-panel">
+            <span class="close-btn" onclick="closeModal('modal-outside')">&times;</span>
+            <h2>За окном</h2>
+            <div class="media-carousel" id="window-carousel">
+                <button class="media-arrow media-prev" type="button" onclick="stepWindowImage(-1)" aria-label="Предыдущее фото">❮</button>
+                <div class="media-stage">
+                    <img id="window-image" src="" class="window-view" alt="Зимний лес за окном">
+                    <div class="window-snow-container" id="window-snow"></div>
+                </div>
+                <button class="media-arrow media-next" type="button" onclick="stepWindowImage(1)" aria-label="Следующее фото">❯</button>
             </div>
-            
+            <div class="media-caption" id="window-caption"></div>
+            <div class="media-counter" id="window-counter"></div>
         </div>
     </div>
 
@@ -978,23 +1182,23 @@
         </div>
     </div>
 
-    <!-- 5. ГАЛЕРЕЯ ФОТО -->
+    <!-- 5. ФОТОАРХИВ НА СТЕНЕ -->
     <div class="modal" id="modal-gallery">
-        <div class="modal-content">
+        <div class="modal-content gallery-modal-content">
             <span class="close-btn" onclick="closeModal('modal-gallery')">&times;</span>
-            <h2>Старые снимки</h2>
+            <h2>Фотоархив убежища</h2>
+            <p class="modal-subtitle">Снимки, которые удалось сохранить.</p>
             <div class="gallery-grid">
-                <img src="https://upforme.ru/uploads/001c/a8/16/2/960343.png" class="gallery-img">
-                <img src="https://upforme.ru/uploads/001c/a8/16/2/441069.jpg">
-                <img src="assets/images/frame3.jpg" class="gallery-img">
-                <img src="assets/images/frame4.jpg" class="gallery-img">
-                <img src="assets/images/frame5.jpg" class="gallery-img">
-                <img src="assets/images/note.jpg" class="gallery-img">
+                <img src="https://upforme.ru/uploads/001c/a8/16/2/960343.png" alt="Зимний снимок 1">
+                <img src="https://upforme.ru/uploads/001c/a8/16/2/441069.jpg" alt="Зимний снимок 2">
+                <img src="assets/images/frame3.jpg" alt="Архивный снимок 3">
+                <img src="assets/images/frame4.jpg" alt="Архивный снимок 4">
+                <img src="assets/images/frame5.jpg" alt="Архивный снимок 5">
+                <img src="assets/images/note.jpg" alt="Старая записка">
             </div>
-            <p style="margin-top: 20px; color: #888;">Хочешь увидеть больше? <a href="https://wolfiksasha-bit.github.io/z-a_birthday/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold;">Открыть летний архив</a></p>
+            <p class="gallery-footnote">Нажми на фотографию, чтобы рассмотреть её крупнее. В увеличенном режиме можно листать снимки стрелками.</p>
         </div>
     </div>
-
 
 <!-- УВЕЛИЧЕННЫЙ ПРОСМОТР ФОТОГРАФИЙ -->
 <div class="photo-viewer" id="photoViewer">
@@ -1045,11 +1249,60 @@
 
 
 
+    <!-- ПОСТЕРЫ: ПРОКРУЧИВАЕМАЯ КОЛЛЕКЦИЯ -->
+    <div class="modal" id="modal-posters">
+        <div class="modal-content poster-modal-content">
+            <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
+            <h2>Плакаты старого мира</h2>
+            <div class="poster-carousel">
+                <button class="media-arrow media-prev" type="button" onclick="stepPoster(-1)" aria-label="Предыдущий постер">❮</button>
+                <div class="poster-stage" id="poster-stage"></div>
+                <button class="media-arrow media-next" type="button" onclick="stepPoster(1)" aria-label="Следующий постер">❯</button>
+            </div>
+            <div class="media-counter" id="poster-counter"></div>
+        </div>
+    </div>
+
+    <!-- КОЛЛЕКЦИОННЫЙ АЛЬБОМ: 111 КАРТОЧЕК В ДВУХ ЧАСТЯХ -->
+    <div class="modal" id="modal-album">
+        <div class="modal-content album-modal-content">
+            <span class="close-btn" onclick="closeModal('modal-album')">&times;</span>
+            <div class="album-heading">
+                <p class="album-kicker">ЛИЧНАЯ КОЛЛЕКЦИЯ УБЕЖИЩА</p>
+                <h2>Альбом найденных мгновений</h2>
+                <p class="modal-subtitle">111 атмосферных карточек. Два тома, открывающихся в разные дни.</p>
+            </div>
+            <div class="album-tabs" role="tablist" aria-label="Части альбома">
+                <button type="button" class="album-tab active" id="album-tab-1" onclick="showAlbumPart(1)" role="tab">Том I <span>55 карточек</span></button>
+                <button type="button" class="album-tab" id="album-tab-2" onclick="showAlbumPart(2)" role="tab">Том II <span>56 карточек</span><i id="album-part-2-lock">🔒</i></button>
+            </div>
+            <div class="album-unlock-note" id="album-unlock-note"></div>
+            <div class="album-grid" id="album-grid"></div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛЬНАЯ КАРТОЧКА НА СТОЛЕ: ПОДАРОЧНАЯ АВАТАРКА -->
+    <div class="modal" id="modal-avatar">
+        <div class="modal-content avatar-modal-content">
+            <span class="close-btn" onclick="closeModal('modal-avatar')">&times;</span>
+            <h2>Маленький подарок</h2>
+            <p class="modal-subtitle">Карточка, которую оставили специально для тебя.</p>
+            <div class="avatar-gift-frame">
+                <img id="avatar-gift-image" src="assets/images/gift_avatar.jpg" alt="Подарочная аватарка">
+                <div id="avatar-gift-fallback" class="avatar-gift-fallback" hidden>
+                    <span>✦</span>
+                    <strong>Твоя праздничная аватарка</strong>
+                    <small>Добавь изображение в assets/images/gift_avatar.jpg</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 9. СТАРЫЙ ШКАФ: ВНУТРИ НАШЛАСЬ КОЛОДА ТАРО -->
     <div class="modal" id="modal-tarot">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-tarot')">&times;</span>
-            <p class="tarot-cabinet-note">За дверцей шкафа обнаружилась небольшая бархатная скатерть, свечи и кем-то оставленная колода.</p>
+            <p class="tarot-cabinet-note">В одном из подарков обнаружилась полная колода Таро — 78 карт, аккуратно перетянутая выцветшей лентой.</p>
             <div id="tarotMsg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
@@ -1779,7 +2032,7 @@
 
         /* --- ТОЧНАЯ ПОДГОНКА ИНТЕРАКТИВНЫХ ЗОН ПОД ТЕКУЩУЮ КОМНАТУ --- */
         /* Экран телевизора и корпус полностью попадают в активную область. */
-        #spot-tv { top: 16.5%; right: 2.5%; width: 18%; height: 30%; }
+        #spot-tv { top: 48% !important; left: 80% !important; right: auto !important; width: 18% !important; height: 22% !important; }
 
         /* Кружка на подоконнике — справа, рядом с фонарём; вторая кружка остаётся у радио. */
         #spot-window-mug { top: 49.5%; left: 33.2%; width: 4.1%; height: 9%; }
@@ -1805,7 +2058,7 @@
         }
 
         @media (max-width: 700px) {
-            #spot-tv { top: 17%; right: 1.5%; width: 20%; height: 31%; }
+            #spot-tv { top: 47% !important; left: 78% !important; right: auto !important; width: 21% !important; height: 24% !important; }
             #spot-window-mug { top: 49%; left: 30.5%; width: 6%; height: 10%; }
             #spot-mug { top: 70%; left: 23.5%; width: 7%; height: 9%; }
             #spot-lantern { top: 43%; left: 36%; width: 8%; height: 16%; }
@@ -1910,6 +2163,43 @@
     { name: 'Суд', symbol: '📯', mood: 'neutral', img: 'https://upforme.ru/uploads/001c/a8/16/2/408529.png', text: 'Пробуждение и важное решение. Пора подвести итоги.' },
     { name: 'Мир', symbol: '🌍', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/742789.png', text: 'Завершение цикла и гармония. Всё складывается в единую картину.' }
   ];
+
+  /* МЛАДШИЕ АРКАНЫ: 56 карт четырёх мастей. Иллюстрации можно добавить в img. */
+  const minorSuits = [
+    { key: 'wands', name: 'Жезлов', symbol: '🔥', theme: 'энергии, инициативы и смелости', base: 'В этой карте звучит тема действия, внутреннего огня и готовности двигаться вперёд.' },
+    { key: 'cups', name: 'Кубков', symbol: '🏆', theme: 'чувств, близости и интуиции', base: 'Карта говорит о чувствах, эмоциональной честности и том, что важно сердцу.' },
+    { key: 'swords', name: 'Мечей', symbol: '⚔️', theme: 'мыслей, решений и ясности', base: 'Карта касается выбора, правды, внутреннего диалога и силы разума.' },
+    { key: 'pentacles', name: 'Пентаклей', symbol: '🪙', theme: 'практических дел, дома и устойчивости', base: 'Карта напоминает о материальной опоре, терпении и заботе о том, что создаётся руками.' }
+  ];
+  const minorRanks = [
+    { rank: 'Туз', tone: 'positive', meaning: 'Появляется чистая возможность и первый импульс нового пути.' },
+    { rank: 'Двойка', tone: 'neutral', meaning: 'Пора сопоставить варианты и найти равновесие между двумя направлениями.' },
+    { rank: 'Тройка', tone: 'positive', meaning: 'Небольшое начало получает поддержку и постепенно становится чем-то большим.' },
+    { rank: 'Четвёрка', tone: 'neutral', meaning: 'Перед следующим шагом важно закрепить достигнутое и восстановить силы.' },
+    { rank: 'Пятёрка', tone: 'challenging', meaning: 'Возникает напряжение, но оно помогает понять, что действительно ценно.' },
+    { rank: 'Шестёрка', tone: 'positive', meaning: 'Появляется передышка, помощь или знак, что усилия были не напрасны.' },
+    { rank: 'Семёрка', tone: 'challenging', meaning: 'Путь требует стойкости: не всё получится сразу, и не каждый совет стоит принимать.' },
+    { rank: 'Восьмёрка', tone: 'neutral', meaning: 'Регулярные маленькие действия постепенно меняют ситуацию.' },
+    { rank: 'Девятка', tone: 'positive', meaning: 'Приходит момент увидеть собственный рост и признать, сколько уже пройдено.' },
+    { rank: 'Десятка', tone: 'challenging', meaning: 'Цикл подходит к завершению. Пора решить, что взять с собой дальше, а что оставить.' },
+    { rank: 'Паж', tone: 'positive', meaning: 'Любопытство и открытость дают шанс узнать что-то важное.' },
+    { rank: 'Рыцарь', tone: 'neutral', meaning: 'События ускоряются. Действуй осознанно и не теряй направление.' },
+    { rank: 'Королева', tone: 'positive', meaning: 'Мягкая уверенность, зрелость и умение бережно распоряжаться своей силой.' },
+    { rank: 'Король', tone: 'positive', meaning: 'Опыт и ответственность помогают превратить намерение в устойчивый результат.' }
+  ];
+  minorSuits.forEach(suit => {
+    minorRanks.forEach((rank, index) => {
+      tarotCards.push({
+        name: `${rank.rank} ${suit.name}`,
+        img: '',
+        symbol: suit.symbol,
+        mood: rank.tone,
+        arcana: 'minor',
+        suit: suit.key,
+        text: `${rank.meaning} ${suit.base} Область карты — ${suit.theme}.`
+      });
+    });
+  });
 
   const SPREADS = {
     general: {
@@ -2051,7 +2341,7 @@
     if (!galleryGrid) return;
     galleryGrid.innerHTML = '';
     const readyImages = tarotCards.filter(card => Boolean(card.img)).length;
-    gallerySubtitle.textContent = 'Старшие Арканы · ' + tarotCards.length + ' карт · ' + readyImages + ' иллюстраций добавлено';
+    gallerySubtitle.textContent = 'Полная классическая колода · 78 карт: 22 Старших и 56 Младших Арканов · ' + readyImages + ' иллюстраций добавлено';
 
     tarotCards.forEach(card => {
       const item = document.createElement('button');
@@ -2416,507 +2706,417 @@
     <button id="zone-map-toggle" type="button" onclick="toggleZoneMap()">[Карта зон: Выкл]</button>
 
     <script>
-        // --- НАСТРОЙКИ ---
+        // --- ОСНОВНЫЕ НАСТРОЙКИ ---
         const YEAR = new Date().getFullYear();
-        const MONTH = 11; // Декабрь
+        const MONTH = 11;
         let devMode = localStorage.getItem('devMode') === 'true';
         document.getElementById('dev-toggle').innerText = `[Режим разработчика: ${devMode ? 'Вкл' : 'Выкл'}]`;
 
-
-        // --- РАЗБЛОКИРОВКА КОМНАТЫ ЧЕРЕЗ АДВЕНТ ---
-        // Номер дня совпадает с датой декабрьского календаря (18–31 декабря).
-        // Предмет открывается автоматически в тот же день, когда становится доступен соответствующий сюрприз.
+        // Десять дней: 22–31 декабря. Зона становится доступной с указанной даты.
         const roomUnlocks = {
-            book:     { day: 18, name: 'Записи фотографа' },
-            window:   { day: 19, name: 'Окно' },
-            radio:    { day: 20, name: 'Радио' },
-            bear:     { day: 21, name: 'Плюшевый мишка' },
-            tree:     { day: 22, name: 'Ёлка' },
-            photos:   { day: 23, name: 'Фотогалерея' },
-            stocking: { day: 24, name: 'Новогодний носок' },
-            tarot:    { day: 25, name: 'Таро в старом шкафу' },
-            mug:      { day: 26, name: 'Кружки и горячий чай' },
-            lantern:  { day: 27, name: 'Фонарь' },
-            candle:   { day: 28, name: 'Свеча' },
-            tv:       { day: 31, name: 'Телевизор' },
-            star:     { day: 22, name: 'Звезда на ёлке' }
+            advent: { day: 22, name: 'Адвент-календарь' },
+            window: { day: 22, name: 'Окно и зимние виды' },
+            photos: { day: 23, name: 'Фотоархив' },
+            radio: { day: 24, name: 'Радио' },
+            poster: { day: 25, name: 'Коллекция постеров' },
+            album: { day: 26, name: 'Коллекционный альбом' },
+            tv: { day: 28, name: 'Старая видеокассета' },
+            tarot: { day: 29, name: 'Подарки и колода Таро' },
+            avatar: { day: 30, name: 'Подарочная карточка' },
+            tree: { day: 22, name: 'Новогодняя ёлка' },
+            star: { day: 31, name: 'Звезда на верхушке' }
         };
 
-        // Отдельная зона для каждого подарка: 18–31 декабря.
-        for (let giftDay = 18; giftDay <= 31; giftDay++) {
-            roomUnlocks[`gift-${giftDay}`] = { day: giftDay, name: `Подарок ${giftDay} декабря` };
+        function isUnlocked(day, now = new Date()) {
+            return devMode || now >= new Date(YEAR, MONTH, day, 0, 0, 0, 0);
+        }
+        function isRoomFeatureUnlocked(key, now = new Date()) {
+            return Boolean(roomUnlocks[key] && isUnlocked(roomUnlocks[key].day, now));
         }
 
-        function isRoomFeatureUnlocked(featureKey, now = new Date()) {
-            const feature = roomUnlocks[featureKey];
-            if (!feature) return false;
-            if (devMode) return true;
-            const unlockDate = new Date(YEAR, MONTH, feature.day, 0, 0, 0, 0);
-            return now >= unlockDate;
-        }
-
-        function refreshRoomUnlocks() {
-            document.querySelectorAll('#room .hotspot[data-feature]').forEach(hotspot => {
-                const key = hotspot.dataset.feature;
-                const feature = roomUnlocks[key];
-                if (!feature) return;
-
-                const locked = !isRoomFeatureUnlocked(key);
-                hotspot.classList.toggle('is-locked', locked);
-                hotspot.setAttribute('aria-disabled', locked ? 'true' : 'false');
-                hotspot.title = locked
-                    ? `${feature.name} откроется ${feature.day} декабря`
-                    : feature.name;
-                hotspot.dataset.mapLabel = feature.name;
-
-                const hint = hotspot.querySelector('span');
+        function refreshRoomUnlocks(now = new Date()) {
+            document.querySelectorAll('#room .hotspot[data-feature]').forEach(zone => {
+                const key = zone.dataset.feature;
+                const info = roomUnlocks[key];
+                if (!info) return;
+                const locked = !isRoomFeatureUnlocked(key, now);
+                zone.classList.toggle('is-locked', locked);
+                zone.setAttribute('aria-disabled', locked ? 'true' : 'false');
+                zone.title = locked ? `${info.name} откроется ${info.day} декабря` : info.name;
+                const hint = zone.querySelector('span');
                 if (hint) {
-                    if (!hotspot.dataset.readyHint) hotspot.dataset.readyHint = hint.textContent.trim();
-                    hint.textContent = locked
-                        ? `Откроется ${feature.day} декабря`
-                        : hotspot.dataset.readyHint;
+                    if (!zone.dataset.readyHint) zone.dataset.readyHint = hint.textContent.trim();
+                    hint.textContent = locked ? `Откроется ${info.day} декабря` : zone.dataset.readyHint;
                 }
             });
         }
 
-        // --- КАРТИНКИ ДЛЯ ОКНА ---
-        const windowImages = [
-            "https://upforme.ru/uploads/001c/a8/16/2/612729.jpg", // Лес
-            "https://upforme.ru/uploads/001c/a8/16/2/992207.png", // Снеговики
-            "https://upforme.ru/uploads/001c/a8/16/2/606708.png", // Поляна
-            "https://upforme.ru/uploads/001c/a8/16/2/359782.png", // Запасной вариант
-            "https://upforme.ru/uploads/001c/a8/16/2/275199.png", // Запасной вариант
-            "https://upforme.ru/uploads/001c/a8/16/2/960343.png"  // Запасной вариант
-        ];
-        let currentWindowImg = 0;
-
-        // --- ДАННЫЕ АДВЕНТА ---
-        const adventData = {
-            18: { title: "Добро пожаловать", type: "text", content: "«Я снова нашел их. На этот раз они оккупировали старую хижину. Мир умирает, но здесь так тепло, что я готов остаться. — Фотограф»" },
-            19: { title: "Аватарка", type: "image", content: "assets/images/frame1.jpg" },
-            20: { title: "Старая кассета", type: "video", content: "https://player.vimeo.com/video/1251049698?title=0&byline=0&portrait=0" },
-            21: { title: "Радио", type: "audio", content: "assets/audio/we_were_here.mp3" },
-            22: { title: "Фото", type: "image", content: "assets/images/frame2.jpg" },
-            23: { title: "Записка", type: "text", content: "«Снег — это просто замерзшая вода. Не ешьте желтый снег. — Райт»" },
-            24: { title: "Сочельник", type: "text", content: "«Сегодня особенный вечер. Не выключайте музыку. Еще рано»." },
-            25: { title: "Аватарка", type: "image", content: "assets/images/frame3.jpg" },
-            26: { title: "Летний архив", type: "text", content: "Скучаешь по лету? <br><br> <a href='https://wolfiksasha-bit.github.io/z-a_birthday/' target='_blank' style='color:var(--accent);'>Открыть летний архив</a>" },
-            27: { title: "Фото", type: "image", content: "assets/images/frame4.jpg" },
-            28: { title: "Записка", type: "text", content: "«Я не верю в чудеса. Но я верю в людей, которые пьют со мной из одной фляги. — Марк»." },
-            29: { title: "Аватарка", type: "image", content: "assets/images/frame5.jpg" },
-            30: { title: "Ожидание", type: "text", content: "«Завтра Новый год. Мы выжили еще один раз. Это ли не чудо?»" },
-            31: { title: "С Новым Годом!", type: "text", content: "<h3 style='color:var(--accent);'>Поздравляем!</h3><br>Живите, боритесь и помните: хорошие воспоминания тоже нуждаются в убежище.<br><br><b>Ваш Фотограф.</b>" }
-        };
-
-        // --- ПОДАРКИ ПОД ЁЛКОЙ: КАЖДЫЙ ДЕНЬ — ОТДЕЛЬНЫЙ ПРЕДМЕТ ---
-        const giftCluster = document.getElementById('gift-cluster');
-        const giftPalette = ['#80503f', '#596b55', '#8a6847', '#704b50', '#6a6250', '#795b3e', '#50636a'];
-        for (let day = 18; day <= 31; day++) {
-            const gift = document.createElement('button');
-            gift.type = 'button';
-            gift.className = 'hotspot room-present is-locked';
-            gift.id = `gift-spot-${day}`;
-            gift.dataset.day = String(day);
-            gift.dataset.feature = `gift-${day}`;
-            gift.style.setProperty('--gift-color', giftPalette[(day - 18) % giftPalette.length]);
-            gift.setAttribute('aria-label', `Подарок ${day} декабря`);
-            gift.innerHTML = `<i class="present-box"><i class="present-ribbon-v"></i><i class="present-ribbon-h"></i><i class="present-bow"></i><b class="present-number">${day}</b></i>`;
-            gift.title = `Подарок откроется ${day} декабря`;
-            gift.addEventListener('click', () => {
-                if (isRoomFeatureUnlocked(gift.dataset.feature)) openGift(day, gift);
-            });
-            giftCluster.appendChild(gift);
-        }
-
-        // --- 1. ГЕНЕРАЦИЯ АДВЕНТА ---
-        const adventGrid = document.getElementById('advent-grid');
-        const today = new Date();
-
-        for (let day = 18; day <= 31; day++) {
-            const box = document.createElement('div');
-            box.className = 'day-box';
-            box.dataset.day = String(day);
-            box.innerHTML = `<span class="day-number">${day}</span><span class="day-caption">декабря</span>`;
-            
-            const targetDate = new Date(YEAR, MONTH, day);
-            const isLocked = (today < targetDate) && !devMode;
-            
-            if (isLocked) {
-                box.classList.add('locked');
-                box.onclick = () => shakeBox(box);
-            } else {
-                box.classList.add('unlocked');
-                box.onclick = () => openGift(day, box);
-            }
-            adventGrid.appendChild(box);
-        }
-
-        // Состояния календаря пересчитываются отдельно от подарков комнаты,
-        // чтобы новый день открывался без перезагрузки страницы.
-        function refreshAdventCalendar(now = new Date()) {
-            adventGrid.querySelectorAll('.day-box').forEach(box => {
-                if (box.classList.contains('opened')) return;
-                const day = Number(box.dataset.day);
-                const unlocked = devMode || now >= new Date(YEAR, MONTH, day, 0, 0, 0, 0);
-                box.classList.toggle('locked', !unlocked);
-                box.classList.toggle('unlocked', unlocked);
-                box.title = unlocked ? `Открыть подарок за ${day} декабря` : `Откроется ${day} декабря`;
-                box.onclick = unlocked ? () => openGift(day, box) : () => shakeBox(box);
-            });
-        }
-        refreshAdventCalendar();
-
-        // --- 2. ОКНО (Снег внутри) ---
-        function openWindow() {
-            const imgElement = document.getElementById('window-image');
-            imgElement.src = windowImages[currentWindowImg];
-            currentWindowImg = (currentWindowImg + 1) % windowImages.length;
-
-            // Генерация снега ВНУТРИ окна
-            const snowContainer = document.getElementById('window-snow');
-            snowContainer.innerHTML = ''; // Очищаем старый снег
-            
-            for (let i = 0; i < 60; i++) { // 60 крупных снежинок
-                let flake = document.createElement('div');
-                flake.classList.add('window-snowflake');
-                flake.style.left = Math.random() * 100 + '%';
-                // Делаем снежинки больше (от 5 до 12 пикселей)
-                const size = Math.random() * 7 + 5;
-                flake.style.width = size + 'px';
-                flake.style.height = size + 'px';
-                // Скорость падения
-                flake.style.animationDuration = (Math.random() * 3 + 2) + 's'; 
-                flake.style.animationDelay = Math.random() * 2 + 's';
-                snowContainer.appendChild(flake);
-            }
-
-            openModal('modal-outside');
-        }
-
-        // --- 3. ЕЛКА (Искры и пожелания) ---
-        const treeSpot = document.getElementById('spot-tree');
+        // Не даём нажимать на закрытые объекты, но оставляем подсказку с датой.
         const room = document.getElementById('room');
-
-        // Снежинки на фоне окна: включаются CSS только при наведении на само окно.
-        const hoverSnow = document.getElementById('window-hover-snow');
-        if (hoverSnow && !hoverSnow.dataset.ready) {
-            hoverSnow.dataset.ready = '1';
-            for (let i = 0; i < 34; i++) {
-                const flake = document.createElement('i');
-                flake.className = 'window-hover-flake';
-                flake.style.left = `${Math.random() * 100}%`;
-                const size = 1.5 + Math.random() * 3.2;
-                flake.style.width = `${size}px`;
-                flake.style.height = `${size}px`;
-                flake.style.animationDuration = `${3.8 + Math.random() * 5.5}s`;
-                flake.style.animationDelay = `${-Math.random() * 9}s`;
-                flake.style.setProperty('--snow-drift', `${(Math.random() - .5) * 28}px`);
-                hoverSnow.appendChild(flake);
-            }
-        }
-
-        // Лампочки располагаются по силуэту ёлки и мерцают по отдельности.
-        const treeLights = document.getElementById('tree-lights');
-        if (treeLights && !treeLights.dataset.ready) {
-            treeLights.dataset.ready = '1';
-            const bulbPoints = [
-                [47,5],[61,12],[32,17],[75,22],[51,26],[20,31],[66,36],
-                [39,42],[84,47],[57,51],[26,57],[71,63],[43,68],[17,74],
-                [59,79],[34,85],[76,90],[52,96]
-            ];
-            const bulbColors = ['#ffcf83','#fff0c4','#e7b96d','#f6d89c'];
-            bulbPoints.forEach((point, index) => {
-                const bulb = document.createElement('i');
-                bulb.className = 'tree-bulb';
-                bulb.style.left = `${point[0]}%`;
-                bulb.style.top = `${point[1]}%`;
-                bulb.style.setProperty('--bulb-delay', `${-(index * .27)}s`);
-                bulb.style.setProperty('--bulb-speed', `${1.2 + (index % 5) * .28}s`);
-                bulb.style.setProperty('--bulb-color', bulbColors[index % bulbColors.length]);
-                treeLights.appendChild(bulb);
-            });
-        }
-
-        // Заблокированные предметы остаются видимыми и показывают дату открытия,
-        // но не запускают обработчики до наступления своего дня адвента.
         room.addEventListener('click', event => {
-            const hotspot = event.target.closest('.hotspot[data-feature]');
-            if (!hotspot) return;
-            if (isRoomFeatureUnlocked(hotspot.dataset.feature)) return;
-            if (hotspot.classList.contains('room-present')) shakeBox(hotspot);
+            const zone = event.target.closest('.hotspot[data-feature]');
+            if (!zone || isRoomFeatureUnlocked(zone.dataset.feature)) return;
             event.preventDefault();
             event.stopPropagation();
             event.stopImmediatePropagation();
+            showRoomToast(`Это откроется ${roomUnlocks[zone.dataset.feature].day} декабря.`);
         }, true);
 
-        // Первый экран сразу получает корректные состояния, затем проверка повторяется,
-        // чтобы предметы открывались и без перезагрузки страницы в полночь.
-        refreshRoomUnlocks();
-        window.setInterval(() => { refreshRoomUnlocks(); refreshAdventCalendar(); }, 60 * 1000);
+        // --- ДАННЫЕ ДЕСЯТИДНЕВНОГО АДВЕНТА ---
+        const adventData = {
+            22: { title: 'Первый снег', type: 'text', content: 'За окном снова снег. Лес будто стал тише, а в убежище наконец появилось ощущение праздника.' },
+            23: { title: 'Старые фотографии', type: 'text', content: 'Некоторые снимки пережили слишком многое. Хорошо, что нашлось место, где их можно хранить.' },
+            24: { title: 'Радиоволна', type: 'text', content: 'Поймали знакомую мелодию. Оставьте радио включённым — сегодня пусть в доме будет музыка.' },
+            25: { title: 'Плакаты старого мира', type: 'text', content: 'Даже выцветшие обещания иногда напоминают, ради чего стоит держаться.' },
+            26: { title: 'Первый том альбома', type: 'text', content: 'Открыта первая часть коллекции: 55 атмосферных карточек. Второй том появится завтра.' },
+            27: { title: 'Второй том альбома', type: 'text', content: 'Вторая часть коллекции теперь доступна. Ещё 56 карточек — всего в альбоме 111.' },
+            28: { title: 'Старая кассета', type: 'text', content: 'Телевизор снова подаёт признаки жизни. Кажется, кто-то оставил для нас запись.' },
+            29: { title: 'Подарки под ёлкой', type: 'text', content: 'В одном из подарков нашлась колода Таро. Полная. Все 78 карт на месте.' },
+            30: { title: 'Маленький сюрприз', type: 'text', content: 'На столе лежала отдельная карточка. Похоже, это подарок именно для тебя.' },
+            31: { title: 'С Новым годом!', type: 'text', content: '<h3 style="color:var(--accent);">Мы здесь. Мы выжили. Мы вместе.</h3><br>Пусть впереди будет больше света, тёплых окон и людей, с которыми хочется делить этот мир.<br><br><b>С Новым годом!</b>' }
+        };
 
-        const wishes = [
-            "С Новым годом!", "Мы выжили!", "За Фроста!", 
-            "Люсиль одобряет", "Не ешьте желтый снег", "Торт — это механизм",
-            "Спасибо за этот год", "Пусть генератор не подведет", 
-            "Мы еще не закончили", "До встречи!"
-        ];
-
-        treeSpot.addEventListener('mouseenter', () => {
-            if (!isRoomFeatureUnlocked('tree')) return;
-            for(let i=0; i < 4; i++) {
-                setTimeout(createFloatingWish, i * 300);
-            }
-        });
-
-        // На сенсорных экранах нет наведения: нажатие закрепляет/снимает мерцание гирлянды.
-        treeSpot.setAttribute('role', 'button');
-        treeSpot.setAttribute('tabindex', '0');
-        treeSpot.setAttribute('aria-label', 'Включить или выключить мерцание гирлянды на ёлке');
-        function toggleTreeLights() {
-            if (!isRoomFeatureUnlocked('tree')) return;
-            const active = treeSpot.classList.toggle('tree-active');
-            showRoomToast(active ? 'Гирлянда на ёлке мерцает чуть ярче.' : 'Гирлянда снова мерцает вполсилы.');
+        const adventGrid = document.getElementById('advent-grid');
+        for (let day = 22; day <= 31; day++) {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'day-box';
+            tile.dataset.day = String(day);
+            tile.innerHTML = `<span class="day-number">${day}</span><span class="day-caption">декабря</span>`;
+            tile.addEventListener('click', () => {
+                if (!isUnlocked(day)) { shakeBox(tile); return; }
+                openGift(day, tile);
+            });
+            adventGrid.appendChild(tile);
         }
-        treeSpot.addEventListener('click', toggleTreeLights);
-        treeSpot.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                toggleTreeLights();
-            }
-        });
-
-        function createFloatingWish() {
-            const wish = document.createElement('div');
-            wish.className = 'floating-wish';
-            wish.innerText = wishes[Math.floor(Math.random() * wishes.length)];
-            
-            const randomX = 40 + Math.random() * 20;
-            const randomY = 40 + Math.random() * 20;
-            
-            wish.style.left = `${randomX}%`;
-            wish.style.top = `${randomY}%`;
-            
-            room.appendChild(wish);
-            setTimeout(() => { wish.remove(); }, 3000);
+        function refreshAdventCalendar(now = new Date()) {
+            adventGrid.querySelectorAll('.day-box').forEach(tile => {
+                const day = Number(tile.dataset.day);
+                if (tile.classList.contains('opened')) return;
+                const ready = isUnlocked(day, now);
+                tile.classList.toggle('locked', !ready);
+                tile.classList.toggle('unlocked', ready);
+                tile.title = ready ? `Открыть ${day} декабря` : `Откроется ${day} декабря`;
+            });
         }
 
-        // --- 4. МОДАЛЬНЫЕ ОКНА И АДВЕНТ ---
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('active');
+        }
         function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
             if (id === 'modal-tarot') {
                 const viewer = document.querySelector('#tarotMsg .tm-viewer');
                 if (viewer) { viewer.classList.remove('open', 'modal-view'); viewer.setAttribute('aria-hidden', 'true'); }
                 document.documentElement.style.overflow = '';
             }
             if (id === 'modal-gift' || id === 'modal-advent') {
-                const audios = document.querySelectorAll('audio');
-                audios.forEach(a => { if(a.id !== 'bg-radio') a.pause(); });
+                document.querySelectorAll('#modal-gift audio').forEach(audio => audio.pause());
+            }
+        }
+        window.addEventListener('click', event => {
+            if (event.target.classList && event.target.classList.contains('modal')) closeModal(event.target.id);
+        });
+
+        function shakeBox(box) {
+            box.classList.remove('shake');
+            void box.offsetWidth;
+            box.classList.add('shake');
+            window.setTimeout(() => box.classList.remove('shake'), 420);
+        }
+        function openGift(day, box) {
+            const data = adventData[day];
+            if (!data || !isUnlocked(day)) return;
+            const tile = document.querySelector(`#advent-grid .day-box[data-day="${day}"]`);
+            if (tile) { tile.classList.remove('unlocked', 'locked'); tile.classList.add('opened'); }
+            document.getElementById('gift-title').textContent = `День ${day}: ${data.title}`;
+            const body = document.getElementById('gift-body');
+            body.innerHTML = '';
+            const content = document.createElement('div');
+            content.className = 'content-text';
+            content.innerHTML = data.content;
+            body.appendChild(content);
+            openModal('modal-gift');
+        }
+
+        // --- КАРУСЕЛЬ ВИДОВ ИЗ ОКНА ---
+        const windowImages = [
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/612729.jpg', caption: 'Заснеженный лес за убежищем' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/992207.png', caption: 'Снеговики на опушке' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/606708.png', caption: 'Тихая поляна' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/359782.png', caption: 'Следы у старой дороги' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/275199.png', caption: 'Зимняя тропа' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/960343.png', caption: 'Последний свет среди деревьев' }
+        ];
+        let windowImageIndex = 0;
+        function renderWindowImage() {
+            const item = windowImages[windowImageIndex];
+            const image = document.getElementById('window-image');
+            image.src = item.src;
+            image.alt = item.caption;
+            document.getElementById('window-caption').textContent = item.caption;
+            document.getElementById('window-counter').textContent = `${windowImageIndex + 1} / ${windowImages.length}`;
+            const snow = document.getElementById('window-snow');
+            snow.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('i');
+                flake.className = 'window-snowflake';
+                flake.style.left = `${Math.random() * 100}%`;
+                const size = 2 + Math.random() * 4;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.animationDuration = `${3 + Math.random() * 4}s`;
+                flake.style.animationDelay = `${-Math.random() * 6}s`;
+                snow.appendChild(flake);
+            }
+        }
+        function openWindowGallery() {
+            if (!isRoomFeatureUnlocked('window')) return;
+            windowImageIndex = 0;
+            renderWindowImage();
+            openModal('modal-outside');
+        }
+        function stepWindowImage(direction) {
+            windowImageIndex = (windowImageIndex + direction + windowImages.length) % windowImages.length;
+            renderWindowImage();
+        }
+
+        // --- ФОТОАРХИВ: ЕДИНЫЕ ПРЕВЬЮ + УВЕЛИЧЕНИЕ + ЦИКЛИЧЕСКАЯ КАРУСЕЛЬ ---
+        const photoGallery = document.querySelector('#modal-gallery .gallery-grid');
+        const photoViewer = document.getElementById('photoViewer');
+        const photoImages = Array.from(photoGallery.querySelectorAll('img'));
+        const photoViewerImage = document.getElementById('photoViewerImage');
+        const photoCounter = document.getElementById('photoCounter');
+        let photoIndex = 0;
+        function showPhoto(index) {
+            photoIndex = (index + photoImages.length) % photoImages.length;
+            photoViewerImage.src = photoImages[photoIndex].src;
+            photoViewerImage.alt = photoImages[photoIndex].alt || 'Архивная фотография';
+            photoCounter.textContent = `${photoIndex + 1} / ${photoImages.length}`;
+        }
+        function openPhoto(index) {
+            showPhoto(index);
+            photoViewer.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePhoto() {
+            photoViewer.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        photoImages.forEach((img, index) => img.addEventListener('click', () => openPhoto(index)));
+        document.getElementById('photoNext').addEventListener('click', () => showPhoto(photoIndex + 1));
+        document.getElementById('photoPrev').addEventListener('click', () => showPhoto(photoIndex - 1));
+        document.getElementById('photoViewerClose').addEventListener('click', closePhoto);
+        photoViewer.addEventListener('click', event => { if (event.target === photoViewer) closePhoto(); });
+
+        // --- РАДИО: ЗАПУСКАЕТСЯ НА МЕСТЕ, БЕЗ ОТДЕЛЬНОГО ОКНА ---
+        const radioAudio = document.getElementById('bg-radio');
+        const radioIndicator = document.getElementById('radio-indicator');
+        async function toggleRadio() {
+            if (!isRoomFeatureUnlocked('radio')) return;
+            if (radioAudio.paused) {
+                try {
+                    await radioAudio.play();
+                    radioIndicator.classList.add('active');
+                    showRoomToast('Радио поймало волну. Музыка снова звучит в убежище.');
+                } catch (error) {
+                    showRoomToast('Не удалось запустить аудио. Проверь файл assets/audio/we_were_here.mp3.');
+                }
+            } else {
+                radioAudio.pause();
+                radioIndicator.classList.remove('active');
+                showRoomToast('Радио выключено.');
             }
         }
 
+        // --- ПОСТЕРЫ: КАРУСЕЛЬ С ГОТОВЫМИ CSS-ЗАГЛУШКАМИ ДО ДОБАВЛЕНИЯ ФАЙЛОВ ---
+        const posterItems = [
+            { src: 'assets/images/poster1.jpg', title: 'GOOD THINGS STILL EXIST', subtitle: 'Даже теперь. Особенно теперь.', stamp: 'KEEP HOPE' },
+            { src: 'assets/images/poster2.jpg', title: 'KEEP THE FIRE GOING', subtitle: 'Береги тепло. Береги своих.', stamp: 'WINTER NOTICE' },
+            { src: 'assets/images/poster3.jpg', title: 'STAY HUMAN', subtitle: 'Не всё потеряно, пока мы помним.', stamp: 'FOUND IN THE RUINS' }
+        ];
+        let posterIndex = 0;
+        function renderPoster() {
+            const item = posterItems[posterIndex];
+            const stage = document.getElementById('poster-stage');
+            stage.innerHTML = '';
+            const img = document.createElement('img');
+            img.className = 'poster-image';
+            img.alt = item.title;
+            img.src = item.src;
+            img.onerror = () => {
+                img.remove();
+                const fallback = document.createElement('div');
+                fallback.className = `poster-fallback poster-style-${posterIndex + 1}`;
+                fallback.innerHTML = `<span class="poster-stamp">${item.stamp}</span><strong>${item.title}</strong><small>${item.subtitle}</small><i>✦</i>`;
+                stage.appendChild(fallback);
+            };
+            stage.appendChild(img);
+            document.getElementById('poster-counter').textContent = `${posterIndex + 1} / ${posterItems.length}`;
+        }
+        function openPosterGallery() {
+            if (!isRoomFeatureUnlocked('poster')) return;
+            posterIndex = 0;
+            renderPoster();
+            openModal('modal-posters');
+        }
+        function stepPoster(direction) {
+            posterIndex = (posterIndex + direction + posterItems.length) % posterItems.length;
+            renderPoster();
+        }
+
+        // --- АЛЬБОМ ИЗ 111 АТМОСФЕРНЫХ КАРТОЧЕК: 55 + 56 В ДВА ДНЯ ---
+        const collectibleCards = Array.from({ length: 111 }, (_, i) => ({
+            id: i + 1,
+            src: `assets/cards/atmospheric_${String(i + 1).padStart(3, '0')}.jpg`,
+            title: `Кадр ${String(i + 1).padStart(3, '0')}`
+        }));
+        let activeAlbumPart = 1;
+        function albumPartIsUnlocked(part) {
+            return isUnlocked(part === 1 ? 26 : 27);
+        }
+        function openAlbum() {
+            if (!isRoomFeatureUnlocked('album')) return;
+            openModal('modal-album');
+            showAlbumPart(albumPartIsUnlocked(2) ? activeAlbumPart : 1);
+        }
+        function showAlbumPart(part) {
+            if (part !== 1 && part !== 2) return;
+            const tab1 = document.getElementById('album-tab-1');
+            const tab2 = document.getElementById('album-tab-2');
+            const grid = document.getElementById('album-grid');
+            const note = document.getElementById('album-unlock-note');
+            const part2Unlocked = albumPartIsUnlocked(2);
+            tab1.classList.toggle('active', part === 1);
+            tab2.classList.toggle('active', part === 2 && part2Unlocked);
+            tab2.disabled = !part2Unlocked;
+            document.getElementById('album-part-2-lock').textContent = part2Unlocked ? '✓' : '🔒';
+            grid.innerHTML = '';
+            if (!albumPartIsUnlocked(part)) {
+                note.textContent = part === 1 ? 'Первый том откроется 26 декабря.' : 'Второй том запечатан до 27 декабря.';
+                grid.innerHTML = '<div class="album-locked-message"><span>🔒</span><strong>Карточки пока закрыты</strong><small>Возвращайся в день открытия.</small></div>';
+                activeAlbumPart = part;
+                return;
+            }
+            activeAlbumPart = part;
+            const start = part === 1 ? 0 : 55;
+            const count = part === 1 ? 55 : 56;
+            note.textContent = part === 1
+                ? 'Том I · 55 карточек · открыт 26 декабря'
+                : 'Том II · 56 карточек · открыт 27 декабря';
+            collectibleCards.slice(start, start + count).forEach(cardData => {
+                const card = document.createElement('div');
+                card.className = 'album-card';
+                card.title = cardData.title;
+                const img = document.createElement('img');
+                img.src = cardData.src;
+                img.alt = cardData.title;
+                img.loading = 'lazy';
+                img.onerror = () => {
+                    img.remove();
+                    const fallback = document.createElement('div');
+                    fallback.className = 'album-card-fallback';
+                    fallback.innerHTML = `<span>✦</span><strong>${String(cardData.id).padStart(3, '0')}</strong><small>FOUND MEMORY</small>`;
+                    card.appendChild(fallback);
+                };
+                card.appendChild(img);
+                const label = document.createElement('span');
+                label.className = 'album-card-label';
+                label.textContent = String(cardData.id).padStart(3, '0');
+                card.appendChild(label);
+                grid.appendChild(card);
+            });
+        }
+
+        // --- ОТДЕЛЬНАЯ ПОДАРОЧНАЯ АВАТАРКА ---
+        function openAvatarGift() {
+            if (!isRoomFeatureUnlocked('avatar')) return;
+            const image = document.getElementById('avatar-gift-image');
+            const fallback = document.getElementById('avatar-gift-fallback');
+            fallback.hidden = true;
+            image.hidden = false;
+            image.onerror = () => { image.hidden = true; fallback.hidden = false; };
+            image.onload = () => { image.hidden = false; fallback.hidden = true; };
+            openModal('modal-avatar');
+        }
+
+        // --- ЁЛКА И ЗВЕЗДА ---
+        const treeSpot = document.getElementById('spot-tree');
+        const treeLights = document.getElementById('tree-lights');
+        if (treeLights) {
+            const points = [[48,5],[61,12],[32,17],[75,22],[51,26],[20,31],[66,36],[39,42],[84,47],[57,51],[26,57],[71,63],[43,68],[17,74],[59,79],[34,85],[76,90],[52,96]];
+            const colors = ['#ffcf83','#fff0c4','#e7b96d','#f6d89c'];
+            points.forEach((point, index) => {
+                const bulb = document.createElement('i');
+                bulb.className = 'tree-bulb';
+                bulb.style.left = `${point[0]}%`;
+                bulb.style.top = `${point[1]}%`;
+                bulb.style.setProperty('--bulb-delay', `${-(index * .27)}s`);
+                bulb.style.setProperty('--bulb-speed', `${1.2 + (index % 5) * .28}s`);
+                bulb.style.setProperty('--bulb-color', colors[index % colors.length]);
+                treeLights.appendChild(bulb);
+            });
+        }
+        function toggleTreeLights() {
+            if (!isRoomFeatureUnlocked('tree')) return;
+            const on = treeSpot.classList.toggle('tree-active');
+            showRoomToast(on ? 'Гирлянда на ёлке заиграла ярче.' : 'Гирлянда снова мерцает вполсилы.');
+        }
+        function lightStar() {
+            if (!isRoomFeatureUnlocked('star')) return;
+            document.getElementById('spot-star').classList.toggle('is-lit');
+            showRoomToast(document.getElementById('spot-star').classList.contains('is-lit')
+                ? 'Звезда загорелась. Загадай желание.'
+                : 'Звезда погасла до следующего желания.');
+        }
+
+        // --- СООБЩЕНИЯ В КОМНАТЕ, КАРТА ЗОН И РЕЖИМ РАЗРАБОТЧИКА ---
         let roomToastTimer = null;
         function showRoomToast(message) {
             const toast = document.getElementById('room-toast');
             if (!toast) return;
             toast.textContent = message;
             toast.classList.add('visible');
-            window.clearTimeout(roomToastTimer);
-            roomToastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2600);
+            clearTimeout(roomToastTimer);
+            roomToastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
         }
-
-        function showMugNote(place) {
-            if (place === 'window') {
-                showRoomToast('Чай ещё тёплый. Кто-то только что отошёл от окна.');
-            } else {
-                showRoomToast('Кружка пережила ещё одну зиму. Чай, кажется, тоже.');
-            }
-        }
-
-        function toggleRoomLight(which) {
-            const className = which === 'lantern' ? 'lantern-lit' : 'candle-lit';
-            const spot = document.getElementById(which === 'lantern' ? 'spot-lantern' : 'spot-candle');
-            const isOn = room.classList.toggle(className);
-            const hint = spot ? spot.querySelector('span') : null;
-            if (hint) hint.textContent = isOn
-                ? (which === 'lantern' ? 'Погасить фонарь' : 'Погасить свечу')
-                : (which === 'lantern' ? 'Зажечь фонарь' : 'Зажечь свечу');
-            if (spot) spot.title = isOn
-                ? (which === 'lantern' ? 'Погасить фонарь' : 'Погасить свечу')
-                : (which === 'lantern' ? 'Зажечь фонарь' : 'Зажечь свечу');
-            showRoomToast(isOn ? 'Маленький огонёк снова освещает убежище.' : 'Огонёк погас.');
-        }
-
-        function lightStar() {
-            if (!isRoomFeatureUnlocked('star')) return;
-            const star = document.getElementById('spot-star');
-            star.classList.add('is-lit');
-            room.classList.remove('meteor-active');
-            // Перезапускаем анимацию падающей звезды при каждом нажатии.
-            void room.offsetWidth;
-            room.classList.add('meteor-active');
-            window.setTimeout(() => room.classList.remove('meteor-active'), 1250);
-            showRoomToast('Загадай желание. Пока никто не смотрит.');
-        }
-
         function toggleZoneMap() {
             const enabled = document.body.classList.toggle('zone-map-on');
-            const button = document.getElementById('zone-map-toggle');
-            if (button) button.textContent = `[Карта зон: ${enabled ? 'Вкл' : 'Выкл'}]`;
+            document.getElementById('zone-map-toggle').textContent = `[Карта зон: ${enabled ? 'Вкл' : 'Выкл'}]`;
         }
-
-        function shakeBox(box) {
-            box.classList.add('shake');
-            setTimeout(() => box.classList.remove('shake'), 400);
-        }
-
-        function openGift(day, box) {
-            const data = adventData[day];
-            if (!data) return;
-
-            // При открытии из комнаты и из календаря синхронизируем обе версии подарка.
-            document.querySelectorAll(`[data-day="${day}"].day-box, [data-day="${day}"].room-present`).forEach(item => {
-                item.classList.remove('locked', 'unlocked', 'is-locked');
-                item.classList.add('opened');
-            });
-            if (box) box.classList.add('opened');
-            document.getElementById('gift-title').innerText = `День ${day}: ${data.title}`;
-            const body = document.getElementById('gift-body');
-            body.innerHTML = ''; 
-
-            if (data.type === 'text') {
-                const div = document.createElement('div');
-                div.className = 'content-text';
-                div.innerHTML = data.content;
-                body.appendChild(div);
-            } else if (data.type === 'image') {
-                const img = document.createElement('img');
-                img.className = 'gallery-img'; 
-                img.style.maxWidth = '100%';
-                img.src = data.content;
-                body.appendChild(img);
-            } else if (data.type === 'video') {
-                const div = document.createElement('div');
-                div.className = 'content-video';
-                div.innerHTML = `<iframe src="${data.content}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-                body.appendChild(div);
-            } else if (data.type === 'audio') {
-                const audio = document.createElement('audio');
-                audio.className = 'content-audio';
-                audio.controls = true;
-                audio.innerHTML = `<source src="${data.content}" type="audio/mpeg">`;
-                body.appendChild(audio);
-            }
-            openModal('modal-gift');
-        }
-
-        // --- 5. РАДИО ---
-        const radioAudio = document.getElementById('bg-radio');
-        const radioIndicator = document.getElementById('radio-indicator');
-        function toggleRadio() {
-            if (radioAudio.paused) {
-                radioAudio.play();
-                radioIndicator.classList.add('active');
-            } else {
-                radioAudio.pause();
-                radioIndicator.classList.remove('active');
-            }
-        }
-
-        // --- 6. РЕЖИМ РАЗРАБОТЧИКА ---
         function toggleDevMode() {
-            let newMode = !(localStorage.getItem('devMode') === 'true');
-            localStorage.setItem('devMode', newMode);
+            const next = !(localStorage.getItem('devMode') === 'true');
+            localStorage.setItem('devMode', String(next));
             location.reload();
         }
 
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                if (event.target.id === 'modal-gift') closeModal('modal-gift');
-                else if (event.target.id === 'modal-tarot') closeModal('modal-tarot');
-                else event.target.classList.remove('active');
+        // Первичная синхронизация и обновление в полночь без перезагрузки.
+        refreshRoomUnlocks();
+        refreshAdventCalendar();
+        setInterval(() => { refreshRoomUnlocks(); refreshAdventCalendar(); }, 60 * 1000);
+
+        // Клавиатурные стрелки работают и в каруселях, и в увеличенном фотоархиве.
+        document.addEventListener('keydown', event => {
+            if (photoViewer.classList.contains('active')) {
+                if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+                if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+                if (event.key === 'Escape') closePhoto();
+                return;
             }
-        }
-
-
-
-        
-/* =========================================
-   ФОТОГАЛЕРЕЯ: УВЕЛИЧЕНИЕ И ПЕРЕЛИСТЫВАНИЕ
-   ========================================= */
-(function() {
-    const gallery = document.querySelector('#modal-gallery .gallery-grid');
-    const viewer = document.getElementById('photoViewer');
-
-    if (!gallery || !viewer || viewer.dataset.init === '1') return;
-    viewer.dataset.init = '1';
-
-    const images = Array.from(gallery.querySelectorAll('img'));
-    const largeImage = document.getElementById('photoViewerImage');
-    const counter = document.getElementById('photoCounter');
-
-    let currentIndex = 0;
-
-    function showPhoto(index) {
-        // Зацикливаем переходы в обе стороны
-        currentIndex = (index + images.length) % images.length;
-
-        largeImage.src = images[currentIndex].src;
-        largeImage.alt = images[currentIndex].alt || 'Фотография';
-        counter.textContent = `${currentIndex + 1} / ${images.length}`;
-    }
-
-    function openPhoto(index) {
-        showPhoto(index);
-        viewer.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closePhoto() {
-        viewer.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    // Открытие фотографии нажатием в галерее
-    images.forEach((img, index) => {
-        img.addEventListener('click', () => openPhoto(index));
-    });
-
-    // Перелистывание
-    document.getElementById('photoNext').addEventListener('click', () => {
-        showPhoto(currentIndex + 1);
-    });
-
-    document.getElementById('photoPrev').addEventListener('click', () => {
-        showPhoto(currentIndex - 1);
-    });
-
-    // Закрытие
-    document.getElementById('photoViewerClose').addEventListener('click', closePhoto);
-
-    viewer.addEventListener('click', event => {
-        if (event.target === viewer) closePhoto();
-    });
-
-    // Управление стрелками клавиатуры
-    document.addEventListener('keydown', event => {
-        if (!viewer.classList.contains('active')) return;
-
-        if (event.key === 'ArrowRight') {
-            showPhoto(currentIndex + 1);
-        }
-
-        if (event.key === 'ArrowLeft') {
-            showPhoto(currentIndex - 1);
-        }
-
-        if (event.key === 'Escape') {
-            closePhoto();
-        }
-    });
-})();
-
-        
+            if (document.getElementById('modal-outside').classList.contains('active')) {
+                if (event.key === 'ArrowRight') stepWindowImage(1);
+                if (event.key === 'ArrowLeft') stepWindowImage(-1);
+            }
+            if (document.getElementById('modal-posters').classList.contains('active')) {
+                if (event.key === 'ArrowRight') stepPoster(1);
+                if (event.key === 'ArrowLeft') stepPoster(-1);
+            }
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => closeModal(modal.id));
+            }
+        });
     </script>
 </body>
 </html>
