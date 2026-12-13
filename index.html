@@ -1010,13 +1010,33 @@
         .media-arrow:hover { color:#fff0df;background:rgba(83,55,37,.92);border-color:#8a6547;box-shadow:0 5px 14px rgba(0,0,0,.4); }
         .media-caption,.media-counter { margin-top:10px;color:#d4c0aa;text-align:center;font-family:'Caveat',cursive;font-size:1.2rem; }
         .media-counter { font: .8rem 'Courier Prime',monospace;letter-spacing:2px;color:#a98d75; }
-        .poster-stage {
-            display:grid;place-items:center;position:relative;overflow:hidden;
-            width:min(900px,100%);aspect-ratio:16/9;height:auto;max-height:72vh;
-            padding:0;background:#080808;border:8px solid #241811;border-radius:7px;
-            box-shadow:0 12px 35px rgba(0,0,0,.72);
-        }
-        .poster-image { display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#080808;box-shadow:none; }
+       .poster-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    /* Фиксируем именно высоту */
+    height: min(72vh, 506px);
+    width: fit-content;
+    max-width: calc(94vw - 120px);
+
+    flex: 0 1 auto;
+    padding: 0;
+    background: #080808;
+    border: 8px solid #241811;
+    border-radius: 7px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.72);
+}
+       .poster-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
         .poster-fallback { width:min(440px,100%);height:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.55); }
         .poster-fallback { display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10% 8%;text-align:center;color:#e6d4bd;background:linear-gradient(145deg,#29332c,#7b4e37 55%,#1a1b19);border:9px solid #2b211b;outline:1px solid #9a7652;outline-offset:-18px; }
         .poster-style-2 { background:linear-gradient(145deg,#252a32,#64705f 50%,#34241f); }
@@ -1165,12 +1185,25 @@
         }
         .character-photo-modal-content h2 { margin:0 38px 4px;color:#c5a17e;font-size:clamp(2rem,3vw,2.4rem); }
         .character-photo-modal-content .modal-subtitle { margin:0 0 15px;color:#a99078;font-size:1.05rem; }
-        .character-photo-layout { display:block;min-height:0; }
+        .character-photo-layout {
+    display: block;
+    width: 100%;
+    height: clamp(340px, 58vh, 540px);
+    min-height: 0;
+}
         .character-photo-grid {
-            display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-            grid-template-rows:repeat(2,clamp(108px,17vh,145px));gap:12px;align-content:center;
-            padding:2px 3px 4px;
-        }
+    display: grid;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    align-content: stretch;
+    padding: 2px 3px 4px;
+}
         .character-photo-grid[hidden],.character-detail-view[hidden] { display:none !important; }
         .character-photo {
             position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;
@@ -1206,7 +1239,7 @@
         }
         .character-detail-view {
             display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:20px;
-            align-items:stretch;height:clamp(340px,58vh,540px);min-height:0;
+            align-items:stretch;height:100%;min-height:0;
         }
         .character-detail-portrait {
             display:flex;align-items:center;justify-content:center;justify-self:center;
@@ -1252,7 +1285,9 @@ background: #100c09;
             .character-detail-portrait { padding:7px; }
             .character-greeting-reader { padding:14px; }
             .character-greeting-reader p { font-size:1.05rem; }
-            .poster-stage { max-height:60vh; }
+            .poster-stage {
+    height: min(60vh, 390px);
+}
             #modal-advent .advent-grid-eleven { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(76px,auto); }
             #modal-advent .advent-grid-eleven .day-box,
             #modal-advent .advent-grid-eleven .day-box:nth-child(10),
@@ -1266,7 +1301,9 @@ background: #100c09;
             .character-detail-portrait img { max-height:34vh; }
             .character-greeting-reader { min-height:260px; }
             .character-photo-modal-content { padding:22px 13px 15px; }
-            .poster-stage { width:calc(96vw - 106px);max-height:48vh; }
+           .poster-stage {
+    height: min(48vh, 300px);
+}
             .poster-carousel .media-arrow { width:34px;height:48px;font-size:17px; }
         }
 </style>
