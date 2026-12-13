@@ -1208,7 +1208,7 @@
         .character-photo {
             position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;padding:0;
             border:1px solid rgba(103,75,53,.9);border-radius:4px;background:#211811;
-            box-shadow:0 5px 14px rgba(0,0,0,.68),inset 0 0 0 3px rgba(0,0,0,.18);
+            box-shadow: 0 5px 14px rgba(0,0,0,.68);
             cursor:pointer;overflow:hidden;transform:none;
             transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
         }
@@ -1219,12 +1219,14 @@
         .character-photo img {
     position: absolute;
     inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
-    background: linear-gradient(180deg, #211811, #100c09);
-    filter: sepia(.07) contrast(1.04); }
+    object-fit: cover;
+    object-position: center 30%;
+    background: transparent;
+    filter: sepia(.07) contrast(1.04);
+}
         .character-photo-fallback {
             position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
             color:#e4d3bf;background:radial-gradient(circle at 50% 32%,rgba(151,111,75,.22),transparent 46%),linear-gradient(145deg,#393027,#1b1713 58%,#4a3324);
