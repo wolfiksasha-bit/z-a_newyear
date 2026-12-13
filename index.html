@@ -2268,73 +2268,92 @@
   */
   const CARD_BACK_IMAGE = '';
 
-  /* КОЛОДА: сейчас внесены 22 Старших Аркана.
-     Вставляй прямые ссылки на свои изображения в img: 'https://...'
-     Для ещё не добавленных карт временно появится аккуратная заглушка.
+  /* КОЛОДА ТАРО: 78 карт — 22 Старших и 56 Младших Арканов.
+     В img каждой карты добавь прямую ссылку на изображение.
+     Для младших арканов img пока оставлен пустым специально.
   */
   const tarotCards = [
-    { name: 'Шут', img: 'https://upforme.ru/uploads/001c/a8/16/2/527127.png', symbol: '🎒', mood: 'positive', text: 'Новый этап. Не бойся сделать шаг в неизвестность — впереди приключение.' },
-    { name: 'Маг', img:'https://upforme.ru/uploads/001c/a8/16/2/770633.png', symbol: '🪄', mood: 'positive', text: 'У тебя есть все инструменты для успеха. Время действовать.' },
-    { name: 'Жрица', img:'https://upforme.ru/uploads/001c/a8/16/2/340908.png', symbol: '🔮', mood: 'neutral', text: 'Доверься интуиции. Ответы уже внутри тебя.' },
-    { name: 'Императрица', img: 'https://upforme.ru/uploads/001c/a8/16/2/552808.png', symbol: '🌹', mood: 'positive', text: 'Изобилие, забота и плоды трудов. Хороший знак.' },
-    { name: 'Император', img: 'https://upforme.ru/uploads/001c/a8/16/2/788032.png', symbol: '👑', mood: 'positive', text: 'Порядок и стабильность. Возьми ситуацию в свои руки.' },
-    { name: 'Иерофант', img: 'https://upforme.ru/uploads/001c/a8/16/2/790355.png', symbol: '📜', mood: 'neutral', text: 'Мудрость традиций. Найди наставника или обратись к опыту.' },
-    { name: 'Влюблённые', symbol: '💞', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/290070.png', text: 'Важный выбор в отношениях. Слушай сердце — оно знает.' },
-    { name: 'Колесница', img: 'https://upforme.ru/uploads/001c/a8/16/2/477880.png', symbol: '🛡️', mood: 'positive', text: 'Движение вперёд, победа и триумф над препятствиями.' },
-    { name: 'Сила', img: 'https://upforme.ru/uploads/001c/a8/16/2/893090.png', symbol: '🦁', mood: 'positive', text: 'Внутренняя сила. Ты справишься с любыми трудностями.' },
-    { name: 'Отшельник', img: 'https://upforme.ru/uploads/001c/a8/16/2/460162.png', symbol: '🕯️', mood: 'neutral', text: 'Время уединения и поиска истины. Загляни внутрь себя.' },
-    { name: 'Колесо Фортуны', symbol: '🎡', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/415199.png', text: 'Судьба делает поворот. Удача на твоей стороне.' },
-    { name: 'Справедливость', img: 'https://upforme.ru/uploads/001c/a8/16/2/306145.png', symbol: '⚖️', mood: 'neutral', text: 'Каждый получит по заслугам. Ищи истину.' },
-    { name: 'Повешенный', img: 'https://upforme.ru/uploads/001c/a8/16/2/252410.png', symbol: '🙃', mood: 'challenging', text: 'Остановка и смена перспективы. Отпусти — и двигайся дальше.' },
-    { name: 'Смерть', img:'https://upforme.ru/uploads/001c/a8/16/2/495455.png', symbol: '💀', mood: 'challenging', text: 'Трансформация. Прошлое больше не нужно, отпусти его.' },
-    { name: 'Умеренность', img: 'https://upforme.ru/uploads/001c/a8/16/2/290664.png', symbol: '🏺', mood: 'neutral', text: 'Гармония и баланс. Найди золотую середину.' },
-    { name: 'Дьявол', img:'https://upforme.ru/uploads/001c/a8/16/2/483420.png', symbol: '😈', mood: 'challenging', text: 'Соблазны и ограничения. Осознай, что держит тебя на месте.' },
-    { name: 'Башня', symbol: '🏰', mood: 'challenging', img: 'https://upforme.ru/uploads/001c/a8/16/2/454528.png', text: 'Встряска, которая изменит всё. Старое рушится ради нового.' },
-    { name: 'Звезда', img:'https://upforme.ru/uploads/001c/a8/16/2/401026.png', symbol: '🌟', mood: 'positive', text: 'Надежда и вдохновение. Вселенная на твоей стороне.' },
-    { name: 'Луна', img:'https://upforme.ru/uploads/001c/a8/16/2/176500.png', symbol: '🌙', mood: 'challenging', text: 'Тайны и иллюзии. Доверься внутреннему голосу.' },
-    { name: 'Солнце', img:'https://upforme.ru/uploads/001c/a8/16/2/975001.png', symbol: '☀️', mood: 'positive', text: 'Тепло, успех и радость. Год будет наполнен светом.' },
-    { name: 'Суд', symbol: '📯', mood: 'neutral', img: 'https://upforme.ru/uploads/001c/a8/16/2/408529.png', text: 'Пробуждение и важное решение. Пора подвести итоги.' },
-    { name: 'Мир', symbol: '🌍', mood: 'positive', img: 'https://upforme.ru/uploads/001c/a8/16/2/742789.png', text: 'Завершение цикла и гармония. Всё складывается в единую картину.' }
+    { name: "Шут", img: "https://upforme.ru/uploads/001c/a8/16/2/527127.png", symbol: "🎒", mood: "positive", arcana: "major", text: "Оставь прошлое в старом году. Впереди — чистый лист и новые дороги. Рискни, даже если у тебя только рюкзак и нахальная улыбка." },
+    { name: "Маг", img: "https://upforme.ru/uploads/001c/a8/16/2/770633.png", symbol: "🪄", mood: "positive", arcana: "major", text: "Всё в твоих руках. Слова, навыки и ресурсы — это инструменты. Сфокусируйся и создай то, что задумал." },
+    { name: "Жрица", img: "https://upforme.ru/uploads/001c/a8/16/2/340908.png", symbol: "🔮", mood: "neutral", arcana: "major", text: "Не всё то, что лежит на поверхности, является правдой. Доверься внутреннему голосу и храни свои секреты." },
+    { name: "Императрица", img: "https://upforme.ru/uploads/001c/a8/16/2/552808.png", symbol: "🌹", mood: "positive", arcana: "major", text: "Время созидать и заботиться. Пусть твой дом будет полной чашей, а рядом будут те, кого ты любишь." },
+    { name: "Император", img: "https://upforme.ru/uploads/001c/a8/16/2/788032.png", symbol: "👑", mood: "positive", arcana: "major", text: "Порядок и дисциплина спасут тебя. Стань опорой для своей группы и не позволяй хаосу взять верх." },
+    { name: "Иерофант", img: "https://upforme.ru/uploads/001c/a8/16/2/790355.png", symbol: "📜", mood: "neutral", arcana: "major", text: "Ищи мудрости у старших и делись опытом с молодыми. Не забывай правила, которые помогают выживать." },
+    { name: "Влюблённые", img: "https://upforme.ru/uploads/001c/a8/16/2/290070.png", symbol: "💞", mood: "positive", arcana: "major", text: "Тебе предстоит важный выбор. Цени тех, кто рядом, и не бойся открыть своё сердце." },
+    { name: "Колесница", img: "https://upforme.ru/uploads/001c/a8/16/2/477880.png", symbol: "🛡️", mood: "positive", arcana: "major", text: "Двигайся вперёд, невзирая на преграды. Твоя воля и целеустремлённость приведут к победе." },
+    { name: "Сила", img: "https://upforme.ru/uploads/001c/a8/16/2/893090.png", symbol: "🦁", mood: "positive", arcana: "major", text: "Твоя главная сила — не кулаки, а терпение и умение контролировать свои страхи. Приручи своего внутреннего зверя." },
+    { name: "Отшельник", img: "https://upforme.ru/uploads/001c/a8/16/2/460162.png", symbol: "🕯️", mood: "neutral", arcana: "major", text: "Найди время для тишины. В новом году тебе нужно побыть наедине с собой, чтобы понять, куда двигаться дальше." },
+    { name: "Колесо Фортуны", img: "https://upforme.ru/uploads/001c/a8/16/2/415199.png", symbol: "🎡", mood: "positive", arcana: "major", text: "Год принесёт перемены. Пусть колесо судьбы повернётся в твою сторону, а полоса неудач наконец-то сменится белой." },
+    { name: "Справедливость", img: "https://upforme.ru/uploads/001c/a8/16/2/306145.png", symbol: "⚖️", mood: "neutral", arcana: "major", text: "Всё тайное станет явным. Будь честен с собой и другими, и получишь ровно то, что заслужил." },
+    { name: "Повешенный", img: "https://upforme.ru/uploads/001c/a8/16/2/252410.png", symbol: "🙃", mood: "neutral", arcana: "major", text: "Иногда нужно остановиться, чтобы увидеть выход. Взгляни на ситуацию под другим углом и отпусти то, что не можешь изменить." },
+    { name: "Смерть", img: "https://upforme.ru/uploads/001c/a8/16/2/495455.png", symbol: "💀", mood: "challenging", arcana: "major", text: "Всё старое должно уйти. Не цепляйся за прошлое, чтобы освободить место для нового и лучшего." },
+    { name: "Умеренность", img: "https://upforme.ru/uploads/001c/a8/16/2/290664.png", symbol: "🏺", mood: "neutral", arcana: "major", text: "Найди баланс. Не впадай в крайности, береги здоровье и ищи компромиссы." },
+    { name: "Дьявол", img: "https://upforme.ru/uploads/001c/a8/16/2/483420.png", symbol: "😈", mood: "challenging", arcana: "major", text: "Остерегайся ловушек и токсичных связей. Освободись от того, что держит тебя на поводке." },
+    { name: "Башня", img: "https://upforme.ru/uploads/001c/a8/16/2/454528.png", symbol: "🏰", mood: "challenging", arcana: "major", text: "Готовься к неожиданностям. Если что-то рушится, не паникуй — на освободившемся месте можно построить нечто более прочное." },
+    { name: "Звезда", img: "https://upforme.ru/uploads/001c/a8/16/2/401026.png", symbol: "🌟", mood: "positive", arcana: "major", text: "Пусть надежда никогда не гаснет. Ты на верном пути, и свет в конце тоннеля уже виден." },
+    { name: "Луна", img: "https://upforme.ru/uploads/001c/a8/16/2/176500.png", symbol: "🌙", mood: "challenging", arcana: "major", text: "Не дай страхам и ложным обещаниям сбить тебя с толку. Доверяй фактам, а не миражам." },
+    { name: "Солнце", img: "https://upforme.ru/uploads/001c/a8/16/2/975001.png", symbol: "☀️", mood: "positive", arcana: "major", text: "Самый светлый год! Всё будет хорошо. Позволь себе радоваться и делиться теплом с другими." },
+    { name: "Суд", img: "https://upforme.ru/uploads/001c/a8/16/2/408529.png", symbol: "📯", mood: "neutral", arcana: "major", text: "Время подводить итоги. Признай свои ошибки, прости себя и начни всё заново." },
+    { name: "Мир", img: "https://upforme.ru/uploads/001c/a8/16/2/742789.png", symbol: "🌍", mood: "positive", arcana: "major", text: "Круг замкнётся. Ты обретёшь гармонию и почувствуешь, что наконец-то нашёл своё место в этом мире." },
+    { name: "Туз Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Новый год подарит тебе мощный заряд энергии. Используй его для реализации самой смелой идеи." },
+    { name: "Двойка Жезлов", img: "", symbol: "🔥", mood: "neutral", arcana: "minor", suit: "wands", text: "Не действуй сгоряча. Составь план, оцени риски и только потом делай шаг." },
+    { name: "Тройка Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Смотри вдаль. Твои усилия начинают приносить первые плоды, не останавливайся." },
+    { name: "Четвёрка Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Позволь себе передышку. Отпразднуй свои маленькие победы с теми, кто тебе дорог." },
+    { name: "Пятёрка Жезлов", img: "", symbol: "🔥", mood: "challenging", arcana: "minor", suit: "wands", text: "Столкновение интересов неизбежно. Отстаивай свою позицию, но не трать силы на пустые споры." },
+    { name: "Шестёрка Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Твои усилия будут оценены. Принимай похвалу и заслуженные награды." },
+    { name: "Семёрка Жезлов", img: "", symbol: "🔥", mood: "challenging", arcana: "minor", suit: "wands", text: "Тебе придётся защищать то, что ты создал. Держи оборону, даже если кажется, что силы на исходе." },
+    { name: "Восьмёрка Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "События будут развиваться стремительно. Будь готов быстро реагировать на любые изменения." },
+    { name: "Девятка Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Ты почти у цели. Не сдавайся сейчас, когда осталось совсем немного." },
+    { name: "Десятка Жезлов", img: "", symbol: "🔥", mood: "challenging", arcana: "minor", suit: "wands", text: "Не бери на себя всё сразу. Научись делегировать задачи, иначе рискуешь выгореть." },
+    { name: "Паж Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Не бойся начинать что-то новое. Твой энтузиазм заразителен и поможет преодолеть любые сомнения." },
+    { name: "Рыцарь Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Действуй решительно. Твоя энергия и страсть способны свернуть горы." },
+    { name: "Королева Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Будь уверен в себе. Твоя харизма поможет повести людей за собой и достичь желаемого." },
+    { name: "Король Жезлов", img: "", symbol: "🔥", mood: "positive", arcana: "minor", suit: "wands", text: "Бери ответственность на себя. Твоё видение и воля помогут создать что-то великое." },
+    { name: "Туз Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Сердце откроется для новых чувств. Позволь себе влюбиться, привязаться или просто почувствовать радость жизни." },
+    { name: "Двойка Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Рядом с тобой появится человек, с которым ты будешь как единое целое. Цени этот союз." },
+    { name: "Тройка Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Год принесёт много поводов для веселья. Пусть рядом будут друзья, готовые разделить с тобой и радость, и беду." },
+    { name: "Четвёрка Кубков", img: "", symbol: "💧", mood: "challenging", arcana: "minor", suit: "cups", text: "Не закрывайся в себе. Прими помощь и посмотри на мир вокруг — там есть то, что может тебя порадовать." },
+    { name: "Пятёрка Кубков", img: "", symbol: "💧", mood: "challenging", arcana: "minor", suit: "cups", text: "Позволь себе погоревать о потерянном, но не забывай о том, что у тебя осталось. Не упусти свой шанс на лучшее." },
+    { name: "Шестёрка Кубков", img: "", symbol: "💧", mood: "neutral", arcana: "minor", suit: "cups", text: "Тёплые воспоминания согреют в трудную минуту. Но не живи прошлым, ищи радость в настоящем." },
+    { name: "Семёрка Кубков", img: "", symbol: "💧", mood: "challenging", arcana: "minor", suit: "cups", text: "Не всё то золото, что блестит. Ставь реальные цели и не гонись за призраками." },
+    { name: "Восьмёрка Кубков", img: "", symbol: "💧", mood: "neutral", arcana: "minor", suit: "cups", text: "Оставь позади то, что больше не приносит радости. Иди навстречу новому с лёгким сердцем." },
+    { name: "Девятка Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Год исполнения желаний. Позволь себе получить то, чего ты так долго ждал." },
+    { name: "Десятка Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Идеальные отношения и полное взаимопонимание. В твоём доме воцарится мир и покой." },
+    { name: "Паж Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Не теряй веру в людей. Искренность и доброта — это не слабость, а настоящая сила." },
+    { name: "Рыцарь Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Жди приятных сюрпризов. Кто-то захочет сделать твой год более ярким и счастливым." },
+    { name: "Королева Кубков", img: "", symbol: "💧", mood: "positive", arcana: "minor", suit: "cups", text: "Доверяй своему сердцу. Твоя способность чувствовать других поможет избежать многих ошибок." },
+    { name: "Король Кубков", img: "", symbol: "💧", mood: "neutral", arcana: "minor", suit: "cups", text: "Управляй своими эмоциями. Хладнокровие и мудрость — твои главные союзники." },
+    { name: "Туз Мечей", img: "", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "В новом году ты узнаешь правду, которая расставит всё по местам. Встречай её с открытым забралом." },
+    { name: "Двойка Мечей", img: "", symbol: "⚔️", mood: "neutral", arcana: "minor", suit: "swords", text: "Тебе предстоит принять важное решение. Отбрось эмоции и взвесь все «за» и «против»." },
+    { name: "Тройка Мечей", img: "", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Не позволяй старым обидам отравлять твою жизнь. Найди в себе силы простить и двигаться дальше." },
+    { name: "Четвёрка Мечей", img: "", symbol: "⚔️", mood: "neutral", arcana: "minor", suit: "swords", text: "Тебе нужен перерыв. Отложи дела и дай себе время просто выспаться и восстановить силы." },
+    { name: "Пятёрка Мечей", img: "", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Не ввязывайся в бесполезные споры. Победа в них может оказаться пирровой." },
+    { name: "Шестёрка Мечей", img: "", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Время перемен. Тебе предстоит перебраться в более спокойное место или выйти из сложной ситуации." },
+    { name: "Семёрка Мечей", img: "", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Будь осторожен. Не все, кто улыбается тебе, являются друзьями. Действуй скрытно, если это необходимо." },
+    { name: "Восьмёрка Мечей", img: "", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Не позволяй страхам и обстоятельствам загнать себя в угол. Выход есть, просто посмотри внимательнее." },
+    { name: "Девятка Мечей", img: "", symbol: "⚔️", mood: "challenging", arcana: "minor", suit: "swords", text: "Твои страхи преувеличены. Не накручивай себя, поделись переживаниями с близкими." },
+    { name: "Десятка Мечей", img: "", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Худшее уже позади. Оттолкнись от дна и начни свой путь наверх. Дальше будет только лучше." },
+    { name: "Паж Мечей", img: "", symbol: "⚔️", mood: "neutral", arcana: "minor", suit: "swords", text: "Будь внимательным к деталям. Информация, которую ты узнаешь, может оказаться решающей." },
+    { name: "Рыцарь Мечей", img: "", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Действуй быстро и решительно. Промедление может стоить тебе победы." },
+    { name: "Королева Мечей", img: "", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Включи холодный разум. Отсеки всё лишнее и смотри на вещи трезво." },
+    { name: "Король Мечей", img: "", symbol: "⚔️", mood: "positive", arcana: "minor", suit: "swords", text: "Стань голосом разума. Твои знания и логика помогут тебе стать настоящим лидером." },
+    { name: "Туз Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Судьба дарит тебе шанс. Новый год принесёт прибыль, находку или выгодное знакомство." },
+    { name: "Двойка Пентаклей", img: "", symbol: "🪙", mood: "neutral", arcana: "minor", suit: "pentacles", text: "Тебе придётся совмещать несколько задач. Учись сохранять баланс между работой и личной жизнью." },
+    { name: "Тройка Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Твой труд принесёт отличные результаты. Работай в команде, и вы добьётесь большего." },
+    { name: "Четвёрка Пентаклей", img: "", symbol: "🪙", mood: "challenging", arcana: "minor", suit: "pentacles", text: "Не будь слишком жадным. Научись делиться, иначе рискуешь остаться в одиночестве." },
+    { name: "Пятёрка Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Пусть этот год принесёт тебе тепло и достаток. Трудные времена закончатся, и ты найдёшь поддержку." },
+    { name: "Шестёрка Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Помоги тому, кто нуждается. Твоя доброта вернётся к тебе сторицей." },
+    { name: "Семёрка Пентаклей", img: "", symbol: "🪙", mood: "neutral", arcana: "minor", suit: "pentacles", text: "Не торопи события. Урожай требует времени. Продолжай трудиться, и ты получишь свою награду." },
+    { name: "Восьмёрка Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Оттачивай свои навыки. Твой профессионализм станет твоим главным оружием в новом году." },
+    { name: "Девятка Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Ты заслужил роскошь и комфорт. Позволь себе насладиться плодами своего труда." },
+    { name: "Десятка Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Ты создаёшь нечто важное. В новом году ты обретёшь надёжный фундамент для будущей жизни." },
+    { name: "Паж Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Не бойся учиться новому. В новом году ты найдёшь для себя интересное увлечение или наставника." },
+    { name: "Рыцарь Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Работай методично и упорно. Твой труд обязательно будет вознаграждён." },
+    { name: "Королева Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Создай вокруг себя пространство любви и уюта. Заботься о близких, и они ответят тебе тем же." },
+    { name: "Король Пентаклей", img: "", symbol: "🪙", mood: "positive", arcana: "minor", suit: "pentacles", text: "Ты — хозяин своей жизни. Управляй ресурсами мудро, и ты обеспечишь безопасное будущее для себя и своей группы." }
   ];
 
-  /* МЛАДШИЕ АРКАНЫ: 56 карт четырёх мастей. Иллюстрации можно добавить в img. */
-  const minorSuits = [
-    { key: 'wands', name: 'Жезлов', symbol: '🔥', theme: 'энергии, инициативы и смелости', base: 'В этой карте звучит тема действия, внутреннего огня и готовности двигаться вперёд.' },
-    { key: 'cups', name: 'Кубков', symbol: '🏆', theme: 'чувств, близости и интуиции', base: 'Карта говорит о чувствах, эмоциональной честности и том, что важно сердцу.' },
-    { key: 'swords', name: 'Мечей', symbol: '⚔️', theme: 'мыслей, решений и ясности', base: 'Карта касается выбора, правды, внутреннего диалога и силы разума.' },
-    { key: 'pentacles', name: 'Пентаклей', symbol: '🪙', theme: 'практических дел, дома и устойчивости', base: 'Карта напоминает о материальной опоре, терпении и заботе о том, что создаётся руками.' }
-  ];
-  const minorRanks = [
-    { rank: 'Туз', tone: 'positive', meaning: 'Появляется чистая возможность и первый импульс нового пути.' },
-    { rank: 'Двойка', tone: 'neutral', meaning: 'Пора сопоставить варианты и найти равновесие между двумя направлениями.' },
-    { rank: 'Тройка', tone: 'positive', meaning: 'Небольшое начало получает поддержку и постепенно становится чем-то большим.' },
-    { rank: 'Четвёрка', tone: 'neutral', meaning: 'Перед следующим шагом важно закрепить достигнутое и восстановить силы.' },
-    { rank: 'Пятёрка', tone: 'challenging', meaning: 'Возникает напряжение, но оно помогает понять, что действительно ценно.' },
-    { rank: 'Шестёрка', tone: 'positive', meaning: 'Появляется передышка, помощь или знак, что усилия были не напрасны.' },
-    { rank: 'Семёрка', tone: 'challenging', meaning: 'Путь требует стойкости: не всё получится сразу, и не каждый совет стоит принимать.' },
-    { rank: 'Восьмёрка', tone: 'neutral', meaning: 'Регулярные маленькие действия постепенно меняют ситуацию.' },
-    { rank: 'Девятка', tone: 'positive', meaning: 'Приходит момент увидеть собственный рост и признать, сколько уже пройдено.' },
-    { rank: 'Десятка', tone: 'challenging', meaning: 'Цикл подходит к завершению. Пора решить, что взять с собой дальше, а что оставить.' },
-    { rank: 'Паж', tone: 'positive', meaning: 'Любопытство и открытость дают шанс узнать что-то важное.' },
-    { rank: 'Рыцарь', tone: 'neutral', meaning: 'События ускоряются. Действуй осознанно и не теряй направление.' },
-    { rank: 'Королева', tone: 'positive', meaning: 'Мягкая уверенность, зрелость и умение бережно распоряжаться своей силой.' },
-    { rank: 'Король', tone: 'positive', meaning: 'Опыт и ответственность помогают превратить намерение в устойчивый результат.' }
-  ];
-  minorSuits.forEach(suit => {
-    minorRanks.forEach((rank, index) => {
-      tarotCards.push({
-        name: `${rank.rank} ${suit.name}`,
-        img: '',
-        symbol: suit.symbol,
-        mood: rank.tone,
-        arcana: 'minor',
-        suit: suit.key,
-        text: `${rank.meaning} ${suit.base} Область карты — ${suit.theme}.`
-      });
-    });
-  });
-
-  const SPREADS = {
+    const SPREADS = {
     general: {
       count: 3,
       labels: ['Прошлое', 'Настоящее', 'Будущее'],
