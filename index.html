@@ -2331,6 +2331,30 @@ background: #100c09;
             #spot-candle { top: 48%; left: 6.5%; width: 8%; height: 12%; }
             #gift-cluster { left: 37%; bottom: 8%; width: 34%; height: 17%; }
         }
+
+
+/* ЕДИНЫЙ НОВОГОДНИЙ ФОН МОДАЛЬНЫХ ОКОН */
+
+.modal:not(.outside-modal):not(.advent-board-modal) .modal-content,
+#modal-tarot .modal-content {
+
+    background-color: #17110d;
+
+    background-image:
+        linear-gradient(
+            rgba(10, 8, 6, .48),
+            rgba(10, 8, 6, .58)
+        ),
+        url("modal_background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-color: rgba(112, 82, 57, .82);
+}
+
+    
 </style>
 <div class="tm-bg-glow"></div>
 <div class="tm-sparks" id="tmSparks"></div>
