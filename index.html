@@ -1005,14 +1005,14 @@
         .window-snowflake { position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:fallInWindow linear infinite; }
         @keyframes fallInWindow { to { transform:translateY(115vh); } }
         .media-arrow {
-            flex:0 0 auto;width:46px;height:58px;border:1px solid rgba(217,119,54,.55);border-radius:5px;
-            color:#f0d8bd;background:rgba(20,15,12,.82);font-size:23px;cursor:pointer;transition:.2s;
+            flex:0 0 auto;width:46px;height:58px;border:1px solid rgba(91,64,45,.78);border-radius:5px;
+            color:#e4d1bd;background:rgba(20,15,12,.88);font-size:23px;cursor:pointer;transition:.2s;
         }
-        .media-arrow:hover { color:#fff;background:rgba(217,119,54,.65);box-shadow:0 0 14px var(--glow); }
+        .media-arrow:hover { color:#fff0df;background:rgba(83,55,37,.92);border-color:#8a6547;box-shadow:0 5px 14px rgba(0,0,0,.4); }
         .media-caption,.media-counter { margin-top:10px;color:#d4c0aa;text-align:center;font-family:'Caveat',cursive;font-size:1.2rem; }
         .media-counter { font: .8rem 'Courier Prime',monospace;letter-spacing:2px;color:#a98d75; }
-        .poster-stage { display:grid;place-items:center;width:min(72vw,850px);height:min(70vh,700px);padding:8px;background:transparent; }
-        .poster-image { display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.55); }
+        .poster-stage { display:grid;place-items:center;width:min(78vw,900px);height:min(72vh,720px);padding:10px;background:rgba(20,13,9,.18);border:1px solid rgba(83,58,40,.5);border-radius:5px; }
+        .poster-image { display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.62); }
         .poster-fallback { width:min(440px,100%);height:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.55); }
         .poster-fallback { display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10% 8%;text-align:center;color:#e6d4bd;background:linear-gradient(145deg,#29332c,#7b4e37 55%,#1a1b19);border:9px solid #2b211b;outline:1px solid #9a7652;outline-offset:-18px; }
         .poster-style-2 { background:linear-gradient(145deg,#252a32,#64705f 50%,#34241f); }
@@ -1023,15 +1023,15 @@
         .poster-fallback i { font-style:normal;font-size:2rem;color:#caa071; }
 
         .photo-tabs { display:flex;justify-content:center;gap:10px;margin:6px 0 18px; }
-        .photo-tab { min-width:125px;padding:8px 18px;border:1px solid rgba(217,119,54,.42);border-radius:5px;color:#e6d2bd;background:rgba(14,10,8,.78);font:1rem 'Caveat',cursive;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s; }
-        .photo-tab.active,.photo-tab:hover { color:#fff2df;border-color:#e6a56c;background:rgba(111,62,39,.65);box-shadow:0 0 13px rgba(217,119,54,.15); }
+        .photo-tab { min-width:125px;padding:8px 18px;border:1px solid rgba(91,64,45,.78);border-radius:5px;color:#d9c4ad;background:rgba(14,10,8,.88);font:1rem 'Caveat',cursive;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s; }
+        .photo-tab.active,.photo-tab:hover { color:#f4e3d0;border-color:#806047;background:rgba(73,48,33,.88);box-shadow:0 4px 12px rgba(0,0,0,.35); }
         /* Фотоархив и увеличенный просмотр. */
         .gallery-modal-content { width:min(1000px,94vw);max-width:1000px; }
         .modal-subtitle { margin:-8px 0 18px;color:#bda993;font:1.2rem 'Caveat',cursive; }
         .gallery-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:8px; }
-        .gallery-grid img { display:block;width:100%;height:190px;object-fit:cover;padding:5px;background:#e6dfd0;border:0;border-radius:2px;box-shadow:0 5px 14px rgba(0,0,0,.55);cursor:pointer;transition:transform .2s,box-shadow .2s; }
+        .gallery-grid img { display:block;width:100%;height:190px;object-fit:cover;padding:6px;background:#38271c;border:1px solid #60452f;border-radius:3px;box-shadow:0 5px 14px rgba(0,0,0,.65);cursor:pointer;transition:transform .2s,box-shadow .2s; }
         .gallery-grid img:nth-child(even) { transform:rotate(1.5deg); }
-        .gallery-grid img:hover { transform:translateY(-3px) scale(1.035) rotate(0);box-shadow:0 0 18px var(--glow); }
+        .gallery-grid img:hover { transform:translateY(-3px) scale(1.035) rotate(0);box-shadow:0 8px 20px rgba(0,0,0,.72),0 0 8px rgba(110,77,52,.24); }
         .gallery-footnote { margin-top:15px;color:#927f6e;font:.78rem 'Courier Prime',monospace; }
         .photo-viewer { z-index:1200; }
         @media(max-width:700px) { .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }.gallery-grid img { height:130px; }.media-arrow { width:35px;height:48px;font-size:17px; }.media-stage { border-width:5px; } }
@@ -1042,18 +1042,18 @@
         .album-heading h2 { margin:0 0 10px; }
         .album-kicker { color:#b68a65;font:.68rem 'Courier Prime',monospace;letter-spacing:.2em;margin-bottom:5px; }
         .album-tabs { display:flex;justify-content:center;gap:10px;margin:12px 0; }
-        .album-tab { padding:9px 18px;border:1px solid rgba(217,119,54,.45);border-radius:5px;color:#e6d2bd;background:rgba(14,10,8,.78);font:1rem 'Caveat',cursive;cursor:pointer;transition:.2s; }
+        .album-tab { padding:9px 18px;border:1px solid rgba(91,64,45,.78);border-radius:5px;color:#d9c4ad;background:rgba(14,10,8,.88);font:1rem 'Caveat',cursive;cursor:pointer;transition:.2s; }
         .album-tab span { margin-left:5px;color:#b99a7c;font:.75rem 'Courier Prime',monospace; }
-        .album-tab.active,.album-tab:hover:not(:disabled) { color:#fff2df;border-color:#e6a56c;background:rgba(111,62,39,.65);box-shadow:0 0 13px rgba(217,119,54,.15); }
+        .album-tab.active,.album-tab:hover:not(:disabled) { color:#f4e3d0;border-color:#806047;background:rgba(73,48,33,.88);box-shadow:0 4px 12px rgba(0,0,0,.35); }
         .album-tab:disabled { opacity:.42;cursor:not-allowed;filter:grayscale(1); }
         .album-tab i { margin-left:6px;font-style:normal;font-size:.75rem; }
         .album-unlock-note { min-height:22px;margin:5px 0 12px;color:#bda58e;text-align:center;font:.76rem 'Courier Prime',monospace; }
         .album-grid { position:relative;isolation:isolate;overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:14px;padding:14px 18px 30px; }
-        .album-card { position:relative;z-index:1;aspect-ratio:2/3;min-width:0;padding:5px;border:1px solid rgba(216,172,132,.34);border-radius:5px;background:#211914;box-shadow:0 4px 12px rgba(0,0,0,.52);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;transform-origin:center;will-change:transform; }
-        .album-card:hover { z-index:100;transform:translateY(-10px) scale(1.52);box-shadow:0 16px 38px rgba(0,0,0,.9),0 0 22px rgba(217,119,54,.28); }
+        .album-card { position:relative;z-index:1;aspect-ratio:2/3;min-width:0;padding:5px;border:1px solid rgba(100,70,48,.78);border-radius:5px;background:#1b130f;box-shadow:0 4px 12px rgba(0,0,0,.62);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;transform-origin:center;will-change:transform; }
+        .album-card:hover { z-index:100;transform:translateY(-10px) scale(1.58);box-shadow:0 18px 42px rgba(0,0,0,.95),0 0 18px rgba(110,77,52,.28); }
         .album-card img { display:block;width:100%;height:100%;object-fit:cover;border-radius:2px; }
         .album-card-label { position:absolute;right:8px;bottom:8px;padding:2px 4px;border-radius:2px;color:#f2dfc9;background:rgba(0,0,0,.66);font:.58rem 'Courier Prime',monospace; }
-        .album-card-fallback { display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:space-around;padding:12px 5px;color:#ead8c3;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(173,117,75,.25),transparent 55%),linear-gradient(145deg,#33302a,#171411);border:1px solid rgba(205,163,118,.35); }
+        .album-card-fallback { display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:space-around;padding:12px 5px;color:#ead8c3;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(120,82,54,.18),transparent 55%),linear-gradient(145deg,#2b211b,#171411);border:1px solid rgba(100,70,48,.58); }
         .album-card-fallback span { color:#d5a77b;font-size:1.2rem; }
         .album-card-fallback strong { font:1.25rem 'Cinzel',Georgia,serif;letter-spacing:.12em; }
         .album-card-fallback small { color:#a98d75;font:.48rem 'Courier Prime',monospace;letter-spacing:.12em; }
@@ -1063,8 +1063,8 @@
 
         /* Подарочная аватарка, лежащая отдельной карточкой на столе. */
         .avatar-modal-content { width:min(620px,92vw);max-width:620px; }
-        .avatar-gift-frame { display:grid;place-items:center;min-height:260px;padding:20px;border:1px solid rgba(217,119,54,.35);border-radius:6px;background:radial-gradient(ellipse,rgba(121,76,45,.18),transparent 70%),rgba(0,0,0,.2); }
-        .avatar-gift-frame img { display:block;max-width:min(100%,420px);max-height:65vh;object-fit:contain;border:5px solid #e8dfd1;box-shadow:0 8px 25px rgba(0,0,0,.65); }
+        .avatar-gift-frame { display:grid;place-items:center;min-height:260px;padding:20px;border:1px solid rgba(91,64,45,.78);border-radius:6px;background:radial-gradient(ellipse,rgba(91,62,42,.16),transparent 70%),rgba(0,0,0,.28); }
+        .avatar-gift-frame img { display:block;max-width:min(100%,420px);max-height:65vh;object-fit:contain;border:4px solid #493426;box-shadow:0 8px 25px rgba(0,0,0,.75); }
         .avatar-gift-fallback { width:min(320px,100%);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:25px;border:7px solid #e6dece;color:#f0ddc7;text-align:center;background:linear-gradient(145deg,#394138,#7a523a 55%,#211c18);box-shadow:0 8px 25px rgba(0,0,0,.65); }
         .avatar-gift-fallback[hidden] { display:none; }
         .avatar-gift-fallback span { color:#edc18d;font-size:2rem; }.avatar-gift-fallback strong { font:1.5rem 'Caveat',cursive; }.avatar-gift-fallback small { color:#cfb49a;font:.68rem 'Courier Prime',monospace; }
@@ -1158,22 +1158,23 @@
         .character-photo-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start; }
         .character-photo {
             position:relative;min-width:0;aspect-ratio:3/4;padding:7px 7px 24px;
-            border:1px solid #c9b99f;border-radius:2px;background:#e4dac8;
-            box-shadow:0 5px 14px rgba(0,0,0,.55);cursor:pointer;overflow:hidden;
+            border:1px solid #654a35;border-radius:3px;background:#2c2018;
+            box-shadow:0 5px 14px rgba(0,0,0,.68);cursor:pointer;overflow:hidden;
             transform:rotate(-1deg);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
         }
         .character-photo:nth-child(even) { transform:rotate(1.2deg); }
-        .character-photo:hover,.character-photo.active { z-index:3;transform:translateY(-4px) rotate(0) scale(1.025);border-color:#e4ad78;box-shadow:0 9px 22px rgba(0,0,0,.65),0 0 14px rgba(217,119,54,.18); }
-        .character-photo img { position:absolute;inset:7px 7px 24px;width:calc(100% - 14px);height:calc(100% - 31px);object-fit:cover;filter:sepia(.14) contrast(1.04); }
+        .character-photo:hover,.character-photo.active { z-index:3;transform:translateY(-4px) rotate(0) scale(1.025);border-color:#98704e;box-shadow:0 9px 22px rgba(0,0,0,.78),0 0 9px rgba(110,77,52,.22); }
+        .character-photo img { position:absolute;inset:7px 7px 24px;width:calc(100% - 14px);height:calc(100% - 31px);object-fit:contain;background:#1b130f;filter:sepia(.08) contrast(1.03); }
         .character-photo-fallback { position:absolute;inset:7px 7px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#e8d7c1;background:radial-gradient(circle at 50% 32%,rgba(181,131,84,.34),transparent 44%),linear-gradient(145deg,#42433b,#1f211e 55%,#5a3b2c); }
         .character-photo-fallback strong { font:2rem 'Cinzel',Georgia,serif;color:#e7c39b;text-shadow:0 2px 6px #000; }
         .character-photo-fallback small { font:.7rem 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase; }
         .character-photo-fallback[hidden] { display:none; }
-        .character-photo::after { content:attr(data-character);position:absolute;left:8px;right:8px;bottom:5px;color:#4e4033;font: .62rem 'Courier Prime',monospace;text-align:center; }
-        .character-greeting-reader { min-height:250px;padding:24px 22px;border:1px solid rgba(196,151,108,.38);border-radius:6px;background:radial-gradient(ellipse at 50% 0%,rgba(143,91,55,.2),transparent 60%),rgba(14,11,9,.72);box-shadow:inset 0 0 22px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center; }
+        .character-photo::after { content:attr(data-label);position:absolute;left:8px;right:8px;bottom:5px;color:#c1a68b;font: .62rem 'Courier Prime',monospace;text-align:center; }
+        .character-greeting-reader { min-height:250px;max-height:72vh;overflow-y:auto;padding:24px 22px;border:1px solid rgba(91,64,45,.78);border-radius:6px;background:radial-gradient(ellipse at 50% 0%,rgba(101,69,44,.16),transparent 60%),rgba(14,11,9,.82);box-shadow:inset 0 0 22px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:center; }
         .character-greeting-kicker { color:#b98c67;font:.65rem 'Courier Prime',monospace;letter-spacing:.18em; }
-        .character-greeting-reader h3 { margin:8px 0 12px;color:#f0c99e;font:700 1.8rem 'Caveat',cursive; }
-        .character-greeting-reader p { color:#e4d7c8;font:1.35rem/1.48 'Caveat',cursive; }
+        .character-greeting-reader h3 { margin:8px 0 5px;color:#e3c09c;font:700 1.8rem 'Caveat',cursive; }
+        .character-greeting-mood { margin:0 0 12px;color:#a98c70;font:italic .92rem/1.35 'EB Garamond',Georgia,serif; }
+        .character-greeting-reader p { color:#e4d7c8;font:1.35rem/1.48 'Caveat',cursive;white-space:pre-line; }
         @media(max-width:700px) {
             .character-photo-layout { grid-template-columns:1fr; }
             .character-photo-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
@@ -1309,8 +1310,8 @@
             <h2>Фотоархив убежища</h2>
             <p class="modal-subtitle">Снимки, которые удалось сохранить.</p>
             <div class="photo-tabs" role="tablist" aria-label="Разделы фотоархива">
-                <button type="button" class="photo-tab active" id="photo-tab-street" role="tab" aria-selected="true" onclick="showPhotoTab('street')">Уличная</button>
-                <button type="button" class="photo-tab" id="photo-tab-home" role="tab" aria-selected="false" onclick="showPhotoTab('home')">Домашняя</button>
+                <button type="button" class="photo-tab active" id="photo-tab-home" role="tab" aria-selected="true" onclick="showPhotoTab('home')">Домашняя</button>
+                <button type="button" class="photo-tab" id="photo-tab-street" role="tab" aria-selected="false" onclick="showPhotoTab('street')">Уличная</button>
             </div>
             <div class="gallery-grid" id="photo-gallery-grid" aria-live="polite"></div>
             <p class="gallery-footnote">Нажми на фотографию, чтобы рассмотреть её крупнее. В увеличенном режиме можно листать снимки стрелками.</p>
@@ -1328,10 +1329,11 @@
                 <div class="character-greeting-reader" id="character-greeting-reader" aria-live="polite">
                     <span class="character-greeting-kicker">ЗАПИСКА К ФОТОГРАФИИ</span>
                     <h3 id="character-greeting-name">Выбери фотографию</h3>
+                    <div class="character-greeting-mood" id="character-greeting-mood"></div>
                     <p id="character-greeting-text">Нажми на один из снимков, чтобы прочитать поздравление.</p>
                 </div>
             </div>
-            <p class="gallery-footnote">Фотографии можно заменить своими файлами в assets/images/greetings/.</p>
+            <p class="gallery-footnote">Выбери фотографию, чтобы прочитать поздравление от персонажа.</p>
         </div>
     </div>
 
@@ -1423,11 +1425,11 @@
             <h2>Маленький подарок</h2>
             <p class="modal-subtitle">Карточка, которую оставили специально для тебя.</p>
             <div class="avatar-gift-frame">
-                <img id="avatar-gift-image" src="assets/images/gift_avatar.jpg" alt="Подарочная аватарка">
+                <img id="avatar-gift-image" src="https://wolfiksasha-bit.github.io/z-a_newyear/gift_avatar.gif" alt="Подарочная аватарка">
                 <div id="avatar-gift-fallback" class="avatar-gift-fallback" hidden>
                     <span>✦</span>
                     <strong>Твоя праздничная аватарка</strong>
-                    <small>Добавь изображение в assets/images/gift_avatar.jpg</small>
+                    <small>Проверь, что gift_avatar.gif лежит в корне сайта</small>
                 </div>
             </div>
         </div>
@@ -3038,12 +3040,46 @@
 
         // --- ФОТОГРАФИИ НА СТЕНЕ: ПОРТРЕТЫ С ПОЗДРАВЛЕНИЯМИ ---
         const characterGreetings = [
-            { id:'negan', name:'Ниган', initials:'N', file:'assets/images/greetings/negan.jpg', text:'Ну что, красавчики, каким-то чудом дожили ещё до одного Нового года. Не раскисайте, не теряйте чувство юмора и, ради всего святого, не взрывайте убежище до того, как доедим праздничный ужин. С Новым годом.' },
-            { id:'rick', name:'Рик', initials:'R', file:'assets/images/greetings/rick.jpg', text:'Мы пережили ещё одну зиму. Значит, сможем пережить и следующую. Берегите друг друга, держитесь вместе и не забывайте, ради чего мы продолжаем идти вперёд. С Новым годом.' },
-            { id:'daryl', name:'Дэрил', initials:'D', file:'assets/images/greetings/daryl.jpg', text:'Не мастер я этих поздравлений. Просто… рад, что вы здесь. Не мёрзните, держитесь поближе к огню и не уходите далеко в лес одни. Ладно? С праздником.' },
-            { id:'carol', name:'Кэрол', initials:'C', file:'assets/images/greetings/carol.jpg', text:'Пусть в новом году будет больше тихих вечеров, горячего чая и людей, рядом с которыми можно наконец выдохнуть. Мы заслужили хотя бы немного покоя.' },
-            { id:'michonne', name:'Мишонн', initials:'M', file:'assets/images/greetings/michonne.jpg', text:'Даже среди руин мы умеем создавать что-то хорошее. Берегите этот маленький свет, который вы нашли друг в друге. И пусть он не гаснет в новом году.' },
-            { id:'adam', name:'Адам', initials:'A', file:'assets/images/greetings/adam.jpg', text:'С Новым годом, народ. Желаю, чтобы в следующем году неприятности хотя бы предупреждали о визите, а хорошие новости не приходилось добывать с боем. За нас.' }
+            {
+                id:'silas', name:'Сайлас Фокс', mood:'С нахальной ухмылкой, поигрывая чужой зажигалкой', initials:'SF', file:'https://upforme.ru/uploads/001c/a8/16/2/956045.png',
+                text:'С Новым годом, мои любимые выжившие! Ну что, ещё один год мы каким-то чудом не сдохли. Согласитесь, уже неплохой результат! Кто-то потерял друзей, кто-то — веру в человечество, а кто-то... свою зажигалку. Кстати, если найдёте — она моя. Наверное.\n\nТак что хватит грустить! Поднимайте кружки, целуйте тех, кого любите, и не задавайте лишних вопросов. Особенно если у меня что-то горит за спиной. Желаю вам побольше приключений, поменьше дырок в теле и чтобы в новом году вам всегда везло. Ну, хотя бы чуть чаще, чем мне! С праздником! И помните: если всё пошло не по плану — значит, план был скучный!'
+            },
+            {
+                id:'juliette', name:'Джульетта (Джулс)', mood:'Спокойно, немного устало, но очень искренне, вытирая руки об тряпку', initials:'J', file:'https://upforme.ru/uploads/001c/a8/16/2/483381.png',
+                text:'С Новым годом. Знаете, я никогда особо не умела произносить красивые речи. Я лучше разбираюсь в генераторах, двигателях и прочих вещах, которые можно починить отвёрткой. Хотя с тортами у меня пока отношения сложные.\n\nНо сегодня я хочу сказать кое-что важное. Спасибо, что вы рядом. За то, что мы всё ещё можем собираться вместе, смеяться, спорить из-за всякой ерунды и хотя бы на одну ночь забывать, что происходит за стенами.\n\nБерегите себя. Не лезьте на рожон без необходимости. И, пожалуйста, не ломайтесь. Хотя... если что, вы знаете, к кому обращаться. С Новым годом. Пусть у нас впереди будет ещё много поводов собраться вот так.'
+            },
+            {
+                id:'negan', name:'Ниган', mood:'Глубоко, с хрипотцой, поднимая железную кружку', initials:'N', file:'https://upforme.ru/uploads/001c/a8/16/2/989497.png',
+                text:'С Новым годом, ублюдки! Ну что, посмотрите на себя. Стоим, дышим, пьём какую-то подозрительную бурду и делаем вид, что всё под контролем. Чёрт возьми, да мы практически образец успешного общества!\n\nМы прошли через ад. Потеряли людей, пережили вещи, о которых нормальный человек даже думать не должен. Но знаете что? Мы всё ещё здесь. Так что сегодня никаких похоронных лиц. Наливайте, поднимайте свои задницы и празднуйте!\n\nЖелаю вам крепких нервов, верных друзей и поменьше идиотов вокруг. Хотя, боюсь, с последним у нас уже ничего не выйдет. Живите громко, любите без оглядки и не забывайте: если кто-то сегодня испортит мне праздник — я лично испорчу ему следующий год. С Новым годом, чёрт вас побери!'
+            },
+            {
+                id:'mark', name:'Марк Уэйнрайт', mood:'Вкрадчиво, медленно, с театральными паузами', initials:'MW', file:'https://upforme.ru/uploads/001c/a8/16/2/962713.png',
+                text:'Когда-то мы верили, что мир вокруг нас нерушим. Что завтра обязательно наступит таким же, каким мы его себе представляли. Мы ошибались.\n\nЭтот год забрал у многих из нас слишком многое. Но он же напомнил одну простую вещь: даже после конца света у человека остаётся выбор. Кем быть. Кого защищать. За что держаться.\n\nСегодня я не стану говорить о прошлом. У каждого из нас его достаточно. Я хочу пожелать вам будущего. Не обещанного, не гарантированного — того, которое мы ещё можем построить собственными руками. Берегите тех, кто рядом. И не позволяйте тьме убедить вас, что вы сами стали её частью. С Новым годом.'
+            },
+            {
+                id:'alice', name:'Элис', mood:'Мягко, с лёгкой грустинкой, но с тёплой улыбкой', initials:'A', file:'https://upforme.ru/uploads/001c/a8/16/2/555019.png',
+                text:'Знаете... я не уверена, что помню все свои прошлые праздники. Возможно, что-то забылось. Возможно, какие-то воспоминания уже никогда не вернутся. Но этот вечер я точно запомню.\n\nПотому что здесь есть люди, с которыми можно молчать и не чувствовать себя одиноко. Можно смеяться, даже когда совсем не до смеха. Можно просто быть собой.\n\nСпасибо, что вы рядом. И спасибо, что напоминаете мне: даже в таком мире всё ещё есть место чему-то хорошему. Я желаю вам мира. Насколько это слово вообще ещё применимо к нашей жизни. И пусть в новом году у каждого из нас найдётся что-то, ради чего захочется просыпаться. С Новым годом.'
+            },
+            {
+                id:'jackie', name:'Джэки Найт', mood:'Тихо, сдержанно, поглаживая Фроста за ухом', initials:'JN', file:'https://upforme.ru/uploads/001c/a8/16/2/661847.png',
+                text:'С Новым годом. Фрост тоже передаёт привет. Хотя, судя по всему, он больше заинтересован в том, что лежит у вас на тарелках.\n\nЯ не очень люблю шумные компании. И длинные поздравления тоже. Но сегодня, пожалуй, сделаю исключение.\n\nЖелаю вам найти тех, с кем не придётся постоянно оглядываться через плечо. Тех, кому можно доверять. И место, где хотя бы иногда получится спокойно уснуть.\n\nБерегите себя. Не доверяйте каждому встречному. Проверяйте следы на снегу. И... не забывайте, что иногда можно просто побыть счастливыми. С праздником.'
+            },
+            {
+                id:'wright', name:'Райт Холл', mood:'Сухо, ровно, по-военному чётко', initials:'WH', file:'https://upforme.ru/uploads/001c/a8/16/2/666532.png',
+                text:'С Новым годом. Я не мастер поздравлений, поэтому коротко.\n\nМы выстояли. Не всегда красиво, не всегда правильно, но выстояли. И если я чему-то научился за всё это время, так это тому, что в одиночку далеко не уйдёшь. Важно знать, кто прикрывает тебе спину. И самому быть готовым сделать то же самое.\n\nЖелаю вам здоровья, надёжных людей рядом и поменьше ситуаций, в которых придётся проверять свои навыки выживания. Сегодня разрешаю расслабиться. Но только сегодня. Отдыхайте. Это приказ. С праздником.'
+            },
+            {
+                id:'benjamin', name:'Бенджамин Нельсон', mood:'Вежливо, с лёгкой иронией, идеальная дикция', initials:'BN', file:'https://upforme.ru/uploads/001c/a8/16/2/201537.png',
+                text:'Поздравляю вас с Новым годом. Полагаю, после всего пережитого пожелание спокойствия будет наиболее уместным.\n\nЖелаю вам как можно меньше неприятных сюрпризов, крепкого здоровья и, если позволите, немного здравого смысла. Последний, как показывает практика, особенно дефицитен.\n\nПусть в новом году ваша кровь остаётся исключительно внутри организма, неприятности обходят стороной, а поводов для беспокойства будет хотя бы немного меньше. И, пожалуйста, постарайтесь сегодня не превращать праздник в очередную спасательную операцию. Хотя... боюсь, это пожелание несколько запоздало. С Новым годом. И будьте осторожны.'
+            },
+            {
+                id:'adam', name:'Адам Миллер', mood:'Громко, с широкой улыбкой, на фоне шума мотора', initials:'AM', file:'https://upforme.ru/uploads/001c/a8/16/2/214819.png',
+                text:'Эй! Выжившие! С Новым годом!\n\nЗнаете, я никогда не любил ждать, пока удача сама постучится в дверь. Если хочешь чего-то добиться — иди и забирай. А если дорога перекрыта — значит, пора искать другой маршрут. Или убрать тех, кто её перекрыл.\n\nТак что желаю вам в новом году побольше свободы, побольше побед и поменьше тех, кто считает, будто может указывать вам, как жить. Держите своих людей рядом. Не забывайте, кто вы такие. И никогда не позволяйте кому-то решать за вас, куда вам ехать.\n\nА если вдруг окажетесь на моей дороге... что ж, надеюсь, у вас полный бак и хорошее чувство юмора. Увидимся на другой стороне! Погнали!'
+            },
+            {
+                id:'margaret', name:'Маргарет Уильямс', mood:'Властно, чётко, с политической улыбкой', initials:'MW', file:'https://upforme.ru/uploads/001c/a8/16/2/139436.png',
+                text:'Граждане Новой Америки. Друзья.\n\nЕщё один год остался позади. Год испытаний, потерь и непростых решений. Но мы не отступили. Мы продолжали строить, защищать и восстанавливать то, что когда-то казалось безвозвратно утраченным.\n\nСегодня у нас есть то, чего многие уже лишились, — надежда. Не пустые обещания, а результат нашей общей работы. Я хочу поблагодарить каждого, кто внёс свой вклад в наше общее будущее.\n\nВпереди ещё много трудностей. Но я уверена: вместе мы справимся. Пусть новый год принесёт нам безопасность, стабильность и новые возможности. За наше будущее. За Новую Америку. И за каждого, кто продолжает в неё верить. С Новым годом!'
+            }
         ];
         let characterPhotosRendered = false;
         function selectCharacterGreeting(character) {
@@ -3051,6 +3087,7 @@
                 card.classList.toggle('active', card.dataset.character === character.id);
             });
             document.getElementById('character-greeting-name').textContent = character.name;
+            document.getElementById('character-greeting-mood').textContent = character.mood || '';
             document.getElementById('character-greeting-text').textContent = `«${character.text}»`;
         }
         function renderCharacterPhotos() {
@@ -3061,6 +3098,7 @@
                 card.type = 'button';
                 card.className = 'character-photo';
                 card.dataset.character = character.id;
+                card.dataset.label = character.name;
                 card.setAttribute('aria-label', `Открыть поздравление: ${character.name}`);
 
                 const fallback = document.createElement('span');
@@ -3184,7 +3222,7 @@ const windowImages = [
 
         // --- ФОТОАРХИВ ФОТОАППАРАТА: ДВЕ ВКЛАДКИ И УВЕЛИЧЕННЫЙ ПРОСМОТР ---
         const photoAlbums = {
-            street: [
+            home: [
                 'https://upforme.ru/uploads/001c/a8/16/2/440352.jpg',
                 'https://upforme.ru/uploads/001c/a8/16/2/863565.jpg',
                 'https://upforme.ru/uploads/001c/a8/16/2/17576.jpg',
@@ -3194,8 +3232,6 @@ const windowImages = [
                 'https://upforme.ru/uploads/001c/a8/16/2/433189.jpg',
                 'https://upforme.ru/uploads/001c/a8/16/2/54844.jpg',
                 'https://upforme.ru/uploads/001c/a8/16/2/628673.jpg',
-            ],
-            home: [
                 'https://upforme.ru/uploads/001c/a8/16/2/891181.jpg',
                 'https://upforme.ru/uploads/001c/a8/16/2/902991.jpg',
                 'https://upforme.ru/uploads/001c/a8/16/2/76674.jpg',
@@ -3205,13 +3241,14 @@ const windowImages = [
                 'https://upforme.ru/uploads/001c/a8/16/2/630497.png',
                 'https://upforme.ru/uploads/001c/a8/16/2/918685.png',
                 'https://upforme.ru/uploads/001c/a8/16/2/571153.jpg',
-            ]
+            ],
+            street: windowImages.map(item => item.src)
         };
         const photoGallery = document.getElementById('photo-gallery-grid');
         const photoViewer = document.getElementById('photoViewer');
         const photoViewerImage = document.getElementById('photoViewerImage');
         const photoCounter = document.getElementById('photoCounter');
-        let activePhotoTab = 'street';
+        let activePhotoTab = 'home';
         let photoImages = [];
         let photoIndex = 0;
         function renderPhotoTab(tab) {
@@ -3222,7 +3259,7 @@ const windowImages = [
             photoAlbums[tab].forEach((src, index) => {
                 const img = document.createElement('img');
                 img.src = src;
-                img.alt = `${tab === 'street' ? 'Уличная' : 'Домашняя'} фотография ${index + 1}`;
+                img.alt = `${tab === 'home' ? 'Домашняя' : 'Уличная'} фотография ${index + 1}`;
                 img.loading = 'lazy';
                 img.addEventListener('click', () => openPhoto(index));
                 photoGallery.appendChild(img);
@@ -3239,7 +3276,7 @@ const windowImages = [
         }
         function openPhotoArchive() {
             if (!isRoomFeatureUnlocked('photos')) return;
-            renderPhotoTab('street');
+            renderPhotoTab('home');
             openModal('modal-gallery');
         }
         function showPhoto(index) {
@@ -3285,9 +3322,8 @@ const windowImages = [
 
         // --- ПОСТЕРЫ: КАРУСЕЛЬ С ГОТОВЫМИ CSS-ЗАГЛУШКАМИ ДО ДОБАВЛЕНИЯ ФАЙЛОВ ---
         const posterItems = [
-            { src: 'assets/images/poster1.jpg', title: 'GOOD THINGS STILL EXIST', subtitle: 'Даже теперь. Особенно теперь.', stamp: 'KEEP HOPE' },
-            { src: 'assets/images/poster2.jpg', title: 'KEEP THE FIRE GOING', subtitle: 'Береги тепло. Береги своих.', stamp: 'WINTER NOTICE' },
-            { src: 'assets/images/poster3.jpg', title: 'STAY HUMAN', subtitle: 'Не всё потеряно, пока мы помним.', stamp: 'FOUND IN THE RUINS' }
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/306905.png', title: 'Постер 1', subtitle: '', stamp: '' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/723091.png', title: 'Постер 2', subtitle: '', stamp: '' }
         ];
         let posterIndex = 0;
         function renderPoster() {
