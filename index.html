@@ -1567,6 +1567,22 @@ background: #100c09;
 
 
         
+
+
+/* ДОПОЛНИТЕЛЬНО: ВЫСОТА ОКОН ДНЕЙ — ОКОЛО ПОЛОВИНЫ ПРЕЖНЕЙ */
+#modal-gift .modal-content {
+    height: min(360px, 44vh) !important;
+    min-height: min(260px, 44vh) !important;
+    max-height: 44vh !important;
+}
+@media (max-width: 700px) {
+    #modal-gift .modal-content {
+        height: 44vh !important;
+        min-height: 0 !important;
+        max-height: 44vh !important;
+    }
+}
+
 </style>
 </head>
 <body>
