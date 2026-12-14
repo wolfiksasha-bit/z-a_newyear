@@ -1020,54 +1020,24 @@ background-repeat: no-repeat;
         .media-arrow:hover { color:#fff0df;background:rgba(83,55,37,.92);border-color:#8a6547;box-shadow:0 5px 14px rgba(0,0,0,.4); }
         .media-caption,.media-counter { margin-top:10px;color:#d4c0aa;text-align:center;font-family:'Caveat',cursive;font-size:1.2rem; }
         .media-counter { font: .8rem 'Courier Prime',monospace;letter-spacing:2px;color:#a98d75; }
-       .poster-modal-content {
-    width: min(1200px, 96vw);
-    max-width: 1200px;
-}
-
-.poster-track {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 28px) / 3);
-    gap: 14px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    padding: 8px;
-    width: 100%;
-    scrollbar-width: none;
-}
-
-.poster-track::-webkit-scrollbar {
-    display: none;
-}
-
-.poster-slide {
-    min-width: 0;
-    aspect-ratio: 2 / 3;
+       .poster-stage {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px;
-    background: #0c0806;
-    border: 1px solid rgba(91,64,45,.8);
-    border-radius: 4px;
-    box-shadow: 0 6px 16px rgba(0,0,0,.6);
+    position: relative;
     overflow: hidden;
-}
 
-.poster-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
+    /* Фиксируем именно высоту */
+    height: min(72vh, 506px);
+    width: fit-content;
+    max-width: calc(94vw - 120px);
 
-@media (max-width: 800px) {
-    .poster-track { grid-auto-columns: calc((100% - 14px) / 2); }
-}
-
-@media (max-width: 520px) {
-    .poster-track { grid-auto-columns: 86%; }
+    flex: 0 1 auto;
+    padding: 0;
+    background: #080808;
+    border: 8px solid #241811;
+    border-radius: 7px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.72);
 }
        .poster-image {
     display: block;
@@ -1663,30 +1633,21 @@ background: #100c09;
         </div>
     </div>
 
-       <!-- 8. стрелки навигации -->
-    <div class="gift-nav" id="giftNav">
-    <button type="button" onclick="stepGift(-1)">←</button>
-    <span id="giftCounter"></span>
-    <button type="button" onclick="stepGift(1)">→</button>
-</div>
-
 
 
     <!-- ПОСТЕРЫ: ПРОКРУЧИВАЕМАЯ КОЛЛЕКЦИЯ -->
-   <div class="modal" id="modal-posters">
-    <div class="modal-content poster-modal-content">
-        <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
-        <h2>Плакаты старого мира</h2>
-
-        <div class="poster-carousel">
-            <button class="media-arrow media-prev" type="button" onclick="stepPoster(-1)">❮</button>
-            <div class="poster-track" id="poster-track"></div>
-            <button class="media-arrow media-next" type="button" onclick="stepPoster(1)">❯</button>
+    <div class="modal" id="modal-posters">
+        <div class="modal-content poster-modal-content">
+            <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
+            <h2>Плакаты старого мира</h2>
+            <div class="poster-carousel">
+                <button class="media-arrow media-prev" type="button" onclick="stepPoster(-1)" aria-label="Предыдущий постер">❮</button>
+                <div class="poster-stage" id="poster-stage"></div>
+                <button class="media-arrow media-next" type="button" onclick="stepPoster(1)" aria-label="Следующий постер">❯</button>
+            </div>
+            <div class="media-counter" id="poster-counter"></div>
         </div>
-
-        <div class="media-counter" id="poster-counter"></div>
     </div>
-</div>
 
     <!-- КОЛЛЕКЦИОННЫЙ АЛЬБОМ: 111 КАРТОЧЕК В ДВУХ ЧАСТЯХ -->
     <div class="modal" id="modal-album">
@@ -2511,46 +2472,6 @@ background: #100c09;
     background-repeat: no-repeat;
 
     border-color: rgba(112, 82, 57, .82);
-}
-
-
-
-    .gift-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    margin-top: 18px;
-}
-
-.gift-nav button {
-    min-width: 44px;
-    padding: 8px 14px;
-    border: 1px solid rgba(217,119,54,.55);
-    border-radius: 5px;
-    color: #f0d7bd;
-    background: linear-gradient(145deg, rgba(80,50,34,.92), rgba(24,17,13,.96));
-    cursor: pointer;
-    font: 1rem 'Courier Prime', monospace;
-    transition: .2s;
-}
-
-.gift-nav button:hover {
-    color: #fff;
-    border-color: #efbd87;
-    box-shadow: 0 0 12px rgba(217,119,54,.25);
-}
-
-.gift-nav button:disabled {
-    opacity: .35;
-    cursor: not-allowed;
-    box-shadow: none;
-}
-
-#giftCounter {
-    color: #c9a987;
-    font: .85rem 'Courier Prime', monospace;
-    letter-spacing: 1px;
 }
 
     
@@ -3481,8 +3402,7 @@ background: #100c09;
             box.classList.add('shake');
             window.setTimeout(() => box.classList.remove('shake'), 420);
         }
-      
-function openGift(day, box) {
+        function openGift(day, box) {
     const data = adventData[day];
     if (!data || !isUnlocked(day)) return;
 
@@ -3499,63 +3419,14 @@ function openGift(day, box) {
         `День ${day}: ${data.title}`;
 
     const body = document.getElementById('gift-body');
-
-    // Полностью очищаем содержимое предыдущего подарка.
     body.innerHTML = '';
 
-    // Текстовый контент.
-    if (data.type === 'text') {
-        const content = document.createElement('div');
-        content.className = 'content-text';
-        content.innerHTML = data.content || '';
-        body.appendChild(content);
-    }
+    const content = document.createElement('div');
+    content.className = 'content-text';
+    content.textContent = data.content;
+    body.appendChild(content);
 
-    // Изображение.
-    else if (data.type === 'image') {
-        const image = document.createElement('img');
-        image.className = 'gallery-img';
-        image.src = data.content;
-        image.alt = data.title || 'Изображение';
-        image.loading = 'lazy';
-        body.appendChild(image);
-    }
-
-    // Видео (Vimeo или обычный видеофайл).
-    else if (data.type === 'video') {
-        const video = document.createElement('div');
-        video.className = 'content-video';
-
-        if (data.content.includes('vimeo.com')) {
-            const iframe = document.createElement('iframe');
-            iframe.src = data.content;
-            iframe.title = data.title || 'Видео';
-            iframe.allow =
-                'autoplay; fullscreen; picture-in-picture';
-            iframe.allowFullscreen = true;
-            video.appendChild(iframe);
-        } else {
-            const player = document.createElement('video');
-            player.src = data.content;
-            player.controls = true;
-            player.playsInline = true;
-            video.appendChild(player);
-        }
-
-        body.appendChild(video);
-    }
-
-    // Аудио — отдельный встроенный плеер.
-    else if (data.type === 'audio') {
-        const audio = document.createElement('audio');
-        audio.className = 'content-audio';
-        audio.src = data.content;
-        audio.controls = true;
-        audio.preload = 'metadata';
-        body.appendChild(audio);
-    }
-
-    // Дополнительные визуальные карточки-ссылки.
+    // Красивые карточки-ссылки
     if (Array.isArray(data.links) && data.links.length) {
         const links = document.createElement('div');
         links.className = 'advent-visual-links';
@@ -3607,8 +3478,19 @@ function openGift(day, box) {
         body.appendChild(links);
     }
 
-    // Показываем окно с подарком.
+    // В день радио показываем плеер с той же дорожкой,
+    // которая используется радиоприёмником в комнате.
+    if (day === 28) {
+        mountRadioPlayer(body);
+    }
+
     openModal('modal-gift');
+
+    if (day === 28) {
+        radioAudio.play().catch(() => {
+            showRoomToast('Нажми Play в плеере, чтобы включить музыку.');
+        });
+    }
 }
 
         // Кнопки в записях фотографа ведут к тем же объектам, что и прозрачные зоны на общей картинке.
@@ -4342,130 +4224,6 @@ radioAudio.addEventListener('pause', () => {
                 document.querySelectorAll('.modal.active').forEach(modal => closeModal(modal.id));
             }
         });
-
-
-
-let currentGiftDay = null;
-
-function getOpenedDays() {
-    return [...document.querySelectorAll('#advent-grid .day-box.opened')]
-        .map(box => Number(box.dataset.day))
-        .filter(Boolean)
-        .sort((a, b) => a - b);
-}
-
-function renderGift(day) {
-    currentGiftDay = day;
-
-    document.getElementById('gift-title').innerText = `День ${day}`;
-    document.getElementById('gift-body').innerHTML =
-        giftData[day] || '<p>Секретный подарок!</p>';
-
-    const days = getOpenedDays();
-    const idx = days.indexOf(day);
-
-    const counter = document.getElementById('giftCounter');
-    if (counter) {
-        counter.innerText = days.length > 1 ? `${idx + 1} / ${days.length}` : '';
-    }
-
-    document.querySelectorAll('#giftNav button').forEach(btn => {
-        btn.disabled = days.length < 2;
-    });
-}
-
-function stepGift(dir) {
-    const days = getOpenedDays();
-    if (days.length < 2) return;
-
-    let idx = days.indexOf(currentGiftDay);
-    if (idx === -1) idx = 0;
-
-    idx = (idx + dir + days.length) % days.length;
-    renderGift(days[idx]);
-}
-
-function openGift(day, box) {
-    box.dataset.day = day;
-
-    if (!box.classList.contains('opened')) {
-        box.classList.remove('unlocked');
-        box.classList.add('opened');
-    }
-
-    renderGift(day);
-    openModal('modal-gift');
-}
-
-
-const posterList = [
-    { title: "Новая Америка", img: "assets/images/posters/new_america.jpg" },
-    { title: "Мародеры", img: "assets/images/posters/raiders.jpg" },
-    { title: "Пилигрим", img: "assets/images/posters/pilgrim.jpg" }
-];
-
-function renderPosters() {
-    const track = document.getElementById('poster-track');
-    if (!track) return;
-
-    track.innerHTML = '';
-
-    posterList.forEach(p => {
-        const slide = document.createElement('div');
-        slide.className = 'poster-slide';
-
-        const img = document.createElement('img');
-        img.src = p.img;
-        img.alt = p.title;
-
-        img.onerror = () => {
-            img.remove();
-            slide.innerHTML = `
-                <div class="poster-fallback">
-                    <span class="poster-stamp">ARCHIVE</span>
-                    <strong>${p.title}</strong>
-                    <small>Плакат не найден</small>
-                </div>
-            `;
-        };
-
-        slide.appendChild(img);
-        track.appendChild(slide);
-    });
-
-    updatePosterCounter();
-}
-
-function stepPoster(dir) {
-    const track = document.getElementById('poster-track');
-    const slide = track.querySelector('.poster-slide');
-    if (!slide) return;
-
-    const step = slide.getBoundingClientRect().width + 14;
-    track.scrollBy({ left: dir * step, behavior: 'smooth' });
-    setTimeout(updatePosterCounter, 350);
-}
-
-function updatePosterCounter() {
-    const track = document.getElementById('poster-track');
-    const counter = document.getElementById('poster-counter');
-    const slide = track.querySelector('.poster-slide');
-    if (!slide) return;
-
-    const step = slide.getBoundingClientRect().width + 14;
-    const first = Math.round(track.scrollLeft / step) + 1;
-    const perView = Math.max(1, Math.floor(track.clientWidth / step));
-    const last = Math.min(posterList.length, first + perView - 1);
-
-    counter.innerText = `${first}–${last} / ${posterList.length}`;
-}
-
-function openPosterGallery() {
-    renderPosters();
-    openModal('modal-posters');
-}
-        
-        
     </script>
 </body>
 </html>
