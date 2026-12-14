@@ -1020,35 +1020,80 @@ background-repeat: no-repeat;
         .media-arrow:hover { color:#fff0df;background:rgba(83,55,37,.92);border-color:#8a6547;box-shadow:0 5px 14px rgba(0,0,0,.4); }
         .media-caption,.media-counter { margin-top:10px;color:#d4c0aa;text-align:center;font-family:'Caveat',cursive;font-size:1.2rem; }
         .media-counter { font: .8rem 'Courier Prime',monospace;letter-spacing:2px;color:#a98d75; }
-       .poster-stage {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-
-    /* Фиксируем именно высоту */
-    height: min(72vh, 506px);
-    width: fit-content;
-    max-width: calc(94vw - 120px);
-
-    flex: 0 1 auto;
-    padding: 0;
-    background: #080808;
-    border: 8px solid #241811;
-    border-radius: 7px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.72);
-}
-       .poster-image {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
-        .poster-fallback { width:min(440px,100%);height:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 30px rgba(0,0,0,.55); }
-        .poster-fallback { display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10% 8%;text-align:center;color:#e6d4bd;background:linear-gradient(145deg,#29332c,#7b4e37 55%,#1a1b19);border:9px solid #2b211b;outline:1px solid #9a7652;outline-offset:-18px; }
+        /* Постеры: горизонтальная лента показывает столько работ, сколько помещается в окне. */
+        .poster-viewport {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: min(920px, 100%);
+            height: min(72vh, 520px);
+            overflow: hidden;
+            padding: 9px;
+            border: 8px solid #241811;
+            border-radius: 7px;
+            background: #080808;
+            box-shadow: 0 12px 35px rgba(0,0,0,.72), inset 0 0 22px rgba(0,0,0,.65);
+        }
+        .poster-stage {
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 18px;
+            width: max-content;
+            height: 100%;
+            transform: translateX(0);
+            transition: transform .35s ease;
+            will-change: transform;
+        }
+        .poster-card {
+            position: relative;
+            display: flex;
+            flex: 0 0 clamp(175px, 22vw, 260px);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-width: 0;
+            overflow: hidden;
+            padding: 10px 10px 42px;
+            border: 1px solid rgba(154,118,82,.72);
+            border-radius: 4px;
+            background: linear-gradient(145deg, #29211b, #100e0c);
+            box-shadow: 0 7px 20px rgba(0,0,0,.65), inset 0 0 18px rgba(0,0,0,.45);
+        }
+        .poster-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            object-fit: contain;
+            background: #090807;
+        }
+        .poster-card-title {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 10px;
+            color: #dfc5a8;
+            font: 1.05rem 'Caveat', cursive;
+            text-align: center;
+        }
+        .poster-fallback {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            flex: 1 1 auto;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10% 8%;
+            text-align: center;
+            color: #e6d4bd;
+            background: linear-gradient(145deg,#29332c,#7b4e37 55%,#1a1b19);
+            border: 9px solid #2b211b;
+            outline: 1px solid #9a7652;
+            outline-offset: -18px;
+        }
         .poster-style-2 { background:linear-gradient(145deg,#252a32,#64705f 50%,#34241f); }
         .poster-style-3 { background:linear-gradient(145deg,#171717,#69433a 52%,#272c28); }
         .poster-stamp { padding:5px 10px;border:1px solid rgba(239,220,193,.65);font:.68rem 'Courier Prime',monospace;letter-spacing:.15em; }
@@ -1122,6 +1167,65 @@ background-repeat: no-repeat;
         }
 
 
+
+        /* Пожелания в адвенте: тёмная карточка вместо светлой бумаги. */
+        #modal-gift .modal-content {
+            background: linear-gradient(150deg, rgba(40,31,25,.98), rgba(19,16,14,.99));
+            border: 1px solid rgba(187,137,94,.72);
+            box-shadow: 0 18px 60px rgba(0,0,0,.88), inset 0 0 38px rgba(155,102,62,.08);
+        }
+        #modal-gift #gift-title { color: #e0b58d; }
+        #modal-gift .content-text {
+            position: relative;
+            padding: clamp(20px, 3vw, 30px);
+            border: 1px solid rgba(170,126,91,.38);
+            border-radius: 7px;
+            color: #eadbca;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(147,102,67,.16), transparent 68%),
+                linear-gradient(145deg, rgba(55,43,34,.97), rgba(29,25,22,.98));
+            box-shadow: inset 0 0 32px rgba(0,0,0,.34), 0 7px 20px rgba(0,0,0,.26);
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+            line-height: 1.58;
+            text-shadow: 0 1px 2px rgba(0,0,0,.35);
+        }
+        .gift-day-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin: 20px auto 2px;
+        }
+        .gift-day-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 39px;
+            border: 1px solid rgba(177,130,91,.72);
+            border-radius: 5px;
+            color: #ecd7c0;
+            background: linear-gradient(145deg, #493426, #201813);
+            box-shadow: 0 4px 12px rgba(0,0,0,.45);
+            font: 1.35rem 'Courier Prime', monospace;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .gift-day-arrow:hover:not(:disabled) {
+            color: #fff4e8;
+            border-color: #e0ad7b;
+            background: linear-gradient(145deg, #67472f, #302016);
+            transform: translateY(-2px);
+        }
+        .gift-day-arrow:disabled { opacity: .3; cursor: not-allowed; box-shadow: none; }
+        .gift-day-counter {
+            min-width: 130px;
+            color: #c6a889;
+            font: .78rem 'Courier Prime', monospace;
+            letter-spacing: .12em;
+            text-align: center;
+        }
 
         /* --- ФИНАЛЬНЫЕ ПРАВКИ ИНТЕРФЕЙСА --- */
         /* Единые тёплые скроллбары вместо системных белых полос. */
@@ -1297,9 +1401,9 @@ background: #100c09;
             .character-detail-portrait { padding:7px; }
             .character-greeting-reader { padding:14px; }
             .character-greeting-reader p { font-size:1.05rem; }
-            .poster-stage {
-    height: min(60vh, 390px);
-}
+            .poster-viewport { height: min(64vh, 470px); border-width: 5px; padding: 6px; }
+            .poster-card { flex-basis: clamp(155px, 68vw, 225px); }
+            .poster-stage { gap: 12px; }
             #modal-advent .advent-grid-eleven { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(76px,auto); }
             #modal-advent .advent-grid-eleven .day-box,
             #modal-advent .advent-grid-eleven .day-box:nth-child(10),
@@ -1313,9 +1417,8 @@ background: #100c09;
             .character-detail-portrait img { max-height:34vh; }
             .character-greeting-reader { min-height:260px; }
             .character-photo-modal-content { padding:22px 13px 15px; }
-           .poster-stage {
-    height: min(48vh, 300px);
-}
+            .poster-viewport { height: min(48vh, 300px); }
+            .poster-card { flex-basis: clamp(150px, 68vw, 210px); }
             .poster-carousel .media-arrow { width:34px;height:48px;font-size:17px; }
         }
 
@@ -1407,23 +1510,59 @@ background: #100c09;
 }
 
 .advent-radio-player-wrap {
-    margin: 18px auto 2px;
-    padding: 13px;
-    max-width: 540px;
-    border: 1px solid rgba(112,82,57,.65);
-    border-radius: 6px;
-    background: rgba(10,8,6,.68);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px auto 2px;
+    padding: 20px 20px 17px;
+    max-width: 560px;
+    overflow: hidden;
+    border: 2px solid #765338;
+    border-radius: 11px;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(213,157,91,.13), transparent 35%),
+        linear-gradient(145deg, #4a3324, #211710 58%, #130f0c);
+    box-shadow: 0 12px 28px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,218,177,.15), inset 0 -7px 16px rgba(0,0,0,.5);
 }
-
+.advent-radio-player-wrap::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d48a4d;
+    box-shadow: 0 0 8px rgba(227,151,82,.8), 0 0 17px rgba(227,151,82,.35);
+}
+.advent-radio-player-wrap::after {
+    content: 'FM  •  88.8  •  WINTER WAVE';
+    align-self: flex-start;
+    padding: 5px 9px;
+    border: 1px solid rgba(186,142,99,.38);
+    border-radius: 3px;
+    color: #d9b990;
+    background: rgba(8,10,9,.72);
+    font: .62rem 'Courier Prime', monospace;
+    letter-spacing: .13em;
+    text-shadow: 0 0 7px rgba(224,167,105,.35);
+}
 .advent-radio-player-wrap p {
-    margin-bottom: 9px;
-    color: #d7bd9e;
-    font: 1.2rem 'Caveat', cursive;
+    margin: 0;
+    color: #e5c59f;
+    font: 1.35rem 'Caveat', cursive;
+    text-shadow: 0 2px 5px #000;
 }
-
 .advent-radio-player {
     display: block;
     width: 100%;
+    padding: 7px;
+    border: 1px solid rgba(153,115,78,.62);
+    border-radius: 6px;
+    background: #17120e;
+    color-scheme: dark;
+    filter: sepia(.55) saturate(.72) brightness(.82) contrast(1.08);
 }
 
 
@@ -1630,6 +1769,11 @@ background: #100c09;
             <span class="close-btn" onclick="closeModal('modal-gift')">&times;</span>
             <h2 id="gift-title">Заголовок</h2>
             <div id="gift-body">Текст</div>
+            <nav class="gift-day-navigation" aria-label="Переход между открытыми днями">
+                <button class="gift-day-arrow" id="gift-prev" type="button" onclick="changeGiftDay(-1)" aria-label="Предыдущий открытый день">←</button>
+                <span class="gift-day-counter" id="gift-day-counter">21 / 31 ДЕКАБРЯ</span>
+                <button class="gift-day-arrow" id="gift-next" type="button" onclick="changeGiftDay(1)" aria-label="Следующий открытый день">→</button>
+            </nav>
         </div>
     </div>
 
@@ -1641,9 +1785,11 @@ background: #100c09;
             <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
             <h2>Плакаты старого мира</h2>
             <div class="poster-carousel">
-                <button class="media-arrow media-prev" type="button" onclick="stepPoster(-1)" aria-label="Предыдущий постер">❮</button>
-                <div class="poster-stage" id="poster-stage"></div>
-                <button class="media-arrow media-next" type="button" onclick="stepPoster(1)" aria-label="Следующий постер">❯</button>
+                <button class="media-arrow media-prev" id="poster-prev" type="button" onclick="stepPoster(-1)" aria-label="Предыдущие постеры">❮</button>
+                <div class="poster-viewport" id="poster-viewport">
+                    <div class="poster-stage" id="poster-stage"></div>
+                </div>
+                <button class="media-arrow media-next" id="poster-next" type="button" onclick="stepPoster(1)" aria-label="Следующие постеры">❯</button>
             </div>
             <div class="media-counter" id="poster-counter"></div>
         </div>
@@ -3298,13 +3444,6 @@ background: #100c09;
         title: 'Музыка для этого вечера',
         type: 'text',
         content: '28 декабря. Сегодня в доме должно звучать радио. Не новости, не предупреждения и не очередные сообщения о том, что дороги больше нет. Просто музыка. Желательно такая, под которую можно поднять кружку, улыбнуться и хотя бы ненадолго почувствовать себя дома.',
-        links: [
-            {
-                label: 'Включить радио в комнате',
-                icon: '♫',
-                zone: 'radio'
-            }
-        ]
     },
 
     29: {
@@ -3402,96 +3541,118 @@ background: #100c09;
             box.classList.add('shake');
             window.setTimeout(() => box.classList.remove('shake'), 420);
         }
+        let currentOpenGiftDay = null;
+
+        function findGiftDay(direction) {
+            if (currentOpenGiftDay === null) return null;
+            for (let day = currentOpenGiftDay + direction; day >= 21 && day <= 31; day += direction) {
+                if (isUnlocked(day)) return day;
+            }
+            return null;
+        }
+
+        function updateGiftDayNavigation() {
+            const previousDay = findGiftDay(-1);
+            const nextDay = findGiftDay(1);
+            const previousButton = document.getElementById('gift-prev');
+            const nextButton = document.getElementById('gift-next');
+            const counter = document.getElementById('gift-day-counter');
+            previousButton.disabled = previousDay === null;
+            nextButton.disabled = nextDay === null;
+            counter.textContent = `${currentOpenGiftDay} / 31 ДЕКАБРЯ`;
+        }
+
+        function changeGiftDay(direction) {
+            const nextDay = findGiftDay(direction < 0 ? -1 : 1);
+            if (nextDay !== null) openGift(nextDay);
+        }
+
         function openGift(day, box) {
-    const data = adventData[day];
-    if (!data || !isUnlocked(day)) return;
+            const data = adventData[day];
+            if (!data || !isUnlocked(day)) return;
 
-    const tile = document.querySelector(
-        `#advent-grid .day-box[data-day="${day}"]`
-    );
+            // Если уходим с дня радио, возвращаем аудио на исходное место,
+            // чтобы его можно было продолжать слушать из самой комнаты.
+            if (day !== 28) restoreRadioPlayer();
 
-    if (tile) {
-        tile.classList.remove('unlocked', 'locked');
-        tile.classList.add('opened');
-    }
+            currentOpenGiftDay = day;
+            const tile = document.querySelector(`#advent-grid .day-box[data-day="${day}"]`);
+            if (tile) {
+                tile.classList.remove('unlocked', 'locked');
+                tile.classList.add('opened');
+            }
 
-    document.getElementById('gift-title').textContent =
-        `День ${day}: ${data.title}`;
+            document.getElementById('gift-title').textContent = `День ${day}: ${data.title}`;
+            const body = document.getElementById('gift-body');
+            body.innerHTML = '';
 
-    const body = document.getElementById('gift-body');
-    body.innerHTML = '';
+            const content = document.createElement('div');
+            content.className = 'content-text';
+            content.textContent = data.content;
+            body.appendChild(content);
 
-    const content = document.createElement('div');
-    content.className = 'content-text';
-    content.textContent = data.content;
-    body.appendChild(content);
+            // Ссылки поддерживают собственные изображения через поле image.
+            if (Array.isArray(data.links) && data.links.length) {
+                const links = document.createElement('div');
+                links.className = 'advent-visual-links';
 
-    // Красивые карточки-ссылки
-    if (Array.isArray(data.links) && data.links.length) {
-        const links = document.createElement('div');
-        links.className = 'advent-visual-links';
+                data.links.forEach(item => {
+                    const link = item.href ? document.createElement('a') : document.createElement('button');
+                    link.className = 'advent-visual-link';
+                    link.setAttribute('aria-label', item.label);
 
-        data.links.forEach(item => {
-            const link = item.href
-                ? document.createElement('a')
-                : document.createElement('button');
+                    if (item.href) {
+                        link.href = item.href;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                    } else {
+                        link.type = 'button';
+                        link.addEventListener('click', () => openAdventZone(item.zone));
+                    }
 
-            link.className = 'advent-visual-link';
-            link.setAttribute('aria-label', item.label);
+                    if (item.image) {
+                        const image = document.createElement('img');
+                        image.src = item.image;
+                        image.alt = item.label;
+                        image.loading = 'lazy';
+                        image.onerror = () => {
+                            image.remove();
+                            link.classList.add('advent-visual-link--icon');
+                            if (!link.querySelector('.advent-visual-link-icon')) {
+                                const fallbackIcon = document.createElement('span');
+                                fallbackIcon.className = 'advent-visual-link-icon';
+                                fallbackIcon.textContent = item.icon || '✦';
+                                link.insertBefore(fallbackIcon, link.firstChild);
+                            }
+                        };
+                        link.appendChild(image);
+                    } else {
+                        link.classList.add('advent-visual-link--icon');
+                    }
 
-            if (item.href) {
-                link.href = item.href;
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-            } else {
-                link.type = 'button';
-                link.addEventListener('click', () => {
-                    openAdventZone(item.zone);
+                    if (item.icon) {
+                        const icon = document.createElement('span');
+                        icon.className = 'advent-visual-link-icon';
+                        icon.textContent = item.icon;
+                        link.appendChild(icon);
+                    }
+
+                    const label = document.createElement('span');
+                    label.className = 'advent-visual-link-label';
+                    label.textContent = item.label;
+                    link.appendChild(label);
+                    links.appendChild(link);
                 });
+
+                body.appendChild(links);
             }
 
-            if (item.image) {
-                const image = document.createElement('img');
-                image.src = item.image;
-                image.alt = item.label;
-                image.loading = 'lazy';
-                link.appendChild(image);
-            } else {
-                link.classList.add('advent-visual-link--icon');
-            }
+            // В день 28 остаётся только тёмный радио-плеер; автоматического запуска нет.
+            if (day === 28) mountRadioPlayer(body);
 
-            if (item.icon) {
-                const icon = document.createElement('span');
-                icon.className = 'advent-visual-link-icon';
-                icon.textContent = item.icon;
-                link.appendChild(icon);
-            }
-
-            const label = document.createElement('span');
-            label.className = 'advent-visual-link-label';
-            label.textContent = item.label;
-            link.appendChild(label);
-
-            links.appendChild(link);
-        });
-
-        body.appendChild(links);
-    }
-
-    // В день радио показываем плеер с той же дорожкой,
-    // которая используется радиоприёмником в комнате.
-    if (day === 28) {
-        mountRadioPlayer(body);
-    }
-
-    openModal('modal-gift');
-
-    if (day === 28) {
-        radioAudio.play().catch(() => {
-            showRoomToast('Нажми Play в плеере, чтобы включить музыку.');
-        });
-    }
-}
+            updateGiftDayNavigation();
+            openModal('modal-gift');
+        }
 
         // Кнопки в записях фотографа ведут к тем же объектам, что и прозрачные зоны на общей картинке.
        const adventZoneLabels = {
@@ -3921,40 +4082,97 @@ radioAudio.addEventListener('pause', () => {
             }
         }
 
-        // --- ПОСТЕРЫ: КАРУСЕЛЬ С ГОТОВЫМИ CSS-ЗАГЛУШКАМИ ДО ДОБАВЛЕНИЯ ФАЙЛОВ ---
+        // --- ПОСТЕРЫ: НА ЭКРАНЕ ПОКАЗЫВАЕТСЯ СТОЛЬКО РАБОТ, СКОЛЬКО ПОМЕЩАЕТСЯ ---
+        // Для своих постеров достаточно заменить src на адрес картинки или путь внутри сайта.
         const posterItems = [
             { src: 'https://upforme.ru/uploads/001c/a8/16/2/306905.png', title: 'Постер 1', subtitle: '', stamp: '' },
             { src: 'https://upforme.ru/uploads/001c/a8/16/2/723091.png', title: 'Постер 2', subtitle: '', stamp: '' }
         ];
         let posterIndex = 0;
+
+        function getPosterPageSize() {
+            const viewport = document.getElementById('poster-viewport');
+            const stage = document.getElementById('poster-stage');
+            const firstCard = stage.querySelector('.poster-card');
+            if (!viewport || !firstCard) return 1;
+            const gap = parseFloat(getComputedStyle(stage).columnGap || getComputedStyle(stage).gap) || 0;
+            const step = firstCard.getBoundingClientRect().width + gap;
+            return Math.max(1, Math.floor((viewport.clientWidth + gap) / step));
+        }
+
+        function updatePosterCarousel() {
+            const viewport = document.getElementById('poster-viewport');
+            const stage = document.getElementById('poster-stage');
+            if (!viewport || !stage || !stage.children.length) return;
+
+            const pageSize = getPosterPageSize();
+            const maxStart = Math.max(0, posterItems.length - pageSize);
+            posterIndex = Math.min(Math.max(0, posterIndex), maxStart);
+
+            const firstCard = stage.querySelector('.poster-card');
+            const gap = parseFloat(getComputedStyle(stage).columnGap || getComputedStyle(stage).gap) || 0;
+            const step = firstCard.getBoundingClientRect().width + gap;
+            stage.style.transform = `translateX(${-posterIndex * step}px)`;
+
+            document.getElementById('poster-prev').disabled = posterIndex <= 0;
+            document.getElementById('poster-next').disabled = posterIndex >= maxStart;
+            const lastVisible = Math.min(posterIndex + pageSize, posterItems.length);
+            document.getElementById('poster-counter').textContent =
+                `${posterIndex + 1}–${lastVisible} / ${posterItems.length}`;
+        }
+
         function renderPoster() {
-            const item = posterItems[posterIndex];
             const stage = document.getElementById('poster-stage');
             stage.innerHTML = '';
-            const img = document.createElement('img');
-            img.className = 'poster-image';
-            img.alt = item.title;
-            img.src = item.src;
-            img.onerror = () => {
-                img.remove();
-                const fallback = document.createElement('div');
-                fallback.className = `poster-fallback poster-style-${posterIndex + 1}`;
-                fallback.innerHTML = `<span class="poster-stamp">${item.stamp}</span><strong>${item.title}</strong><small>${item.subtitle}</small><i>✦</i>`;
-                stage.appendChild(fallback);
-            };
-            stage.appendChild(img);
-            document.getElementById('poster-counter').textContent = `${posterIndex + 1} / ${posterItems.length}`;
+
+            posterItems.forEach((item, index) => {
+                const card = document.createElement('article');
+                card.className = 'poster-card';
+
+                const img = document.createElement('img');
+                img.className = 'poster-image';
+                img.alt = item.title || `Постер ${index + 1}`;
+                img.loading = 'lazy';
+                img.src = item.src;
+                img.onerror = () => {
+                    img.remove();
+                    const fallback = document.createElement('div');
+                    fallback.className = `poster-fallback poster-style-${(index % 3) + 1}`;
+                    fallback.innerHTML = `<span class="poster-stamp">${item.stamp || 'АРХИВ УБЕЖИЩА'}</span><strong>${item.title || `Постер ${index + 1}`}</strong><small>${item.subtitle || ''}</small><i>✦</i>`;
+                    card.insertBefore(fallback, card.firstChild);
+                };
+                card.appendChild(img);
+
+                const title = document.createElement('span');
+                title.className = 'poster-card-title';
+                title.textContent = item.title || `Постер ${index + 1}`;
+                card.appendChild(title);
+                stage.appendChild(card);
+            });
+
+            posterIndex = 0;
+            requestAnimationFrame(updatePosterCarousel);
         }
+
         function openPosterGallery() {
             if (!isRoomFeatureUnlocked('poster')) return;
             posterIndex = 0;
             renderPoster();
             openModal('modal-posters');
+            requestAnimationFrame(updatePosterCarousel);
         }
+
         function stepPoster(direction) {
-            posterIndex = (posterIndex + direction + posterItems.length) % posterItems.length;
-            renderPoster();
+            const pageSize = getPosterPageSize();
+            posterIndex += (direction < 0 ? -1 : 1) * pageSize;
+            updatePosterCarousel();
         }
+
+        window.addEventListener('resize', () => {
+            if (document.getElementById('modal-posters').classList.contains('active')) {
+                updatePosterCarousel();
+            }
+        });
 
         // --- АЛЬБОМ ИЗ 111 АТМОСФЕРНЫХ КАРТОЧЕК: 55 + 56 В ДВА ДНЯ ---
         const collectibleCards = [
