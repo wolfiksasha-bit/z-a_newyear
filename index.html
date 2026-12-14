@@ -4160,15 +4160,38 @@ radioAudio.addEventListener('pause', () => {
         // --- ПОСТЕРЫ: НА ЭКРАНЕ ПОКАЗЫВАЕТСЯ СТОЛЬКО РАБОТ, СКОЛЬКО ПОМЕЩАЕТСЯ ---
         // Для своих постеров достаточно заменить src на адрес картинки или путь внутри сайта.
         const posterItems = [
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/306905.png', title: 'Постер 1', subtitle: '', stamp: '' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/723091.png', title: 'Постер 2', subtitle: '', stamp: '' }
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/768867.png', title: 'Плакат 1' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/502705.png', title: 'Плакат 2' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/608397.png', title: 'Плакат 3' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/455825.png', title: 'Плакат 4' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/683407.png', title: 'Плакат 5' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/855134.png', title: 'Плакат 6' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/102539.png', title: 'Плакат 7' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/857245.png', title: 'Плакат 8' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/857445.png', title: 'Плакат 9' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/145244.png', title: 'Плакат 10' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/813969.png', title: 'Плакат 11' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/717365.png', title: 'Плакат 12' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/928026.png', title: 'Плакат 13' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/56670.png', title: 'Плакат 14' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/352258.png', title: 'Плакат 15' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/774586.png', title: 'Плакат 16' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/466494.png', title: 'Плакат 17' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/230488.png', title: 'Плакат 18' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/950730.png', title: 'Плакат 19' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/341675.png', title: 'Плакат 20' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/842344.png', title: 'Плакат 21' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/916984.png', title: 'Плакат 22' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/46894.png', title: 'Плакат 23' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/848245.png', title: 'Плакат 24' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/172490.png', title: 'Плакат 25' }
         ];
-        let posterIndex = 0;
+        let posterPage = 0;
 
         function getPosterPageSize() {
             const viewport = document.getElementById('poster-viewport');
             const stage = document.getElementById('poster-stage');
-            const firstCard = stage.querySelector('.poster-card');
+            const firstCard = stage && stage.querySelector('.poster-card');
             if (!viewport || !firstCard) return 1;
             const gap = parseFloat(getComputedStyle(stage).columnGap || getComputedStyle(stage).gap) || 0;
             const step = firstCard.getBoundingClientRect().width + gap;
@@ -4181,19 +4204,19 @@ radioAudio.addEventListener('pause', () => {
             if (!viewport || !stage || !stage.children.length) return;
 
             const pageSize = getPosterPageSize();
-            const maxStart = Math.max(0, posterItems.length - pageSize);
-            posterIndex = Math.min(Math.max(0, posterIndex), maxStart);
-
+            const pageCount = Math.max(1, Math.ceil(posterItems.length / pageSize));
+            posterPage = Math.min(Math.max(0, posterPage), pageCount - 1);
+            const firstIndex = posterPage * pageSize;
             const firstCard = stage.querySelector('.poster-card');
             const gap = parseFloat(getComputedStyle(stage).columnGap || getComputedStyle(stage).gap) || 0;
             const step = firstCard.getBoundingClientRect().width + gap;
-            stage.style.transform = `translateX(${-posterIndex * step}px)`;
+            stage.style.transform = `translateX(${-firstIndex * step}px)`;
 
-            document.getElementById('poster-prev').disabled = posterIndex <= 0;
-            document.getElementById('poster-next').disabled = posterIndex >= maxStart;
-            const lastVisible = Math.min(posterIndex + pageSize, posterItems.length);
+            document.getElementById('poster-prev').disabled = posterPage <= 0;
+            document.getElementById('poster-next').disabled = posterPage >= pageCount - 1;
+            const lastVisible = Math.min(firstIndex + pageSize, posterItems.length);
             document.getElementById('poster-counter').textContent =
-                `${posterIndex + 1}–${lastVisible} / ${posterItems.length}`;
+                `${firstIndex + 1}–${lastVisible} / ${posterItems.length}`;
         }
 
         function renderPoster() {
@@ -4206,32 +4229,27 @@ radioAudio.addEventListener('pause', () => {
 
                 const img = document.createElement('img');
                 img.className = 'poster-image';
-                img.alt = item.title || `Постер ${index + 1}`;
+                img.alt = item.title || `Плакат ${index + 1}`;
                 img.loading = 'lazy';
                 img.src = item.src;
                 img.onerror = () => {
                     img.remove();
                     const fallback = document.createElement('div');
                     fallback.className = `poster-fallback poster-style-${(index % 3) + 1}`;
-                    fallback.innerHTML = `<span class="poster-stamp">${item.stamp || 'АРХИВ УБЕЖИЩА'}</span><strong>${item.title || `Постер ${index + 1}`}</strong><small>${item.subtitle || ''}</small><i>✦</i>`;
+                    fallback.innerHTML = `<span class="poster-stamp">АРХИВ УБЕЖИЩА</span><strong>${item.title || `Плакат ${index + 1}`}</strong><i>✦</i>`;
                     card.insertBefore(fallback, card.firstChild);
                 };
                 card.appendChild(img);
-
-                const title = document.createElement('span');
-                title.className = 'poster-card-title';
-                title.textContent = item.title || `Постер ${index + 1}`;
-                card.appendChild(title);
                 stage.appendChild(card);
             });
 
-            posterIndex = 0;
+            posterPage = 0;
             requestAnimationFrame(updatePosterCarousel);
         }
 
         function openPosterGallery() {
             if (!isRoomFeatureUnlocked('poster')) return;
-            posterIndex = 0;
+            posterPage = 0;
             renderPoster();
             openModal('modal-posters');
             requestAnimationFrame(updatePosterCarousel);
@@ -4239,7 +4257,8 @@ radioAudio.addEventListener('pause', () => {
 
         function stepPoster(direction) {
             const pageSize = getPosterPageSize();
-            posterIndex += (direction < 0 ? -1 : 1) * pageSize;
+            const pageCount = Math.max(1, Math.ceil(posterItems.length / pageSize));
+            posterPage = Math.min(Math.max(0, posterPage + (direction < 0 ? -1 : 1)), pageCount - 1);
             updatePosterCarousel();
         }
 
@@ -4520,26 +4539,23 @@ radioAudio.addEventListener('pause', () => {
     </script>
 
 <style id="z-a-newyear-visual-refinements">
-/* ПОСТЕРЫ — КАК РАСПЕЧАТКИ В ДЕРЕВЯННЫХ РАМКАХ НА СТЕНЕ */
+/* ПОСТЕРЫ — ТОЛЬКО ОКНО КАРУСЕЛИ И КОРИЧНЕВЫЕ РАМКИ САМИХ ПЛАКАТОВ */
 #modal-posters .poster-viewport {
     height: min(72vh, 540px);
-    padding: 18px 16px;
-    border: 0 !important;
-    border-radius: 5px;
-    background:
-        repeating-linear-gradient(90deg, transparent 0 78px, rgba(20,12,8,.10) 79px 81px),
-        repeating-linear-gradient(0deg, rgba(255,230,200,.025) 0 2px, transparent 2px 9px),
-        linear-gradient(145deg, #594333 0%, #443126 48%, #30231c 100%);
-    box-shadow: inset 0 0 28px rgba(0,0,0,.28), 0 8px 22px rgba(0,0,0,.34);
+    padding: 10px;
+    border: 8px solid #241811;
+    border-radius: 7px;
+    background: #080808;
+    box-shadow: 0 12px 35px rgba(0,0,0,.72), inset 0 0 18px rgba(0,0,0,.55);
 }
 #modal-posters .poster-stage {
     align-items: center;
-    gap: clamp(14px, 2vw, 24px);
+    gap: clamp(14px, 2vw, 22px);
 }
 #modal-posters .poster-card {
     flex: 0 0 clamp(175px, 22vw, 260px);
-    height: min(62vh, 470px);
-    padding: 9px 9px 5px;
+    height: 100%;
+    padding: 0;
     overflow: visible;
     border: 0;
     border-radius: 2px;
@@ -4550,8 +4566,7 @@ radioAudio.addEventListener('pause', () => {
 #modal-posters .poster-fallback {
     display: block;
     width: 100%;
-    height: calc(100% - 27px);
-    min-height: 0;
+    height: 100%;
     box-sizing: border-box;
     object-fit: contain;
     padding: 0;
@@ -4564,26 +4579,22 @@ radioAudio.addEventListener('pause', () => {
 }
 #modal-posters .poster-fallback {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    outline-offset: -14px;
+    justify-content: center;
+    gap: 18px;
+    padding: 9%;
 }
-#modal-posters .poster-card-title {
-    position: static;
-    display: block;
-    width: 100%;
-    height: 25px;
-    padding-top: 5px;
+#modal-posters .poster-fallback strong {
+    max-width: 90%;
     color: #ead4bb;
-    font: 1.05rem 'Caveat', cursive;
+    font: 700 clamp(1.2rem, 3vw, 2rem) 'Cinzel', Georgia, serif;
     text-align: center;
-    text-shadow: 0 2px 4px rgba(0,0,0,.7);
 }
-#modal-posters .poster-prev,
-#modal-posters .poster-next { align-self: center; }
+#modal-posters .poster-card-title { display: none !important; }
 @media (max-width: 700px) {
-    #modal-posters .poster-viewport { height: min(62vh, 430px); padding: 12px 8px; }
-    #modal-posters .poster-card { flex-basis: clamp(150px, 66vw, 215px); height: min(54vh, 360px); }
+    #modal-posters .poster-viewport { height: min(62vh, 430px); padding: 7px; border-width: 5px; }
+    #modal-posters .poster-card { flex-basis: clamp(150px, 68vw, 215px); }
 }
 
 /* ЗАПИСКА С БОКОВОЙ КОЛОНКОЙ */
@@ -4710,16 +4721,6 @@ radioAudio.addEventListener('pause', () => {
     outline: none !important;
 }
 
-/* УБИРАЕМ ТЁМНУЮ ПЛАШКУ ПОД ИТОГОМ РАСКЛАДА ТАРО, ОСТАВЛЯЯ ТОЛЬКО ТЕКСТ */
-#tarotMsg .tm-hint,
-#tarotMsg .tm-summary {
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 4px 8px !important;
-    text-shadow: 0 1px 5px #160907, 0 0 10px #160907 !important;
-}
-
 /* ВИДЕО — В ТЁПЛОЙ ДЕРЕВЯННОЙ ОКАНТОВКЕ В СТИЛЕ ОСТАЛЬНЫХ ОКОН */
 .content-video {
     position: relative;
@@ -4744,6 +4745,148 @@ radioAudio.addEventListener('pause', () => {
     border-radius: 3px;
     background: #090807;
 }
+
+
+/* ГАЛЕРЕЯ ТАРО: убираем только затемняющий слой вокруг сетки карт.
+   Само окно галереи сохраняет собственную тёмную панель. */
+#tarotMsg .tm-gallery-layer {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Возвращаем оформление подложек подсказки и итогового текста расклада. */
+#tarotMsg .tm-hint {
+    border: 1px solid rgba(225,171,122,.38) !important;
+    background: rgba(16,7,6,.84) !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,.45), inset 0 0 15px rgba(232,148,79,.04) !important;
+    padding: 5px 12px !important;
+}
+#tarotMsg .tm-summary {
+    border: 1px solid rgba(225,171,122,.43) !important;
+    background: rgba(16,7,6,.88) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.48), inset 0 0 15px rgba(232,148,79,.05) !important;
+    padding: 6px 12px !important;
+}
+
+/* Все окна записей адвента имеют одинаковые внешние размеры на больших экранах. */
+#modal-gift .modal-content {
+    display: flex;
+    flex-direction: column;
+    width: min(980px, 95vw);
+    max-width: 980px;
+    height: min(720px, 88vh);
+    min-height: min(560px, 88vh);
+    max-height: 88vh;
+    overflow: hidden;
+}
+#modal-gift #gift-title { flex: 0 0 auto; }
+#modal-gift #gift-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+}
+#modal-gift .gift-entry-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+#modal-gift .gift-entry-layout.has-aside {
+    grid-template-columns: minmax(0, 1fr) minmax(185px, 245px);
+}
+#modal-gift .gift-entry-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+#modal-gift .gift-entry-main .content-text {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+}
+#modal-gift .gift-entry-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+#modal-gift .advent-visual-links {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    gap: 12px;
+}
+#modal-gift .advent-visual-link {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    width: 100%;
+}
+#modal-gift .advent-note-photo {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+#modal-gift .advent-note-photo img,
+#modal-gift .advent-note-photo-fallback {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    height: 100%;
+}
+#modal-gift .gift-day-navigation {
+    flex: 0 0 auto;
+    margin-top: 14px;
+}
+@media (max-width: 700px) {
+    #modal-gift .modal-content {
+        width: min(96vw, 700px);
+        height: 88vh;
+        min-height: 0;
+        max-height: 88vh;
+        overflow-y: auto;
+    }
+    #modal-gift #gift-body {
+        display: block;
+        flex: 0 0 auto;
+        min-height: 0;
+    }
+    #modal-gift .gift-entry-layout,
+    #modal-gift .gift-entry-layout.has-aside {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        height: auto;
+        min-height: 0;
+    }
+    #modal-gift .gift-entry-main,
+    #modal-gift .gift-entry-aside { height: auto; }
+    #modal-gift .gift-entry-main .content-text { height: auto; overflow: visible; }
+    #modal-gift .gift-entry-aside {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        align-items: start;
+    }
+    #modal-gift .advent-visual-links { display: contents; }
+    #modal-gift .advent-visual-link { height: 135px; min-height: 135px; }
+    #modal-gift .advent-note-photo { min-height: 180px; }
+    #modal-gift .advent-note-photo img,
+    #modal-gift .advent-note-photo-fallback { max-height: 220px; }
+}
+
 </style>
 
 </body>
