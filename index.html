@@ -1801,13 +1801,11 @@ background: #100c09;
             <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
             <h2>Плакаты старого мира</h2>
             <div class="poster-carousel">
-                <button class="media-arrow media-prev" id="poster-prev" type="button" onclick="stepPoster(-1)" aria-label="Предыдущие постеры">❮</button>
-                <div class="poster-viewport" id="poster-viewport">
+                <div class="poster-viewport" id="poster-viewport" tabindex="0" aria-label="Прокручиваемая лента плакатов">
                     <div class="poster-stage" id="poster-stage"></div>
                 </div>
-                <button class="media-arrow media-next" id="poster-next" type="button" onclick="stepPoster(1)" aria-label="Следующие постеры">❯</button>
             </div>
-            <div class="media-counter" id="poster-counter"></div>
+            <div class="media-counter poster-scroll-hint" id="poster-counter">Прокручивай ленту, чтобы увидеть остальные плакаты</div>
         </div>
     </div>
 
@@ -4209,42 +4207,44 @@ radioAudio.addEventListener('pause', () => {
             { src: 'https://upforme.ru/uploads/001c/a8/16/2/848245.png', title: 'Плакат 24' },
             { src: 'https://upforme.ru/uploads/001c/a8/16/2/172490.png', title: 'Плакат 25' }
         ];
-        let posterPage = 0;
-
-        function getPosterPageSize() {
+        function fitPosterCards() {
             const viewport = document.getElementById('poster-viewport');
             const stage = document.getElementById('poster-stage');
-            const firstCard = stage && stage.querySelector('.poster-card');
-            if (!viewport || !firstCard) return 1;
-            const gap = parseFloat(getComputedStyle(stage).columnGap || getComputedStyle(stage).gap) || 0;
-            const step = firstCard.getBoundingClientRect().width + gap;
-            return Math.max(1, Math.floor((viewport.clientWidth + gap) / step));
-        }
+            if (!viewport || !stage || !viewport.clientWidth || !viewport.clientHeight) return;
 
-        function updatePosterCarousel() {
-            const viewport = document.getElementById('poster-viewport');
-            const stage = document.getElementById('poster-stage');
-            if (!viewport || !stage || !stage.children.length) return;
+            const gap = parseFloat(getComputedStyle(stage).gap) || 16;
+            const viewportStyle = getComputedStyle(viewport);
+            const innerWidth = viewport.clientWidth
+                - (parseFloat(viewportStyle.paddingLeft) || 0)
+                - (parseFloat(viewportStyle.paddingRight) || 0);
+            // Одна карточка занимает не более половины полезной ширины окна.
+            const maxFrameWidth = Math.max(100, (innerWidth - gap) / 2);
+            const maxImageWidth = Math.max(80, maxFrameWidth - 12);
+            const maxImageHeight = Math.max(100, viewport.clientHeight - 24);
 
-            const pageSize = getPosterPageSize();
-            const pageCount = Math.max(1, Math.ceil(posterItems.length / pageSize));
-            posterPage = Math.min(Math.max(0, posterPage), pageCount - 1);
-            const firstIndex = posterPage * pageSize;
-            const firstCard = stage.querySelector('.poster-card');
-            const gap = parseFloat(getComputedStyle(stage).columnGap || getComputedStyle(stage).gap) || 0;
-            const step = firstCard.getBoundingClientRect().width + gap;
-            stage.style.transform = `translateX(${-firstIndex * step}px)`;
-
-            // Карусель бесконечная: стрелки всегда доступны, включая переходы через края.
-            document.getElementById('poster-prev').disabled = false;
-            document.getElementById('poster-next').disabled = false;
-            const lastVisible = Math.min(firstIndex + pageSize, posterItems.length);
-            document.getElementById('poster-counter').textContent =
-                `${firstIndex + 1}–${lastVisible} / ${posterItems.length}`;
+            stage.querySelectorAll('.poster-card').forEach(card => {
+                const img = card.querySelector('.poster-image');
+                if (img && img.naturalWidth && img.naturalHeight) {
+                    const scale = Math.min(
+                        maxImageWidth / img.naturalWidth,
+                        maxImageHeight / img.naturalHeight
+                    );
+                    const imageWidth = Math.max(1, Math.round(img.naturalWidth * scale));
+                    const imageHeight = Math.max(1, Math.round(img.naturalHeight * scale));
+                    img.style.width = `${imageWidth}px`;
+                    img.style.height = `${imageHeight}px`;
+                    card.style.width = `${imageWidth + 12}px`;
+                    card.style.height = `${imageHeight + 12}px`;
+                } else if (card.classList.contains('poster-fallback-card')) {
+                    card.style.width = `${maxFrameWidth}px`;
+                    card.style.height = `${maxImageHeight + 12}px`;
+                }
+            });
         }
 
         function renderPoster() {
             const stage = document.getElementById('poster-stage');
+            const viewport = document.getElementById('poster-viewport');
             stage.innerHTML = '';
 
             posterItems.forEach((item, index) => {
@@ -4254,43 +4254,56 @@ radioAudio.addEventListener('pause', () => {
                 const img = document.createElement('img');
                 img.className = 'poster-image';
                 img.alt = item.title || `Плакат ${index + 1}`;
-                img.loading = 'lazy';
+                img.decoding = 'async';
                 img.src = item.src;
+                img.addEventListener('load', fitPosterCards);
                 img.onerror = () => {
                     img.remove();
+                    card.classList.add('poster-fallback-card');
                     const fallback = document.createElement('div');
                     fallback.className = `poster-fallback poster-style-${(index % 3) + 1}`;
                     fallback.innerHTML = `<span class="poster-stamp">АРХИВ УБЕЖИЩА</span><strong>${item.title || `Плакат ${index + 1}`}</strong><i>✦</i>`;
-                    card.insertBefore(fallback, card.firstChild);
+                    card.appendChild(fallback);
+                    fitPosterCards();
                 };
                 card.appendChild(img);
                 stage.appendChild(card);
             });
 
-            posterPage = 0;
-            requestAnimationFrame(updatePosterCarousel);
+            document.getElementById('poster-counter').textContent = `${posterItems.length} плакатов · прокручивай ленту`;
+            if (viewport) viewport.scrollLeft = 0;
+            requestAnimationFrame(fitPosterCards);
         }
 
         function openPosterGallery() {
             if (!isRoomFeatureUnlocked('poster')) return;
-            posterPage = 0;
             renderPoster();
             openModal('modal-posters');
-            requestAnimationFrame(updatePosterCarousel);
+            requestAnimationFrame(() => {
+                const viewport = document.getElementById('poster-viewport');
+                if (viewport) viewport.scrollLeft = 0;
+                fitPosterCards();
+            });
         }
 
+        // Клавиатурная навигация прокручивает ту же ленту, что и жест/колесо мыши.
         function stepPoster(direction) {
-            const pageSize = getPosterPageSize();
-            const pageCount = Math.max(1, Math.ceil(posterItems.length / pageSize));
-            const delta = direction < 0 ? -1 : 1;
-            posterPage = (posterPage + delta + pageCount) % pageCount;
-            updatePosterCarousel();
+            const viewport = document.getElementById('poster-viewport');
+            if (!viewport) return;
+            viewport.scrollBy({ left: direction * viewport.clientWidth * 0.9, behavior: 'smooth' });
         }
+
+        // Колесо мыши тоже прокручивает горизонтальную ленту плакатов.
+        document.getElementById('poster-viewport').addEventListener('wheel', event => {
+            const viewport = event.currentTarget;
+            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                viewport.scrollLeft += event.deltaY;
+                event.preventDefault();
+            }
+        }, { passive: false });
 
         window.addEventListener('resize', () => {
-            if (document.getElementById('modal-posters').classList.contains('active')) {
-                updatePosterCarousel();
-            }
+            if (document.getElementById('modal-posters').classList.contains('active')) fitPosterCards();
         });
 
         // --- АЛЬБОМ ИЗ 111 АТМОСФЕРНЫХ КАРТОЧЕК: 55 + 56 В ДВА ДНЯ ---
@@ -4539,6 +4552,13 @@ radioAudio.addEventListener('pause', () => {
         // Первичная синхронизация и обновление в полночь без перезагрузки.
         refreshRoomUnlocks();
         refreshAdventCalendar();
+
+        // На телефонах сразу показываем адвент-календарь: общий экран комнаты там не нужен.
+        if (window.matchMedia('(max-width: 700px)').matches) {
+            document.getElementById('modal-advent').classList.add('active');
+            document.body.classList.add('mobile-advent-only');
+        }
+
         setInterval(() => { refreshRoomUnlocks(); refreshAdventCalendar(); }, 60 * 1000);
 
         // Клавиатурные стрелки работают и в каруселях, и в увеличенном фотоархиве.
@@ -5015,6 +5035,245 @@ radioAudio.addEventListener('pause', () => {
         margin: 12px 0 0;
     }
 }
+
+
+/* ФИНАЛЬНАЯ НАСТРОЙКА: ОКНА ЗАПИСЕЙ, ЛЕНТА ПОСТЕРОВ И МОБИЛЬНЫЙ АДВЕНТ */
+
+/* Окна записей одинаковые и достаточно высокие для самой длинной записи.
+   На 28 декабря плеер занимает отдельное место снизу и не сжимает текст до узкой полосы. */
+#modal-gift .modal-content {
+    height: min(700px, 86vh) !important;
+    min-height: min(620px, 86vh) !important;
+    max-height: 86vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+#modal-gift #gift-body {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+#modal-gift .gift-entry-layout {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+#modal-gift .gift-entry-main,
+#modal-gift .gift-entry-aside {
+    min-height: 0 !important;
+}
+#modal-gift .gift-entry-main .content-text {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+#modal-gift .advent-radio-player-wrap {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 12px 0 0 !important;
+}
+
+/* Лента постеров: две полные карточки видны сразу, остальные идут дальше по горизонтали.
+   Рамка обнимает само изображение; её размер рассчитывается по реальным пропорциям картинки. */
+#modal-posters .poster-carousel {
+    display: block !important;
+    width: 100% !important;
+}
+#modal-posters .poster-viewport {
+    display: block !important;
+    width: 100% !important;
+    height: min(66vh, 540px) !important;
+    min-height: 240px !important;
+    box-sizing: border-box !important;
+    padding: 8px 2px 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #805638 #1a120e;
+}
+#modal-posters .poster-stage {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    width: max-content !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+}
+#modal-posters .poster-card {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: max-content;
+    height: max-content;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 5px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(100,70,48,.78) !important;
+    border-radius: 5px !important;
+    background: #1b130f !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.62) !important;
+    scroll-snap-align: start;
+}
+#modal-posters .poster-image {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: auto;
+    height: auto;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 2px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+#modal-posters .poster-fallback-card .poster-fallback {
+    display: flex !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 180px;
+    padding: 9% !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+#modal-posters .poster-scroll-hint {
+    margin-top: 8px !important;
+    color: #a98d75 !important;
+    font: .78rem 'Courier Prime', monospace !important;
+    letter-spacing: .08em;
+}
+#modal-posters #poster-prev,
+#modal-posters #poster-next { display: none !important; }
+
+/* На мобильном экране открывается сразу адвент, фон комнаты и её зоны не показываются. */
+@media (max-width: 700px) {
+    body {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        overflow: hidden !important;
+    }
+    body #room,
+    body .ambient-light,
+    body #radio-indicator,
+    body #dev-toggle,
+    body #zone-map-toggle {
+        display: none !important;
+    }
+    body #modal-advent {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 100 !important;
+        display: flex !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        padding: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        overflow: hidden !important;
+        background: rgba(5,5,5,.9) !important;
+    }
+    body #modal-advent .advent-board-content {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-width: none !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        padding: max(24px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)) !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        overflow-y: auto !important;
+        box-shadow: none !important;
+    }
+    body #modal-advent .advent-board-close { display: none !important; }
+    body #modal-advent .advent-board-heading {
+        flex: 0 0 auto !important;
+        margin: 0 24px 17px !important;
+    }
+    body #modal-advent .advent-grid-eleven {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: 560px !important;
+        margin: 0 auto !important;
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: minmax(58px, 8.5vh) !important;
+        gap: 8px !important;
+    }
+    body #modal-advent .advent-grid-eleven .day-box,
+    body #modal-advent .advent-grid-eleven .day-box:nth-child(10),
+    body #modal-advent .advent-grid-eleven .day-box:nth-child(11) {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: 100% !important;
+        min-height: 58px !important;
+    }
+    body #modal-advent .advent-grid-eleven .day-box:nth-child(11) {
+        grid-column: 1 / -1 !important;
+        width: 50% !important;
+        justify-self: center !important;
+    }
+    body #modal-advent .day-number { font-size: clamp(1.7rem, 7vw, 2.2rem) !important; }
+    body #modal-advent .advent-board-footer {
+        flex: 0 0 auto !important;
+        margin: 16px 0 0 !important;
+    }
+
+    /* В мобильных записках оставляем высокое окно и прокрутку содержимого, включая плеер. */
+    #modal-gift .modal-content {
+        width: min(96vw, 700px) !important;
+        height: 86dvh !important;
+        min-height: 0 !important;
+        max-height: 88dvh !important;
+        overflow-y: auto !important;
+    }
+    #modal-gift #gift-body {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        overflow-y: auto !important;
+    }
+    #modal-gift .gift-entry-layout,
+    #modal-gift .gift-entry-layout.has-aside {
+        flex: 0 0 auto !important;
+        display: grid !important;
+        grid-template-columns: minmax(0,1fr) !important;
+        height: auto !important;
+    }
+    #modal-gift .gift-entry-main,
+    #modal-gift .gift-entry-aside { height: auto !important; }
+    #modal-gift .gift-entry-main .content-text { height: auto !important; overflow: visible !important; }
+
+    /* На телефоне лента тоже показывает две полные карточки и листается пальцем. */
+    #modal-posters .poster-viewport { height: min(58vh, 420px) !important; min-height: 200px !important; }
+}
+
 </style>
 
 </body>
