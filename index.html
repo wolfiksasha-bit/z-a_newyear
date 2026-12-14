@@ -1583,6 +1583,252 @@ background: #100c09;
     }
 }
 
+
+/* ==========================================================
+   ДНЕВНИК ФОТОГРАФА: КОМПОЗИЦИЯ ЗАПИСЕЙ БЕЗ ПУСТОГО ПОЛЯ
+   Окно растёт по содержимому, а длинные записи прокручиваются внутри.
+   ========================================================== */
+#modal-gift .modal-content {
+    width: min(1000px, 94vw) !important;
+    max-width: 1000px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 88vh !important;
+    padding: 28px clamp(20px, 3vw, 36px) 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+#modal-gift #gift-title {
+    flex: 0 0 auto !important;
+    margin: 0 44px 12px 0 !important;
+    text-align: left !important;
+    font-size: clamp(2rem, 3.4vw, 2.8rem) !important;
+    line-height: 1.05 !important;
+}
+#modal-gift #gift-body {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+#modal-gift .gift-diary-kicker,
+#modal-gift .gift-diary-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #b99674;
+    font: .68rem 'Courier Prime', monospace;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+#modal-gift .gift-diary-kicker {
+    padding: 0 2px 10px;
+    border-bottom: 1px solid rgba(187,137,94,.42);
+}
+#modal-gift .gift-diary-footer {
+    flex: 0 0 auto;
+    padding: 10px 2px 0;
+    border-top: 1px solid rgba(187,137,94,.32);
+    color: #92775e;
+    font-size: .62rem;
+}
+#modal-gift .gift-entry-layout,
+#modal-gift .gift-entry-layout.has-aside {
+    display: grid !important;
+    flex: 0 0 auto !important;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 300px) !important;
+    align-items: start !important;
+    gap: clamp(16px, 2vw, 24px) !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+#modal-gift .gift-entry-layout:not(.has-aside) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+#modal-gift .gift-entry-main {
+    display: block !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+#modal-gift .gift-entry-main .content-text {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(56vh, 540px) !important;
+    overflow-y: auto !important;
+    padding: clamp(20px, 2.5vw, 30px) !important;
+    white-space: pre-line !important;
+    line-height: 1.65 !important;
+}
+#modal-gift .gift-entry-aside {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+#modal-gift .advent-visual-links {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+#modal-gift .advent-visual-link {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(210px, 38vh, 360px) !important;
+    min-height: 0 !important;
+}
+/* Фото дня 21 — просто иллюстрация к записи, без дополнительной рамки. */
+#modal-gift .advent-note-photo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+#modal-gift .advent-note-photo img,
+#modal-gift .advent-note-photo-fallback {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 390px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    object-fit: contain !important;
+}
+#modal-gift .advent-note-photo figcaption { display: none !important; }
+#modal-gift .gift-day-navigation {
+    flex: 0 0 auto !important;
+    margin: 14px auto 0 !important;
+}
+#modal-gift .advent-radio-player-wrap {
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 2px 0 0 !important;
+}
+#modal-gift[data-day="28"] .gift-entry-layout:not(.has-aside) .content-text {
+    max-height: min(36vh, 340px) !important;
+}
+@media (max-width: 700px) {
+    #modal-gift .modal-content {
+        width: min(96vw, 700px) !important;
+        max-height: 90dvh !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 28px 16px 16px !important;
+        overflow-y: auto !important;
+    }
+    #modal-gift #gift-title {
+        margin-bottom: 10px !important;
+        font-size: clamp(1.8rem, 7vw, 2.25rem) !important;
+    }
+    #modal-gift .gift-diary-kicker,
+    #modal-gift .gift-diary-footer {
+        font-size: .55rem;
+        letter-spacing: .08em;
+    }
+    #modal-gift .gift-entry-layout,
+    #modal-gift .gift-entry-layout.has-aside {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+    #modal-gift .gift-entry-main .content-text {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 18px !important;
+        font-size: 1.1rem !important;
+    }
+    #modal-gift .gift-entry-aside {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)) !important;
+        align-items: start !important;
+    }
+    #modal-gift .advent-visual-link { height: 190px !important; }
+    #modal-gift .advent-note-photo img { max-height: 260px !important; }
+    #modal-gift[data-day="28"] .gift-entry-layout:not(.has-aside) .content-text {
+        max-height: none !important;
+    }
+    #modal-gift .advent-radio-player-wrap { margin-top: 12px !important; }
+}
+
+/* Плакаты: боковые стрелки управляют той же горизонтальной лентой. */
+#modal-posters .poster-carousel {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+#modal-posters .poster-viewport {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+}
+#modal-posters #poster-prev,
+#modal-posters #poster-next {
+    display: inline-flex !important;
+    flex: 0 0 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 58px !important;
+    border: 1px solid rgba(154,118,82,.72) !important;
+    border-radius: 5px !important;
+    color: #e8d4bd !important;
+    background: linear-gradient(145deg, rgba(55,39,28,.96), rgba(20,15,12,.98)) !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,.45) !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: .2s ease !important;
+}
+#modal-posters #poster-prev:hover,
+#modal-posters #poster-next:hover {
+    color: #fff0dc !important;
+    border-color: #d3a477 !important;
+    background: linear-gradient(145deg, #67472f, #302016) !important;
+    transform: translateY(-2px);
+}
+@media (max-width: 700px) {
+    #modal-posters .poster-carousel { gap: 6px !important; }
+    #modal-posters #poster-prev,
+    #modal-posters #poster-next {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        height: 48px !important;
+        font-size: 24px !important;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -1801,9 +2047,11 @@ background: #100c09;
             <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
             <h2>Плакаты старого мира</h2>
             <div class="poster-carousel">
+                <button class="media-arrow poster-nav-arrow" id="poster-prev" type="button" onclick="stepPoster(-1)" aria-label="Прокрутить плакаты влево">‹</button>
                 <div class="poster-viewport" id="poster-viewport" tabindex="0" aria-label="Прокручиваемая лента плакатов">
                     <div class="poster-stage" id="poster-stage"></div>
                 </div>
+                <button class="media-arrow poster-nav-arrow" id="poster-next" type="button" onclick="stepPoster(1)" aria-label="Прокрутить плакаты вправо">›</button>
             </div>
             <div class="media-counter poster-scroll-hint" id="poster-counter">Прокручивай ленту, чтобы увидеть остальные плакаты</div>
         </div>
@@ -3632,9 +3880,22 @@ background: #100c09;
                 tile.classList.add('opened');
             }
 
-            document.getElementById('gift-title').textContent = `День ${day}: ${data.title}`;
+            document.getElementById('gift-title').textContent = data.title;
+            const giftModal = document.getElementById('modal-gift');
+            giftModal.dataset.day = String(day);
+
             const body = document.getElementById('gift-body');
             body.innerHTML = '';
+
+            // Верхняя строка дневника: номер записи и дата вместо пустого пространства.
+            const kicker = document.createElement('div');
+            kicker.className = 'gift-diary-kicker';
+            const kickerLabel = document.createElement('span');
+            kickerLabel.textContent = 'ЛИЧНЫЙ ДНЕВНИК ФОТОГРАФА';
+            const kickerDate = document.createElement('span');
+            kickerDate.textContent = `ЗАПИСЬ № ${String(day - 20).padStart(2, '0')} · ${day} ДЕКАБРЯ`;
+            kicker.append(kickerLabel, kickerDate);
+            body.appendChild(kicker);
 
             const layout = document.createElement('div');
             layout.className = 'gift-entry-layout';
@@ -3745,6 +4006,15 @@ background: #100c09;
 
             // В день 28 радио-плеер располагается отдельной полноширинной полосой внизу записи.
             if (day === 28) mountRadioPlayer(body);
+
+            const footer = document.createElement('div');
+            footer.className = 'gift-diary-footer';
+            const footerArchive = document.createElement('span');
+            footerArchive.textContent = 'АРХИВ ЗИМНЕГО УБЕЖИЩА';
+            const footerFrame = document.createElement('span');
+            footerFrame.textContent = `КАДР ${String(day - 20).padStart(2, '0')} / 11`;
+            footer.append(footerArchive, footerFrame);
+            body.appendChild(footer);
 
             updateGiftDayNavigation();
             openModal('modal-gift');
