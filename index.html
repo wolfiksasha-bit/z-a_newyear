@@ -1829,6 +1829,207 @@ background: #100c09;
     }
 }
 
+
+
+/* ==========================================================
+   ФИНАЛЬНОЕ СМЯГЧЕНИЕ ОФОРМЛЕНИЯ ЗАПИСОК
+   Палитра и фактуры взяты из блока «Лица нашего убежища».
+   ========================================================== */
+#modal-gift .modal-content {
+    border: 1px solid rgba(94,66,46,.86) !important;
+    border-radius: 6px !important;
+    background: linear-gradient(145deg,#241c16 0%,#171310 58%,#120f0d 100%) !important;
+    box-shadow: 0 18px 55px rgba(0,0,0,.88), inset 0 0 28px rgba(105,72,48,.08) !important;
+}
+#modal-gift #gift-title {
+    color: #d2af8a !important;
+    font-family: 'Caveat', cursive !important;
+    font-weight: 700 !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,.55) !important;
+}
+#modal-gift .gift-diary-kicker {
+    color: #a98767 !important;
+    border-bottom-color: rgba(91,64,45,.55) !important;
+    font-size: .62rem !important;
+    letter-spacing: .16em !important;
+}
+#modal-gift .gift-entry-layout,
+#modal-gift .gift-entry-layout.has-aside {
+    align-items: stretch !important;
+    gap: clamp(14px,1.8vw,22px) !important;
+}
+#modal-gift .gift-entry-main .content-text {
+    box-sizing: border-box !important;
+    border: 1px solid rgba(91,64,45,.78) !important;
+    border-radius: 5px !important;
+    color: #e0d2c2 !important;
+    background: radial-gradient(ellipse at 50% 0%,rgba(101,69,44,.14),transparent 60%),rgba(14,11,9,.78) !important;
+    box-shadow: inset 0 0 22px rgba(0,0,0,.45) !important;
+    font-family: 'EB Garamond', Georgia, serif !important;
+    font-size: clamp(1.05rem,1.35vw,1.2rem) !important;
+    line-height: 1.48 !important;
+    text-shadow: none !important;
+}
+#modal-gift .gift-entry-aside {
+    align-self: stretch !important;
+}
+#modal-gift .advent-visual-links {
+    gap: 10px !important;
+}
+#modal-gift .advent-visual-link {
+    border: 1px solid rgba(103,75,53,.9) !important;
+    border-radius: 4px !important;
+    background: #211811 !important;
+    box-shadow: 0 5px 14px rgba(0,0,0,.58) !important;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease !important;
+}
+#modal-gift .advent-visual-link:hover {
+    border-color: #95704f !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,.7) !important;
+}
+#modal-gift .advent-visual-link::after {
+    background: linear-gradient(0deg,rgba(10,8,7,.88),rgba(10,8,7,.04) 76%) !important;
+}
+#modal-gift .advent-visual-link-label {
+    color: #eee0cf !important;
+    font-size: 1.15rem !important;
+}
+#modal-gift .gift-diary-footer {
+    color: #806d5d !important;
+    border-top-color: rgba(91,64,45,.42) !important;
+}
+#modal-gift .gift-day-arrow {
+    border-color: rgba(91,64,45,.82) !important;
+    border-radius: 4px !important;
+    color: #d9c4ad !important;
+    background: rgba(26,19,14,.9) !important;
+}
+#modal-gift .gift-day-arrow:hover {
+    color: #fff0df !important;
+    border-color: #8a6547 !important;
+    background: rgba(73,48,33,.88) !important;
+}
+
+/* ==========================================================
+   СТРЕЛКИ ПОСТЕРОВ: РАНЕЕ ИХ СКРЫВАЛ ПОСЛЕДНИЙ CSS-БЛОК.
+   Теперь они стоят по бокам видимой ленты и прокручивают её.
+   ========================================================== */
+#modal-posters .poster-carousel {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+#modal-posters .poster-viewport {
+    display: block !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+#modal-posters #poster-prev,
+#modal-posters #poster-next {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 5 !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 58px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(103,75,53,.9) !important;
+    border-radius: 4px !important;
+    color: #e0d2c2 !important;
+    background: linear-gradient(145deg,#30251d,#17120f) !important;
+    box-shadow: 0 5px 14px rgba(0,0,0,.58) !important;
+    font: 30px/1 'Courier Prime',monospace !important;
+    cursor: pointer !important;
+}
+#modal-posters #poster-prev:hover,
+#modal-posters #poster-next:hover {
+    color: #fff0df !important;
+    border-color: #95704f !important;
+    background: linear-gradient(145deg,#493425,#211811) !important;
+    transform: translateY(-2px) !important;
+}
+#modal-posters #poster-prev:focus-visible,
+#modal-posters #poster-next:focus-visible {
+    outline: 2px solid #b99674 !important;
+    outline-offset: 3px !important;
+}
+
+/* ==========================================================
+   РОВНЫЕ БОКОВЫЕ ОТСТУПЫ В ГАЛЕРЕЕ «ЛИЦА НАШЕГО УБЕЖИЩА».
+   Сетка центрируется внутри модального окна и имеет симметричные поля.
+   ========================================================== */
+#modal-character-photos .character-photo-modal-content {
+    box-sizing: border-box !important;
+    padding-left: clamp(20px,2.6vw,32px) !important;
+    padding-right: clamp(20px,2.6vw,32px) !important;
+}
+#modal-character-photos .character-photo-layout {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1040px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#modal-character-photos .character-photo-grid {
+    box-sizing: border-box !important;
+    display: grid !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 2px 0 4px !important;
+    grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+    column-gap: clamp(10px,1.2vw,14px) !important;
+    row-gap: 12px !important;
+}
+#modal-character-photos .character-detail-view {
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+@media (max-width: 760px) {
+    #modal-posters .poster-carousel { gap: 6px !important; }
+    #modal-posters #poster-prev,
+    #modal-posters #poster-next {
+        flex-basis: 32px !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 48px !important;
+        font-size: 24px !important;
+    }
+    #modal-character-photos .character-photo-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+        column-gap: 9px !important;
+        row-gap: 9px !important;
+    }
+}
+@media (max-width: 520px) {
+    #modal-posters .poster-carousel { gap: 5px !important; }
+    #modal-posters #poster-prev,
+    #modal-posters #poster-next {
+        flex-basis: 28px !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        height: 44px !important;
+        font-size: 21px !important;
+    }
+    #modal-character-photos .character-photo-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        column-gap: 9px !important;
+        row-gap: 9px !important;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -4560,7 +4761,9 @@ radioAudio.addEventListener('pause', () => {
         function stepPoster(direction) {
             const viewport = document.getElementById('poster-viewport');
             if (!viewport) return;
-            viewport.scrollBy({ left: direction * viewport.clientWidth * 0.9, behavior: 'smooth' });
+            // Сдвигаем ленту примерно на одну видимую пару плакатов.
+            const distance = Math.max(260, Math.round(viewport.clientWidth * 0.82));
+            viewport.scrollBy({ left: direction * distance, behavior: 'smooth' });
         }
 
         // Колесо мыши тоже прокручивает горизонтальную ленту плакатов.
