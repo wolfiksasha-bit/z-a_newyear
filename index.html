@@ -1318,6 +1318,116 @@ background: #100c09;
 }
             .poster-carousel .media-arrow { width:34px;height:48px;font-size:17px; }
         }
+
+
+/* КАРТОЧКИ-ССЫЛКИ В АДВЕНТЕ */
+
+.advent-visual-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.advent-visual-link {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: 145px;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid rgba(112,82,57,.8);
+    border-radius: 6px;
+    color: #f0dfcb;
+    background: linear-gradient(145deg,#302319,#120e0b);
+    box-shadow: 0 6px 17px rgba(0,0,0,.65);
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.advent-visual-link:hover {
+    transform: translateY(-4px);
+    border-color: #b18a64;
+    box-shadow: 0 10px 24px rgba(0,0,0,.75);
+}
+
+.advent-visual-link img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s;
+}
+
+.advent-visual-link:hover img {
+    transform: scale(1.06);
+}
+
+.advent-visual-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(10,7,5,.94),
+        rgba(10,7,5,.08) 75%
+    );
+}
+
+.advent-visual-link-label {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    bottom: 11px;
+    color: #f0dfcb;
+    font: 1.25rem 'Caveat', cursive;
+    text-shadow: 0 2px 6px #000;
+}
+
+.advent-visual-link-icon {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-55%);
+    color: #e4c29f;
+    font-size: 3rem;
+    text-shadow: 0 3px 12px #000;
+}
+
+.advent-visual-link--icon {
+    background:
+        radial-gradient(ellipse at 50% 35%,rgba(173,117,72,.25),transparent 65%),
+        linear-gradient(145deg,#302319,#120e0b);
+}
+
+.advent-radio-player-wrap {
+    margin: 18px auto 2px;
+    padding: 13px;
+    max-width: 540px;
+    border: 1px solid rgba(112,82,57,.65);
+    border-radius: 6px;
+    background: rgba(10,8,6,.68);
+}
+
+.advent-radio-player-wrap p {
+    margin-bottom: 9px;
+    color: #d7bd9e;
+    font: 1.2rem 'Caveat', cursive;
+}
+
+.advent-radio-player {
+    display: block;
+    width: 100%;
+}
+
+
+        
 </style>
 </head>
 <body>
@@ -2533,23 +2643,34 @@ background: #100c09;
     }
   };
 
-  const summaries = {
+ const summaries = {
     positive: [
-      'Пусть новый год принесёт больше поводов улыбаться, людей, рядом с которыми спокойно, и моментов, которые захочется сохранить.',
-      'Впереди время, когда маленькие шаги могут привести к большим переменам. Не обесценивай собственные победы и не отказывайся от хорошего.',
-      'Пусть удача чаще оказывается на твоей стороне, а всё доброе, что ты отдаёшь миру, однажды возвращается к тебе.'
+        'Пусть новый год принесёт больше поводов улыбаться, людей, рядом с которыми спокойно, и моментов, которые захочется сохранить.',
+        'Не обесценивай маленькие победы. Именно из них постепенно складывается что-то большое.',
+        'Пусть удача чаще оказывается на твоей стороне, а добро, которое ты отдаёшь миру, возвращается.',
+        'Впереди могут открыться двери, о существовании которых ты даже не подозревал. Не бойся сделать шаг.',
+        'Желаю тебе смелости мечтать, сил действовать и людей, с которыми можно разделить хорошее.',
+        'Пусть в новом году будет больше света в окнах, хороших новостей и неожиданно счастливых поворотов.'
     ],
+
     neutral: [
-      'Не обязательно знать весь путь заранее. Достаточно замечать открывающиеся двери, беречь силы и не забывать о том, что действительно важно.',
-      'Пусть в новом году будет достаточно терпения для сложного, смелости для нового и мудрости, чтобы отличить одно от другого.',
-      'Не торопи события. Иногда самое важное происходит тихо — пока ты просто живёшь, пробуешь и выбираешь.'
+        'Не обязательно знать весь путь заранее. Достаточно замечать открывающиеся двери и беречь то, что действительно важно.',
+        'Пусть в новом году будет достаточно терпения для сложного, смелости для нового и мудрости для важных решений.',
+        'Не торопи события. Иногда самое важное происходит тихо — пока ты просто живёшь и выбираешь.',
+        'Прислушивайся к себе, не бойся менять планы и оставляй место для случайностей.',
+        'Пусть рядом будут люди, которые помогут увидеть ситуацию яснее, когда собственных сил не хватает.',
+        'Не забывай останавливаться и оглядываться. Возможно, самое ценное уже находится рядом.'
     ],
+
     challenging: [
-      'Даже если путь окажется не самым простым, пусть рядом найдутся поддержка и силы не потерять себя. Перемены не всегда приходят, чтобы что-то отнять.',
-      'Оставь в прошлом то, что больше не помогает тебе расти. Не бойся начинать заново — в этом тоже есть своя сила.',
-      'Пусть трудности не заставят забыть о хорошем. Береги себя, не требуй от себя невозможного и помни: любой долгий путь состоит из небольших шагов.'
+        'Даже если путь окажется непростым, пусть рядом найдутся поддержка и силы не потерять себя.',
+        'Оставь в прошлом то, что больше не помогает тебе расти. Начинать заново — тоже сила.',
+        'Пусть трудности не заставят забыть о хорошем. Береги себя и не требуй от себя невозможного.',
+        'Не каждая потеря означает поражение. Иногда освобождается место для чего-то, чему давно пора появиться.',
+        'Не принимай каждую закрытую дверь за конец пути. Возможно, рядом уже есть другой выход.',
+        'Желаю тебе выдержки пережить сложные дни, упрямства не сдаваться и тепла, которое поможет восстановиться.'
     ]
-  };
+};
 
   const sparksBox = wrap.querySelector('#tmSparks');
   const deck = wrap.querySelector('#tmDeck');
@@ -3029,19 +3150,19 @@ background: #100c09;
 
         // Одиннадцать дней: 21–31 декабря. Даты в календаре открывают те же зоны, что и на общем виде комнаты.
         const roomUnlocks = {
-            advent: { day: 21, name: 'Адвент-календарь' },
-            wallPhotos: { day: 21, name: 'Фотографии персонажей на стене' },
-            window: { day: 22, name: 'Окно и зимние виды' },
-            tree: { day: 22, name: 'Новогодняя ёлка' },
-            photos: { day: 23, name: 'Фотоаппарат и фотоархив' },
-            radio: { day: 24, name: 'Радио' },
-            poster: { day: 25, name: 'Коллекция постеров' },
-            album: { day: 26, name: 'Коллекционный альбом' },
-            tv: { day: 28, name: 'Старая видеокассета' },
-            tarot: { day: 29, name: 'Подарки и колода Таро' },
-            avatar: { day: 30, name: 'Подарочная карточка' },
-            star: { day: 31, name: 'Звезда на верхушке' }
-        };
+    advent:    { day: 21, name: 'Адвент-календарь' },
+    tree:      { day: 21, name: 'Новогодняя ёлка и гирлянда' },
+    star:      { day: 21, name: 'Звезда на ёлке' },
+    avatar:    { day: 22, name: 'Подарочная аватарка' },
+    window:    { day: 23, name: 'Окно и зимние виды' },
+    album:     { day: 24, name: 'Коллекционный альбом' },
+    poster:    { day: 25, name: 'Коллекция постеров' },
+    tarot:     { day: 26, name: 'Подарки и колода Таро' },
+    radio:     { day: 28, name: 'Новогоднее радио' },
+    photos:    { day: 29, name: 'Фотоаппарат и фотоархив' },
+    tv:        { day: 30, name: 'Старая видеокассета' },
+    wallPhotos:{ day: 31, name: 'Поздравления от персонажей' }
+};
 
         function isUnlocked(day, now = new Date()) {
             return devMode || now >= new Date(YEAR, MONTH, day, 0, 0, 0, 0);
@@ -3089,18 +3210,148 @@ background: #100c09;
 
         // Записи фотографа: каждая дата открывает запись и ведёт к соответствующему предмету комнаты.
         const adventData = {
-            21: { title: 'Лица нашего убежища', type: 'text', content: '21 декабря. Разобрал старые снимки и развесил несколько на стене. Странно: смотришь на знакомые лица — и в комнате будто становится люднее. Оставил рядом короткие поздравления. Пусть каждый знает, что о нём помнят.', zones: ['wallPhotos'] },
-            22: { title: 'Первый снег', type: 'text', content: '22 декабря. За окном опять снег. Сначала хотел записать только погоду, но в итоге завис у стекла на полчаса. А ёлка сегодня наконец выглядит так, будто мы действительно встречаем Новый год.', zones: ['window', 'tree'] },
-            23: { title: 'Старые фотографии', type: 'text', content: '23 декабря. Нашёл фотоаппарат и разобрал архив. Некоторые снимки пережили слишком многое. Хорошо, что нашлось место, где их можно хранить.', zones: ['photos'] },
-            24: { title: 'Радиоволна', type: 'text', content: '24 декабря. Поймали знакомую мелодию. Оставлю радио включённым — сегодня пусть в доме будет музыка, а не только треск старых досок.', zones: ['radio'] },
-            25: { title: 'Плакаты старого мира', type: 'text', content: '25 декабря. Перебирал то, что осталось от прежней жизни. Среди бумаг нашлись плакаты. Даже выцветшие обещания иногда напоминают, ради чего стоит держаться.', zones: ['poster'] },
-            26: { title: 'Первый том альбома', type: 'text', content: '26 декабря. Начал собирать найденные карточки в один альбом. Первая часть готова: пятьдесят пять небольших воспоминаний. Второй том появится завтра.', zones: ['albumPart1'] },
-            27: { title: 'Второй том альбома', type: 'text', content: '27 декабря. Вторая часть коллекции теперь доступна. Ещё пятьдесят шесть карточек — всего в альбоме сто одиннадцать. Не думал, что у нас накопится столько поводов что-то сохранить.', zones: ['albumPart2'] },
-            28: { title: 'Старая кассета', type: 'text', content: '28 декабря. Телевизор снова подаёт признаки жизни. Кажется, кто-то оставил для нас запись. Надеюсь, это не очередная инструкция по эвакуации.', zones: ['tv'] },
-            29: { title: 'Подарки под ёлкой', type: 'text', content: '29 декабря. В одном из подарков обнаружилась полная колода Таро. Семьдесят восемь карт на месте. Не уверен, что хочу знать, что они предскажут, но любопытство сильнее.', zones: ['tarot'] },
-            30: { title: 'Маленький сюрприз', type: 'text', content: '30 декабря. На столе лежала отдельная карточка. Похоже, её оставили специально для тебя. Забирай — такие вещи не стоит прятать обратно в ящик.', zones: ['avatar'] },
-            31: { title: 'С Новым годом!', type: 'text', content: '<h3 style="color:var(--accent);">Мы здесь. Мы выжили. Мы вместе.</h3><br>31 декабря. Последняя запись в этом году. Зажги звезду на ёлке и загадай желание. Пусть впереди будет больше света, тёплых окон и людей, с которыми хочется делить этот мир.<br><br><b>С Новым годом!</b>', zones: ['star'] }
-        };
+    21: {
+        title: 'Снова дома',
+        type: 'text',
+        content: '21 декабря. Ну вот, я снова оказался здесь — в том самом загородном доме, где когда-то уже встречал праздник. Та же зима за окнами, знакомый свет в комнатах, запах хвои и ощущение, что вечер обещает затянуться.\n\nКомпания в этот раз немного другая. Кто-то приехал впервые, кого-то сегодня не хватает, а кого-то я особенно рад видеть снова. Старичков я, конечно, помню. Некоторые лица не теряются из памяти, даже если старые фотографии успели пожелтеть.\n\nВ этот раз я не собираюсь весь вечер стоять в стороне с камерой. Кажется, меня снова считают одним из своих. И, признаться, это чертовски приятно.'
+    },
+
+    22: {
+        title: 'Найденная карточка',
+        type: 'text',
+        content: '22 декабря. Разбирал вещи, которые успели натаскать в дом, и обнаружил небольшую карточку. Похоже, кто-то оставил её здесь специально. Не всякая находка должна отправляться в общий ящик с хламом. Эту, пожалуй, стоит забрать себе.',
+        links: [
+            {
+                label: 'Забрать подарок',
+                image: 'https://wolfiksasha-bit.github.io/z-a_newyear/gift_avatar.gif',
+                zone: 'avatar'
+            }
+        ]
+    },
+
+    23: {
+        title: 'За окном',
+        type: 'text',
+        content: '23 декабря. Решил на минуту отложить камеру и выглянуть наружу. За окном оказалось куда интереснее, чем я ожидал. Пока остальные заняты приготовлениями, зима продолжает устраивать собственное представление.',
+        links: [
+            {
+                label: 'Выглянуть за окно',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/170072.png',
+                zone: 'window'
+            }
+        ]
+    },
+
+    24: {
+        title: 'Первый том находок',
+        type: 'text',
+        content: '24 декабря. За время своих вылазок я насобирал немало карточек. Разные места острова, чужие дома, заброшенные улицы, случайные находки. Не хотелось, чтобы всё это продолжало пылиться по отдельным папкам. Начну делиться постепенно. Вот первая часть.',
+        links: [
+            {
+                label: 'Открыть первый том',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/464577.png',
+                zone: 'albumPart1'
+            }
+        ]
+    },
+
+    25: {
+        title: 'Бумаги старого мира',
+        type: 'text',
+        content: '25 декабря. Среди найденных вещей обнаружились два плаката. Удивительно, как долго могут жить обычные бумажные обещания. Когда-то их печатали для улиц и витрин, а теперь они стали ещё одним напоминанием о мире, который мы потеряли.',
+        links: [
+            {
+                label: 'Посмотреть плакаты',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/306905.png',
+                zone: 'poster'
+            }
+        ]
+    },
+
+    26: {
+        title: 'Карты судьбы',
+        type: 'text',
+        content: '26 декабря. В одном из подарков обнаружилась колода Таро. Полная, семьдесят восемь карт. Не знаю, кто решил, что нам сейчас особенно необходимы предсказания, но любопытство победило здравый смысл. Может, карты хотя бы подскажут, чего ждать от следующего года.',
+        links: [
+            {
+                label: 'Заглянуть в колоду',
+                image: '/z-a_newyear/tarot_table.png',
+                zone: 'tarot'
+            }
+        ]
+    },
+
+    27: {
+        title: 'Ещё немного воспоминаний',
+        type: 'text',
+        content: '27 декабря. Не думали же вы, что на этом моя коллекция закончилась? Вчера показал первую часть, а сегодня пора достать остальные карточки. Некоторые снимки я искал довольно долго. Надеюсь, среди них найдётся что-то, что захочется сохранить и вам.',
+        links: [
+            {
+                label: 'Открыть второй том',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/380513.png',
+                zone: 'albumPart2'
+            }
+        ]
+    },
+
+    28: {
+        title: 'Музыка для этого вечера',
+        type: 'text',
+        content: '28 декабря. Сегодня в доме должно звучать радио. Не новости, не предупреждения и не очередные сообщения о том, что дороги больше нет. Просто музыка. Желательно такая, под которую можно поднять кружку, улыбнуться и хотя бы ненадолго почувствовать себя дома.',
+        links: [
+            {
+                label: 'Включить радио в комнате',
+                icon: '♫',
+                zone: 'radio'
+            }
+        ]
+    },
+
+    29: {
+        title: 'Фотоархив одного вечера',
+        type: 'text',
+        content: '29 декабря. А теперь самое интересное. Я наконец-то разобрал фотографии, сделанные здесь, за этот вечер. Домашние кадры, случайные моменты, лица, которые обычно оказываются по ту сторону объектива. Часть снимков получилась смазанной, часть — совершенно неожиданной. Но, кажется, именно такие и стоит хранить.',
+        links: [
+            {
+                label: 'Открыть фотоархив',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/440352.jpg',
+                zone: 'photos'
+            }
+        ]
+    },
+
+    30: {
+        title: 'Последняя кассета',
+        type: 'text',
+        content: '30 декабря. Нашёл ещё одну кассету. Не знаю, кто оставил её рядом с телевизором и что там записано. Но раз уж техника всё ещё работает, грех не посмотреть. Устраивайтесь поудобнее.',
+        links: [
+            {
+                label: 'Посмотреть запись',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/723091.png',
+                zone: 'tv'
+            }
+        ]
+    },
+
+    31: {
+        title: 'До встречи в новом году',
+        type: 'text',
+        content: '31 декабря. Вот и подошёл к концу ещё один год. Я собирался сделать несколько снимков на память, а в итоге снова оказался среди людей, которых уже могу назвать своими.\n\nСпасибо, что впустили меня в этот вечер. За разговоры, за смех, за шум на кухне и за возможность снова быть не просто человеком с камерой, а частью этой компании.\n\nЯ оставлю здесь ещё два подарка. Первый — от тех, кто сегодня разделяет с нами этот вечер. Второй — всё, что удалось собрать и сохранить за время нашего маленького путешествия.\n\nС Новым годом. Берегите себя. И до следующей встречи.',
+        links: [
+            {
+                label: 'Поздравления от всех',
+                image: 'https://upforme.ru/uploads/001c/a8/16/2/956045.png',
+                zone: 'wallPhotos'
+            },
+            {
+                label: 'Скачать весь архив',
+                image: '/z-a_newyear/winter_room_new.png',
+                icon: '↓',
+                href: 'https://github.com/wolfiksasha-bit/z-a_newyear/archive/refs/heads/main.zip'
+            }
+        ]
+    }
+};
 
         const adventGrid = document.getElementById('advent-grid');
         for (let day = 21; day <= 31; day++) {
@@ -3137,9 +3388,9 @@ background: #100c09;
                 if (viewer) { viewer.classList.remove('open', 'modal-view'); viewer.setAttribute('aria-hidden', 'true'); }
                 document.documentElement.style.overflow = '';
             }
-            if (id === 'modal-gift' || id === 'modal-advent') {
-                document.querySelectorAll('#modal-gift audio').forEach(audio => audio.pause());
-            }
+            if (id === 'modal-gift') {
+    restoreRadioPlayer();
+}
         }
         window.addEventListener('click', event => {
             if (event.target.classList && event.target.classList.contains('modal')) closeModal(event.target.id);
@@ -3152,71 +3403,161 @@ background: #100c09;
             window.setTimeout(() => box.classList.remove('shake'), 420);
         }
         function openGift(day, box) {
-            const data = adventData[day];
-            if (!data || !isUnlocked(day)) return;
-            const tile = document.querySelector(`#advent-grid .day-box[data-day="${day}"]`);
-            if (tile) { tile.classList.remove('unlocked', 'locked'); tile.classList.add('opened'); }
-            document.getElementById('gift-title').textContent = `День ${day}: ${data.title}`;
-            const body = document.getElementById('gift-body');
-            body.innerHTML = '';
-            const content = document.createElement('div');
-            content.className = 'content-text';
-            content.innerHTML = data.content;
-            body.appendChild(content);
+    const data = adventData[day];
+    if (!data || !isUnlocked(day)) return;
 
-            if (Array.isArray(data.zones) && data.zones.length) {
-                const actions = document.createElement('div');
-                actions.className = 'advent-zone-actions';
-                data.zones.forEach(zoneKey => {
-                    const action = document.createElement('button');
-                    action.type = 'button';
-                    action.className = 'advent-zone-link';
-                    action.textContent = adventZoneLabels[zoneKey] || 'Открыть находку';
-                    action.addEventListener('click', () => openAdventZone(zoneKey));
-                    actions.appendChild(action);
+    const tile = document.querySelector(
+        `#advent-grid .day-box[data-day="${day}"]`
+    );
+
+    if (tile) {
+        tile.classList.remove('unlocked', 'locked');
+        tile.classList.add('opened');
+    }
+
+    document.getElementById('gift-title').textContent =
+        `День ${day}: ${data.title}`;
+
+    const body = document.getElementById('gift-body');
+    body.innerHTML = '';
+
+    const content = document.createElement('div');
+    content.className = 'content-text';
+    content.textContent = data.content;
+    body.appendChild(content);
+
+    // Красивые карточки-ссылки
+    if (Array.isArray(data.links) && data.links.length) {
+        const links = document.createElement('div');
+        links.className = 'advent-visual-links';
+
+        data.links.forEach(item => {
+            const link = item.href
+                ? document.createElement('a')
+                : document.createElement('button');
+
+            link.className = 'advent-visual-link';
+            link.setAttribute('aria-label', item.label);
+
+            if (item.href) {
+                link.href = item.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            } else {
+                link.type = 'button';
+                link.addEventListener('click', () => {
+                    openAdventZone(item.zone);
                 });
-                body.appendChild(actions);
             }
-            openModal('modal-gift');
-        }
+
+            if (item.image) {
+                const image = document.createElement('img');
+                image.src = item.image;
+                image.alt = item.label;
+                image.loading = 'lazy';
+                link.appendChild(image);
+            } else {
+                link.classList.add('advent-visual-link--icon');
+            }
+
+            if (item.icon) {
+                const icon = document.createElement('span');
+                icon.className = 'advent-visual-link-icon';
+                icon.textContent = item.icon;
+                link.appendChild(icon);
+            }
+
+            const label = document.createElement('span');
+            label.className = 'advent-visual-link-label';
+            label.textContent = item.label;
+            link.appendChild(label);
+
+            links.appendChild(link);
+        });
+
+        body.appendChild(links);
+    }
+
+    // В день радио показываем плеер с той же дорожкой,
+    // которая используется радиоприёмником в комнате.
+    if (day === 28) {
+        mountRadioPlayer(body);
+    }
+
+    openModal('modal-gift');
+
+    if (day === 28) {
+        radioAudio.play().catch(() => {
+            showRoomToast('Нажми Play в плеере, чтобы включить музыку.');
+        });
+    }
+}
 
         // Кнопки в записях фотографа ведут к тем же объектам, что и прозрачные зоны на общей картинке.
-        const adventZoneLabels = {
-            wallPhotos: 'Рассмотреть фотографии на стене',
-            window: 'Посмотреть виды за окном',
-            tree: 'Зажечь гирлянду на ёлке',
-            photos: 'Открыть фотоархив',
-            radio: 'Включить радио',
-            poster: 'Посмотреть постеры',
-            albumPart1: 'Открыть первый том альбома',
-            albumPart2: 'Открыть второй том альбома',
-            tv: 'Посмотреть старую кассету',
-            tarot: 'Открыть колоду Таро',
-            avatar: 'Забрать подарочную аватарку',
-            star: 'Зажечь звезду на ёлке'
-        };
+       const adventZoneLabels = {
+    avatar: 'Забрать аватарку',
+    window: 'Выглянуть за окно',
+    albumPart1: 'Открыть первый том',
+    poster: 'Посмотреть постеры',
+    tarot: 'Открыть Таро',
+    albumPart2: 'Открыть второй том',
+    radio: 'Включить радио',
+    photos: 'Открыть фотоархив',
+    tv: 'Посмотреть кассету',
+    wallPhotos: 'Прочитать поздравления'
+};
 
-        function openAdventZone(zoneKey) {
-            closeModal('modal-gift');
-            switch (zoneKey) {
-                case 'wallPhotos': openCharacterPhotos(); break;
-                case 'window': openWindowGallery(); break;
-                case 'tree':
-                    if (!document.getElementById('spot-tree').classList.contains('tree-active')) toggleTreeLights();
-                    break;
-                case 'photos': openPhotoArchive(); break;
-                case 'radio': if (radioAudio.paused) toggleRadio(); else showRoomToast('Радио уже играет.'); break;
-                case 'poster': openPosterGallery(); break;
-                case 'albumPart1': openAlbum(); showAlbumPart(1); break;
-                case 'albumPart2': openAlbum(); showAlbumPart(2); break;
-                case 'tv': openModal('modal-tv'); break;
-                case 'tarot': openModal('modal-tarot'); break;
-                case 'avatar': openAvatarGift(); break;
-                case 'star':
-                    if (!document.getElementById('spot-star').classList.contains('is-lit')) lightStar();
-                    break;
+function openAdventZone(zoneKey) {
+    closeModal('modal-gift');
+
+    switch (zoneKey) {
+        case 'avatar':
+            openAvatarGift();
+            break;
+
+        case 'window':
+            openWindowGallery();
+            break;
+
+        case 'albumPart1':
+            openAlbum();
+            showAlbumPart(1);
+            break;
+
+        case 'poster':
+            openPosterGallery();
+            break;
+
+        case 'tarot':
+            openModal('modal-tarot');
+            break;
+
+        case 'albumPart2':
+            openAlbum();
+            showAlbumPart(2);
+            break;
+
+        case 'radio':
+            if (radioAudio.paused) {
+                toggleRadio();
+            } else {
+                showRoomToast('Радио уже играет.');
             }
-        }
+            break;
+
+        case 'photos':
+            openPhotoArchive();
+            break;
+
+        case 'tv':
+            openModal('modal-tv');
+            break;
+
+        case 'wallPhotos':
+            openCharacterPhotos();
+            break;
+    }
+}
 
         // --- ФОТОГРАФИИ НА СТЕНЕ: ПОРТРЕТЫ С ПОЗДРАВЛЕНИЯМИ ---
         const characterGreetings = [
@@ -3513,7 +3854,57 @@ const windowImages = [
         // --- РАДИО: ЗАПУСКАЕТСЯ НА МЕСТЕ, БЕЗ ОТДЕЛЬНОГО ОКНА ---
         const radioAudio = document.getElementById('bg-radio');
         const radioIndicator = document.getElementById('radio-indicator');
-        async function toggleRadio() {
+const radioAudioHome = radioAudio.parentNode;
+const radioAudioNextSibling = radioAudio.nextSibling;
+
+radioAudio.style.display = 'none';
+
+function mountRadioPlayer(container) {
+    const playerWrap = document.createElement('div');
+    playerWrap.className = 'advent-radio-player-wrap';
+
+    const caption = document.createElement('p');
+    caption.textContent = '♫ Новогодняя волна убежища';
+
+    radioAudio.controls = true;
+    radioAudio.style.display = 'block';
+    radioAudio.classList.add('advent-radio-player');
+
+    playerWrap.appendChild(caption);
+    playerWrap.appendChild(radioAudio);
+    container.appendChild(playerWrap);
+}
+
+function restoreRadioPlayer() {
+    if (
+        radioAudio.parentNode !== radioAudioHome
+    ) {
+        if (
+            radioAudioNextSibling &&
+            radioAudioNextSibling.parentNode === radioAudioHome
+        ) {
+            radioAudioHome.insertBefore(
+                radioAudio,
+                radioAudioNextSibling
+            );
+        } else {
+            radioAudioHome.appendChild(radioAudio);
+        }
+    }
+
+    radioAudio.controls = false;
+    radioAudio.style.display = 'none';
+    radioAudio.classList.remove('advent-radio-player');
+}
+
+radioAudio.addEventListener('play', () => {
+    radioIndicator.classList.add('active');
+});
+
+radioAudio.addEventListener('pause', () => {
+    radioIndicator.classList.remove('active');
+});
+            async function toggleRadio() {
             if (!isRoomFeatureUnlocked('radio')) return;
             if (radioAudio.paused) {
                 try {
@@ -3680,9 +4071,9 @@ const windowImages = [
             { id: 111, src: 'https://upforme.ru/uploads/001c/a8/16/2/621997.png', title: 'Кадр 111' }
         ];
         let activeAlbumPart = 1;
-        function albumPartIsUnlocked(part) {
-            return isUnlocked(part === 1 ? 26 : 27);
-        }
+       function albumPartIsUnlocked(part) {
+    return isUnlocked(part === 1 ? 24 : 27);
+}
         function openAlbum() {
             if (!isRoomFeatureUnlocked('album')) return;
             openModal('modal-album');
