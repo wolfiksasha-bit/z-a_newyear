@@ -2388,7 +2388,9 @@ background: #100c09;
   font-family: Arial, sans-serif; font-size: 20px; line-height: 1; cursor: pointer;
 }
 #tarotMsg .tm-viewer-close:hover,
-#tarotMsg .tm-viewer-close:focus-visible { outline: none; color: #fff; border-color: #e9a365; box-shadow: 0 0 12px rgba(232,148,79,.3); }
+#tarotMsg .tm-viewer-close:focus-visible,
+#tarotMsg .tm-gallery-close:hover,
+#tarotMsg .tm-gallery-close:focus-visible { outline: none; color: #fff; border-color: #e9a365; box-shadow: 0 0 12px rgba(232,148,79,.3); }
 #tarotMsg .tm-viewer-art {
   width: 100%; aspect-ratio: 2 / 3; justify-self: center; overflow: hidden;
   border: 0; border-radius: 5px; background: #17100c;
@@ -3366,13 +3368,11 @@ background: #100c09;
         title: 'Найденная карточка',
         type: 'text',
         content: '22 декабря. Разбирал вещи, которые успели натаскать в дом, и обнаружил небольшую карточку. Похоже, кто-то оставил её здесь специально. Не всякая находка должна отправляться в общий ящик с хламом. Эту, пожалуй, стоит забрать себе.',
-        links: [
-            {
-                label: 'Забрать подарок',
-                image: 'https://wolfiksasha-bit.github.io/z-a_newyear/gift_avatar.gif',
-                zone: 'avatar'
-            }
-        ]
+        photo: {
+            src: 'https://wolfiksasha-bit.github.io/z-a_newyear/gift_avatar.gif',
+            alt: 'Найденная подарочная карточка',
+            caption: 'Находка из старой коробки'
+        }
     },
 
     23: {
@@ -3492,6 +3492,29 @@ background: #100c09;
     }
 };
 
+        const OPENED_ADVENT_STORAGE_KEY = 'z-a_newyear_opened_advent_days_v1';
+        const openedAdventDays = new Set();
+        try {
+            const savedOpenedDays = JSON.parse(localStorage.getItem(OPENED_ADVENT_STORAGE_KEY) || '[]');
+            if (Array.isArray(savedOpenedDays)) {
+                savedOpenedDays.forEach(day => {
+                    const value = Number(day);
+                    if (Number.isInteger(value) && value >= 21 && value <= 31) openedAdventDays.add(value);
+                });
+            }
+        } catch (error) {
+            // Если хранилище недоступно или повреждено, календарь продолжит работать без сохранения.
+        }
+
+        function rememberOpenedAdventDay(day) {
+            openedAdventDays.add(Number(day));
+            try {
+                localStorage.setItem(OPENED_ADVENT_STORAGE_KEY, JSON.stringify([...openedAdventDays].sort((a, b) => a - b)));
+            } catch (error) {
+                // Открытие дня остаётся рабочим даже при запрете localStorage.
+            }
+        }
+
         const adventGrid = document.getElementById('advent-grid');
         for (let day = 21; day <= 31; day++) {
             const tile = document.createElement('button');
@@ -3500,7 +3523,7 @@ background: #100c09;
             tile.dataset.day = String(day);
             tile.innerHTML = `<span class="day-number">${day}</span><span class="day-caption">декабря</span>`;
             tile.addEventListener('click', () => {
-                if (!isUnlocked(day)) { shakeBox(tile); return; }
+                if (!isUnlocked(day) && !openedAdventDays.has(day)) { shakeBox(tile); return; }
                 openGift(day, tile);
             });
             adventGrid.appendChild(tile);
@@ -3508,7 +3531,12 @@ background: #100c09;
         function refreshAdventCalendar(now = new Date()) {
             adventGrid.querySelectorAll('.day-box').forEach(tile => {
                 const day = Number(tile.dataset.day);
-                if (tile.classList.contains('opened')) return;
+                const wasOpened = openedAdventDays.has(day);
+                tile.classList.toggle('opened', wasOpened);
+                if (wasOpened) {
+                    tile.classList.remove('locked', 'unlocked');
+                    return;
+                }
                 const ready = isUnlocked(day, now);
                 tile.classList.toggle('locked', !ready);
                 tile.classList.toggle('unlocked', ready);
@@ -3569,13 +3597,14 @@ background: #100c09;
 
         function openGift(day, box) {
             const data = adventData[day];
-            if (!data || !isUnlocked(day)) return;
+            if (!data || (!isUnlocked(day) && !openedAdventDays.has(day))) return;
 
             // Если уходим с дня радио, возвращаем аудио на исходное место,
             // чтобы его можно было продолжать слушать из самой комнаты.
             if (day !== 28) restoreRadioPlayer();
 
             currentOpenGiftDay = day;
+            rememberOpenedAdventDay(day);
             const tile = document.querySelector(`#advent-grid .day-box[data-day="${day}"]`);
             if (tile) {
                 tile.classList.remove('unlocked', 'locked');
@@ -3586,13 +3615,52 @@ background: #100c09;
             const body = document.getElementById('gift-body');
             body.innerHTML = '';
 
+            const layout = document.createElement('div');
+            layout.className = 'gift-entry-layout';
+            const main = document.createElement('div');
+            main.className = 'gift-entry-main';
+
             const content = document.createElement('div');
             content.className = 'content-text';
             content.textContent = data.content;
-            body.appendChild(content);
+            main.appendChild(content);
 
-            // Ссылки поддерживают собственные изображения через поле image.
-            if (Array.isArray(data.links) && data.links.length) {
+            const hasPhoto = Boolean(data.photo && data.photo.src);
+            const hasLinks = Array.isArray(data.links) && data.links.length > 0;
+            let side = null;
+
+            if (hasPhoto || hasLinks) {
+                side = document.createElement('aside');
+                side.className = 'gift-entry-aside';
+                side.setAttribute('aria-label', 'Иллюстрации и материалы к записи');
+            }
+
+            // Фотография в первой записи с находкой — это иллюстрация, а не кнопка-ссылка.
+            if (hasPhoto) {
+                const figure = document.createElement('figure');
+                figure.className = 'advent-note-photo';
+                const image = document.createElement('img');
+                image.src = data.photo.src;
+                image.alt = data.photo.alt || 'Иллюстрация к записи';
+                image.loading = 'lazy';
+                image.onerror = () => {
+                    image.remove();
+                    const fallback = document.createElement('div');
+                    fallback.className = 'advent-note-photo-fallback';
+                    fallback.textContent = '✦ Карточка из старой коробки ✦';
+                    figure.insertBefore(fallback, figure.firstChild);
+                };
+                figure.appendChild(image);
+                if (data.photo.caption) {
+                    const caption = document.createElement('figcaption');
+                    caption.textContent = data.photo.caption;
+                    figure.appendChild(caption);
+                }
+                side.appendChild(figure);
+            }
+
+            // Ссылки на предметы комнаты теперь находятся в отдельной боковой колонке.
+            if (hasLinks) {
                 const links = document.createElement('div');
                 links.className = 'advent-visual-links';
 
@@ -3644,11 +3712,18 @@ background: #100c09;
                     links.appendChild(link);
                 });
 
-                body.appendChild(links);
+                side.appendChild(links);
             }
 
+            layout.appendChild(main);
+            if (side) {
+                layout.classList.add('has-aside');
+                layout.appendChild(side);
+            }
+            body.appendChild(layout);
+
             // В день 28 остаётся только тёмный радио-плеер; автоматического запуска нет.
-            if (day === 28) mountRadioPlayer(body);
+            if (day === 28) mountRadioPlayer(main);
 
             updateGiftDayNavigation();
             openModal('modal-gift');
@@ -4443,5 +4518,233 @@ radioAudio.addEventListener('pause', () => {
             }
         });
     </script>
+
+<style id="z-a-newyear-visual-refinements">
+/* ПОСТЕРЫ — КАК РАСПЕЧАТКИ В ДЕРЕВЯННЫХ РАМКАХ НА СТЕНЕ */
+#modal-posters .poster-viewport {
+    height: min(72vh, 540px);
+    padding: 18px 16px;
+    border: 0 !important;
+    border-radius: 5px;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 78px, rgba(20,12,8,.10) 79px 81px),
+        repeating-linear-gradient(0deg, rgba(255,230,200,.025) 0 2px, transparent 2px 9px),
+        linear-gradient(145deg, #594333 0%, #443126 48%, #30231c 100%);
+    box-shadow: inset 0 0 28px rgba(0,0,0,.28), 0 8px 22px rgba(0,0,0,.34);
+}
+#modal-posters .poster-stage {
+    align-items: center;
+    gap: clamp(14px, 2vw, 24px);
+}
+#modal-posters .poster-card {
+    flex: 0 0 clamp(175px, 22vw, 260px);
+    height: min(62vh, 470px);
+    padding: 9px 9px 5px;
+    overflow: visible;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    box-shadow: none;
+}
+#modal-posters .poster-image,
+#modal-posters .poster-fallback {
+    display: block;
+    width: 100%;
+    height: calc(100% - 27px);
+    min-height: 0;
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 0;
+    border: 8px solid #62432d;
+    border-radius: 1px;
+    outline: 1px solid rgba(195,151,108,.72);
+    outline-offset: -3px;
+    background: #211710;
+    box-shadow: 0 8px 19px rgba(0,0,0,.58), 0 0 0 2px rgba(31,19,12,.8);
+}
+#modal-posters .poster-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    outline-offset: -14px;
+}
+#modal-posters .poster-card-title {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 25px;
+    padding-top: 5px;
+    color: #ead4bb;
+    font: 1.05rem 'Caveat', cursive;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0,0,0,.7);
+}
+#modal-posters .poster-prev,
+#modal-posters .poster-next { align-self: center; }
+@media (max-width: 700px) {
+    #modal-posters .poster-viewport { height: min(62vh, 430px); padding: 12px 8px; }
+    #modal-posters .poster-card { flex-basis: clamp(150px, 66vw, 215px); height: min(54vh, 360px); }
+}
+
+/* ЗАПИСКА С БОКОВОЙ КОЛОНКОЙ */
+#modal-gift .modal-content { width: min(980px, 95vw); max-width: 980px; }
+#gift-body { width: 100%; }
+.gift-entry-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+.gift-entry-layout.has-aside {
+    grid-template-columns: minmax(0, 1fr) minmax(185px, 245px);
+}
+.gift-entry-main { min-width: 0; }
+.gift-entry-aside {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 13px;
+}
+#modal-gift .advent-visual-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+}
+#modal-gift .advent-visual-link {
+    height: 150px;
+    width: 100%;
+    border: 1px solid rgba(117,82,55,.82);
+    border-radius: 4px;
+    background: linear-gradient(145deg,#32251c,#17110d);
+    box-shadow: 0 6px 16px rgba(0,0,0,.48);
+}
+#modal-gift .advent-visual-link::after {
+    background: linear-gradient(0deg, rgba(10,7,5,.9), rgba(10,7,5,.04) 76%);
+}
+.advent-note-photo {
+    margin: 0;
+    padding: 8px;
+    border: 1px solid rgba(117,82,55,.88);
+    border-radius: 4px;
+    background: linear-gradient(145deg,#735237,#3b281b 72%);
+    box-shadow: 0 8px 20px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,225,190,.15);
+}
+.advent-note-photo img,
+.advent-note-photo-fallback {
+    display: block;
+    width: 100%;
+    max-height: 285px;
+    object-fit: contain;
+    background: #17110d;
+    border: 1px solid rgba(31,20,13,.9);
+}
+.advent-note-photo figcaption {
+    padding: 7px 3px 1px;
+    color: #e5c7a6;
+    font: 1.05rem 'Caveat', cursive;
+    text-align: center;
+}
+.advent-note-photo-fallback {
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    color: #e8c9a6;
+    font: 1.3rem 'Caveat', cursive;
+    text-align: center;
+}
+@media (max-width: 700px) {
+    #modal-gift .modal-content { width: min(96vw, 700px); }
+    .gift-entry-layout.has-aside { grid-template-columns: minmax(0,1fr); }
+    .gift-entry-aside { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); align-items: start; }
+    #modal-gift .advent-visual-links { display: contents; }
+    #modal-gift .advent-visual-link { height: 128px; }
+    .advent-note-photo img,.advent-note-photo-fallback { max-height: 220px; }
+}
+
+/* УВЕЛИЧЕННОЕ ФОТО В АРХИВЕ СОХРАНЯЕТ ТУ ЖЕ РАМКУ, ЧТО И МИНИАТЮРА */
+.photo-viewer img {
+    padding: 7px;
+    border: 1px solid #60452f;
+    border-radius: 3px;
+    background: #38271c;
+    box-shadow: 0 8px 25px rgba(0,0,0,.72);
+}
+
+/* ОДИНАКОВЫЕ КНОПКИ ЗАКРЫТИЯ В МОДАЛЬНЫХ ОКНАХ И ПРОСМОТРАХ */
+.modal .close-btn,
+.photo-viewer-close,
+#tarotMsg .tm-viewer-close,
+#tarotMsg .tm-gallery-close {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(187,137,94,.78) !important;
+    border-radius: 50% !important;
+    color: #e8c49f !important;
+    background: rgba(22,16,12,.94) !important;
+    font: 400 1.65rem/1 Arial, sans-serif !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 13px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,225,190,.08) !important;
+    cursor: pointer !important;
+    transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease !important;
+}
+.modal .close-btn { position: absolute !important; z-index: 1000 !important; top: 13px !important; right: 13px !important; }
+.photo-viewer-close { position: absolute !important; z-index: 10001 !important; top: 13px !important; right: 13px !important; }
+#tarotMsg .tm-viewer-close { position: absolute !important; top: 10px !important; right: 10px !important; }
+.modal .close-btn:hover,
+.photo-viewer-close:hover,
+#tarotMsg .tm-viewer-close:hover,
+#tarotMsg .tm-viewer-close:focus-visible {
+    color: #fff3e5 !important;
+    border-color: #e2b485 !important;
+    background: rgba(75,49,32,.98) !important;
+    box-shadow: 0 0 15px rgba(217,119,54,.24) !important;
+    transform: rotate(90deg) !important;
+    outline: none !important;
+}
+
+/* УБИРАЕМ ТЁМНУЮ ПЛАШКУ ПОД ИТОГОМ РАСКЛАДА ТАРО, ОСТАВЛЯЯ ТОЛЬКО ТЕКСТ */
+#tarotMsg .tm-hint,
+#tarotMsg .tm-summary {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 4px 8px !important;
+    text-shadow: 0 1px 5px #160907, 0 0 10px #160907 !important;
+}
+
+/* ВИДЕО — В ТЁПЛОЙ ДЕРЕВЯННОЙ ОКАНТОВКЕ В СТИЛЕ ОСТАЛЬНЫХ ОКОН */
+.content-video {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(139,99,65,.92);
+    border-radius: 7px;
+    background: linear-gradient(145deg,#745236,#38251a 58%,#21160f);
+    box-shadow: 0 9px 24px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,222,184,.16);
+}
+.content-video iframe {
+    position: absolute;
+    inset: 8px;
+    display: block;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    border: 0;
+    border-radius: 3px;
+    background: #090807;
+}
+</style>
+
 </body>
 </html>
