@@ -2005,6 +2005,153 @@ background: #100c09;
     color-scheme: dark;
 }
 
+
+
+/* ФИНАЛЬНЫЕ ПРАВКИ v12: КОРИЧНЕВЫЙ ПЛЕЕР, ИЛЛЮСТРАЦИИ И КАРТОЧКА СКАЧИВАНИЯ */
+
+/* Иллюстрации в записях 21 и 28 оформлены так же, как кликабельные карточки-ссылки. */
+#modal-gift .advent-note-photo {
+    box-sizing: border-box !important;
+    position: relative !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(103,75,53,.9) !important;
+    border-radius: 4px !important;
+    background: #211811 !important;
+    box-shadow: 0 5px 14px rgba(0,0,0,.58) !important;
+}
+#modal-gift .advent-note-photo img,
+#modal-gift .advent-note-photo-fallback {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+    background: #211811 !important;
+    box-shadow: none !important;
+}
+#modal-gift .advent-note-photo figcaption { display: none !important; }
+
+/* День 28: фотография справа, плеер сразу под текстом и ровно по ширине текстовой колонки. */
+#modal-gift[data-day="28"] .gift-entry-layout.has-aside {
+    grid-template-columns: minmax(0,1fr) minmax(205px,245px) !important;
+    align-items: stretch !important;
+}
+#modal-gift[data-day="28"] .gift-entry-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    height: 100% !important;
+}
+#modal-gift[data-day="28"] .gift-entry-main > .content-text {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(42vh,390px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+#modal-gift[data-day="28"] .gift-entry-main > .advent-radio-player {
+    display: block !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 4px !important;
+    background: #352316 !important;
+    box-shadow: none !important;
+    color-scheme: dark !important;
+    filter: sepia(.82) saturate(1.25) hue-rotate(-7deg) brightness(.92) contrast(1.06) !important;
+}
+/* Кадр комнаты справа на 28 декабря кадрируется ближе к месту, где находится приёмник. */
+#modal-gift[data-day="28"] .advent-note-photo img {
+    object-position: 47% 44% !important;
+}
+
+/* На телефоне аудиоплеер остаётся сразу под текстом, а иллюстрация идёт ниже отдельной строкой. */
+@media (max-width: 700px) {
+    #modal-gift[data-day="28"] .gift-entry-layout.has-aside {
+        grid-template-columns: minmax(0,1fr) !important;
+    }
+    #modal-gift[data-day="28"] .gift-entry-main > .content-text {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    #modal-gift[data-day="28"] .gift-entry-main > .advent-radio-player {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    #modal-gift[data-day="28"] .advent-note-photo {
+        min-height: 190px !important;
+        max-height: 260px !important;
+    }
+    #modal-gift[data-day="28"] .advent-note-photo img {
+        max-height: 260px !important;
+    }
+}
+
+/* Ссылка на скачивание в записи 31 компактнее двух основных карточек и не выходит за границы окна. */
+#modal-gift .advent-visual-link {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+#modal-gift .advent-visual-link--download {
+    box-sizing: border-box !important;
+    flex: 0 0 clamp(112px,17vh,142px) !important;
+    width: 100% !important;
+    height: clamp(112px,17vh,142px) !important;
+    min-height: 112px !important;
+    max-height: 142px !important;
+}
+#modal-gift .advent-visual-link--download .advent-visual-link-icon {
+    top: 38% !important;
+    font-size: 2rem !important;
+}
+#modal-gift .advent-visual-link--download .advent-visual-link-label {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 7px !important;
+    font-size: .94rem !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+}
+@media (max-width: 700px) {
+    #modal-gift .advent-visual-link--download {
+        flex: 0 0 122px !important;
+        width: 100% !important;
+        height: 122px !important;
+        min-height: 122px !important;
+        max-height: 122px !important;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -3889,6 +4036,11 @@ background: #100c09;
         title: 'Музыка для этого вечера',
         type: 'text',
         content: '28 декабря. Сегодня в доме должно звучать радио. Не новости, не предупреждения и не очередные сообщения о том, что дороги больше нет. Просто музыка. Желательно такая, под которую можно поднять кружку, улыбнуться и хотя бы ненадолго почувствовать себя дома.',
+        photo: {
+            src: 'winter_room_new.png',
+            alt: 'Радиоприёмник в зимнем убежище',
+            caption: 'Музыка, которая снова наполняет дом'
+        }
     },
 
     29: {
@@ -4125,6 +4277,7 @@ background: #100c09;
                 data.links.forEach(item => {
                     const link = item.href ? document.createElement('a') : document.createElement('button');
                     link.className = 'advent-visual-link';
+                    if (item.href) link.classList.add('advent-visual-link--download');
                     link.setAttribute('aria-label', item.label);
 
                     if (item.href) {
