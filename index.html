@@ -1965,38 +1965,6 @@ background: #100c09;
     outline-offset: 3px !important;
 }
 
-/* ==========================================================
-   РОВНЫЕ БОКОВЫЕ ОТСТУПЫ В ГАЛЕРЕЕ «ЛИЦА НАШЕГО УБЕЖИЩА».
-   Сетка центрируется внутри модального окна и имеет симметричные поля.
-   ========================================================== */
-#modal-character-photos .character-photo-modal-content {
-    box-sizing: border-box !important;
-    padding-left: clamp(20px,2.6vw,32px) !important;
-    padding-right: clamp(20px,2.6vw,32px) !important;
-}
-#modal-character-photos .character-photo-layout {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 1040px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-#modal-character-photos .character-photo-grid {
-    box-sizing: border-box !important;
-    display: grid !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding: 2px 0 4px !important;
-    grid-template-columns: repeat(5,minmax(0,1fr)) !important;
-    column-gap: clamp(10px,1.2vw,14px) !important;
-    row-gap: 12px !important;
-}
-#modal-character-photos .character-detail-view {
-    box-sizing: border-box !important;
-    width: 100% !important;
-}
 @media (max-width: 760px) {
     #modal-posters .poster-carousel { gap: 6px !important; }
     #modal-posters #poster-prev,
@@ -2006,11 +1974,6 @@ background: #100c09;
         min-width: 32px !important;
         height: 48px !important;
         font-size: 24px !important;
-    }
-    #modal-character-photos .character-photo-grid {
-        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-        column-gap: 9px !important;
-        row-gap: 9px !important;
     }
 }
 @media (max-width: 520px) {
@@ -2023,11 +1986,23 @@ background: #100c09;
         height: 44px !important;
         font-size: 21px !important;
     }
-    #modal-character-photos .character-photo-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-        column-gap: 9px !important;
-        row-gap: 9px !important;
-    }
+}
+
+/* День 28: только аудиоплеер непосредственно под текстом, без декоративной обёртки. */
+#modal-gift .gift-entry-main > .advent-radio-player {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 46px !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+    color-scheme: dark;
 }
 
 </style>
@@ -4206,7 +4181,7 @@ background: #100c09;
             body.appendChild(layout);
 
             // В день 28 радио-плеер располагается отдельной полноширинной полосой внизу записи.
-            if (day === 28) mountRadioPlayer(body);
+            if (day === 28) mountRadioPlayer(main);
 
             const footer = document.createElement('div');
             footer.className = 'gift-diary-footer';
@@ -4588,19 +4563,11 @@ const radioAudioNextSibling = radioAudio.nextSibling;
 radioAudio.style.display = 'none';
 
 function mountRadioPlayer(container) {
-    const playerWrap = document.createElement('div');
-    playerWrap.className = 'advent-radio-player-wrap';
-
-    const caption = document.createElement('p');
-    caption.textContent = '♫ Новогодняя волна убежища';
-
+    // Минимальный нативный плеер сразу под текстом записи, без дополнительной карточки.
     radioAudio.controls = true;
     radioAudio.style.display = 'block';
     radioAudio.classList.add('advent-radio-player');
-
-    playerWrap.appendChild(caption);
-    playerWrap.appendChild(radioAudio);
-    container.appendChild(playerWrap);
+    container.appendChild(radioAudio);
 }
 
 function restoreRadioPlayer() {
