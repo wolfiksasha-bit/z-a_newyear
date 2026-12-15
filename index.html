@@ -909,8 +909,8 @@
         #spot-tv { left: 80%; top: 48%; width: 18%; height: 22%; }
         #spot-gifts { left: 49%; top: 68%; width: 28%; height: 15%; z-index: 26; }
         #spot-avatar-card { left: 25%; top: 88%; width: 17%; height: 11%; }
-        #spot-tree { left: 54.5%; top: 8%; width: 20.5%; height: 69%; z-index: 21; }
-        #spot-star { left: 61.5%; top: 7%; width: 5.5%; height: 10%; z-index: 45; }
+        #spot-tree { left: 54%; top: 15%; width: 20.5%; height: 60%; z-index: 21; }
+        #spot-star { left: 60.5%; top: 8%; width: 5.5%; height: 10%; z-index: 45; }
 
         #spot-tree .tree-lights { position: absolute; inset: 0; pointer-events: none; }
         #spot-tree .tree-bulb {
@@ -4772,31 +4772,60 @@ radioAudio.addEventListener('pause', () => {
         // --- ПОСТЕРЫ: НА ЭКРАНЕ ПОКАЗЫВАЕТСЯ СТОЛЬКО РАБОТ, СКОЛЬКО ПОМЕЩАЕТСЯ ---
         // Для своих постеров достаточно заменить src на адрес картинки или путь внутри сайта.
         const posterItems = [
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/320320.png', title: 'Плакат 1' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/502705.png', title: 'Плакат 2' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/608397.png', title: 'Плакат 3' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/455825.png', title: 'Плакат 4' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/683407.png', title: 'Плакат 5' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/855134.png', title: 'Плакат 6' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/102539.png', title: 'Плакат 7' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/857245.png', title: 'Плакат 8' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/857445.png', title: 'Плакат 9' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/145244.png', title: 'Плакат 10' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/813969.png', title: 'Плакат 11' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/717365.png', title: 'Плакат 12' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/928026.png', title: 'Плакат 13' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/56670.png', title: 'Плакат 14' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/352258.png', title: 'Плакат 15' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/774586.png', title: 'Плакат 16' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/466494.png', title: 'Плакат 17' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/230488.png', title: 'Плакат 18' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/950730.png', title: 'Плакат 19' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/341675.png', title: 'Плакат 20' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/842344.png', title: 'Плакат 21' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/916984.png', title: 'Плакат 22' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/46894.png', title: 'Плакат 23' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/848245.png', title: 'Плакат 24' },
-            { src: 'https://upforme.ru/uploads/001c/a8/16/2/172490.png', title: 'Плакат 25' }
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/46894.png', title: 'Плакат 1' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/916984.png', title: 'Плакат 2' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/848245.png', title: 'Плакат 3' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/172490.png', title: 'Плакат 4' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/341675.png', title: 'Плакат 5' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/230488.png', title: 'Плакат 6' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/466494.png', title: 'Плакат 7' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/774586.png', title: 'Плакат 8' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/717365.png', title: 'Плакат 9' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/813969.png', title: 'Плакат 10' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/145244.png', title: 'Плакат 11' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/102539.png', title: 'Плакат 12' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/683407.png', title: 'Плакат 13' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/455825.png', title: 'Плакат 14' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/608397.png', title: 'Плакат 15' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/502705.png', title: 'Плакат 16' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/768867.png', title: 'Плакат 17' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/950730.png', title: 'Плакат 18' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/842344.png', title: 'Плакат 19' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/542634.png', title: 'Плакат 20' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/157653.png', title: 'Плакат 21' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/612526.png', title: 'Плакат 22' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/900934.png', title: 'Плакат 23' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/404430.png', title: 'Плакат 24' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/937959.png', title: 'Плакат 25' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/732610.png', title: 'Плакат 26' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/367278.png', title: 'Плакат 27' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/251433.png', title: 'Плакат 28' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/254589.png', title: 'Плакат 29' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/217866.png', title: 'Плакат 30' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/310915.png', title: 'Плакат 31' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/484265.png', title: 'Плакат 32' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/700836.png', title: 'Плакат 33' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/626658.png', title: 'Плакат 34' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/372286.png', title: 'Плакат 35' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/201791.png', title: 'Плакат 36' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/518622.png', title: 'Плакат 37' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/163354.png', title: 'Плакат 38' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/637697.png', title: 'Плакат 39' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/59625.png', title: 'Плакат 40' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/561837.png', title: 'Плакат 41' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/696105.png', title: 'Плакат 42' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/792165.png', title: 'Плакат 43' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/692699.png', title: 'Плакат 44' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/473696.png', title: 'Плакат 45' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/450813.png', title: 'Плакат 46' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/828117.png', title: 'Плакат 47' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/219603.png', title: 'Плакат 48' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/901732.png', title: 'Плакат 49' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/218341.png', title: 'Плакат 50' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/995576.png', title: 'Плакат 51' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/660407.png', title: 'Плакат 52' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/470488.png', title: 'Плакат 53' },
+            { src: 'https://upforme.ru/uploads/001c/a8/16/2/974090.png', title: 'Плакат 54' }                   
         ];
         function fitPosterCards() {
             const viewport = document.getElementById('poster-viewport');
