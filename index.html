@@ -2160,6 +2160,8 @@ background: #100c09;
     }
 }
 
+
+
 </style>
 </head>
 <body>
@@ -2380,7 +2382,7 @@ background: #100c09;
     <div class="modal" id="modal-posters">
         <div class="modal-content poster-modal-content">
             <span class="close-btn" onclick="closeModal('modal-posters')">&times;</span>
-            <h2>Плакаты старого мира</h2>
+            <h2>Плакаты нового мира</h2>
             <div class="poster-carousel">
                 <button class="media-arrow poster-nav-arrow" id="poster-prev" type="button" onclick="stepPoster(-1)" aria-label="Прокрутить плакаты влево">‹</button>
                 <div class="poster-viewport" id="poster-viewport" tabindex="0" aria-label="Прокручиваемая лента плакатов">
@@ -4368,6 +4370,27 @@ background: #100c09;
             footer.append(footerArchive, footerFrame);
             body.appendChild(footer);
 
+            // На 31 декабря карточка-ссылка повторяет фактическую высоту текстового поля,
+            // в том числе в мобильной компоновке, где колонка с картинкой идёт ниже.
+            if (day === 31) {
+                const fitDay31Image = () => {
+                    if (Number(giftModal.dataset.day) !== 31) return;
+                    const textPanel = giftModal.querySelector('.gift-entry-main > .content-text');
+                    const imageLink = giftModal.querySelector('.gift-entry-aside .advent-visual-link');
+                    if (!textPanel || !imageLink) return;
+                    const panelHeight = Math.ceil(textPanel.getBoundingClientRect().height);
+                    if (panelHeight > 0) imageLink.style.setProperty('height', `${panelHeight}px`, 'important');
+                };
+                requestAnimationFrame(fitDay31Image);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDay31Image);
+                if (giftModal._day31ResizeHandler) window.removeEventListener('resize', giftModal._day31ResizeHandler);
+                giftModal._day31ResizeHandler = () => requestAnimationFrame(fitDay31Image);
+                window.addEventListener('resize', giftModal._day31ResizeHandler, { passive: true });
+            } else if (giftModal._day31ResizeHandler) {
+                window.removeEventListener('resize', giftModal._day31ResizeHandler);
+                giftModal._day31ResizeHandler = null;
+            }
+
             updateGiftDayNavigation();
             openModal('modal-gift');
         }
@@ -5924,6 +5947,224 @@ radioAudio.addEventListener('pause', () => {
     /* На телефоне лента тоже показывает две полные карточки и листается пальцем. */
     #modal-posters .poster-viewport { height: min(58vh, 420px) !important; min-height: 200px !important; }
 }
+
+/* ==========================================================
+   АДВЕНТ 22–31 ДЕКАБРЯ: ВЫСОТА ТЕКСТА И ИЛЛЮСТРАЦИЙ
+   22–30: текстовая панель равна высоте изображения.
+   28: текст вместе с аудиоплеером равен высоте изображения.
+   31: ссылка-изображение равна высоте текстовой панели.
+   ========================================================== */
+#modal-gift[data-day]:not([data-day="21"]) .modal-content {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 88vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+#modal-gift[data-day]:not([data-day="21"]) #gift-body {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+#modal-gift[data-day]:not([data-day="21"]) .gift-entry-layout,
+#modal-gift[data-day]:not([data-day="21"]) .gift-entry-layout.has-aside {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+}
+#modal-gift[data-day]:not([data-day="21"]) .gift-entry-main {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+#modal-gift[data-day]:not([data-day="21"]) .gift-entry-main .content-text {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+}
+#modal-gift[data-day]:not([data-day="21"]) .gift-entry-aside {
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* Единая высота карточек-ссылок для 22–30 декабря. */
+#modal-gift:is([data-day="22"], [data-day="23"], [data-day="24"], [data-day="25"], [data-day="26"], [data-day="27"], [data-day="29"], [data-day="30"]) .advent-visual-links {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+#modal-gift:is([data-day="22"], [data-day="23"], [data-day="24"], [data-day="25"], [data-day="26"], [data-day="27"], [data-day="29"], [data-day="30"]) .advent-visual-link {
+    flex: 0 0 clamp(220px, 36vh, 340px) !important;
+    width: 100% !important;
+    height: clamp(220px, 36vh, 340px) !important;
+    min-height: 220px !important;
+    max-height: 340px !important;
+}
+
+/* 28 декабря: изображение той же высоты, что и остальные карточки;
+   текстовая панель занимает место над плеером, а вместе они равны изображению. */
+#modal-gift[data-day="28"] .gift-entry-layout.has-aside {
+    grid-template-columns: minmax(0, 1fr) minmax(205px, 245px) !important;
+    align-items: stretch !important;
+}
+#modal-gift[data-day="28"] .gift-entry-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+#modal-gift[data-day="28"] .gift-entry-main > .content-text {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+}
+#modal-gift[data-day="28"] .gift-entry-main > .advent-radio-player {
+    display: block !important;
+    flex: 0 0 48px !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+}
+#modal-gift[data-day="28"] .advent-note-photo {
+    box-sizing: border-box !important;
+    flex: 0 0 clamp(220px, 36vh, 340px) !important;
+    width: 100% !important;
+    height: clamp(220px, 36vh, 340px) !important;
+    min-height: 220px !important;
+    max-height: 340px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+#modal-gift[data-day="28"] .advent-note-photo img,
+#modal-gift[data-day="28"] .advent-note-photo-fallback {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+}
+
+/* 31 декабря: картинка-ссылка растягивается ровно до высоты текста. */
+#modal-gift[data-day="31"] .gift-entry-layout.has-aside {
+    grid-template-columns: minmax(0, 1fr) minmax(205px, 245px) !important;
+    align-items: stretch !important;
+}
+#modal-gift[data-day="31"] .gift-entry-main .content-text {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+#modal-gift[data-day="31"] .gift-entry-aside,
+#modal-gift[data-day="31"] .advent-visual-links {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+#modal-gift[data-day="31"] .advent-visual-link {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+@media (max-width: 700px) {
+    #modal-gift[data-day]:not([data-day="21"]) .modal-content {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 90dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+    #modal-gift[data-day]:not([data-day="21"]) #gift-body {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+    }
+    #modal-gift[data-day]:not([data-day="21"]) .gift-entry-layout,
+    #modal-gift[data-day]:not([data-day="21"]) .gift-entry-layout.has-aside {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 12px !important;
+    }
+    #modal-gift[data-day]:not([data-day="21"]) .gift-entry-main,
+    #modal-gift[data-day]:not([data-day="21"]) .gift-entry-aside {
+        height: auto !important;
+    }
+    #modal-gift:is([data-day="22"], [data-day="23"], [data-day="24"], [data-day="25"], [data-day="26"], [data-day="27"], [data-day="29"], [data-day="30"]) .gift-entry-main .content-text {
+        flex: 0 0 auto !important;
+        height: 190px !important;
+        max-height: 190px !important;
+        overflow-y: auto !important;
+    }
+    #modal-gift:is([data-day="22"], [data-day="23"], [data-day="24"], [data-day="25"], [data-day="26"], [data-day="27"], [data-day="29"], [data-day="30"]) .advent-visual-links {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    #modal-gift:is([data-day="22"], [data-day="23"], [data-day="24"], [data-day="25"], [data-day="26"], [data-day="27"], [data-day="29"], [data-day="30"]) .advent-visual-link {
+        flex: 0 0 190px !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+    }
+    #modal-gift[data-day="28"] .gift-entry-main > .content-text {
+        flex: 0 0 auto !important;
+        height: 130px !important;
+        max-height: 130px !important;
+        overflow-y: auto !important;
+    }
+    #modal-gift[data-day="28"] .gift-entry-main > .advent-radio-player {
+        flex: 0 0 48px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+    }
+    #modal-gift[data-day="28"] .advent-note-photo {
+        flex: 0 0 190px !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+    }
+    #modal-gift[data-day="31"] .gift-entry-main .content-text {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    #modal-gift[data-day="31"] .gift-entry-aside,
+    #modal-gift[data-day="31"] .advent-visual-links {
+        height: auto !important;
+    }
+    #modal-gift[data-day="31"] .advent-visual-link {
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+}
+
 
 </style>
 
