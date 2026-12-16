@@ -645,7 +645,7 @@
             pointer-events: none;
             transition: opacity .25s ease;
         }
-        #spot-mug:not(.is-locked):hover .mug-steam,
+        #spot-mug.is-steaming .mug-steam,
         #spot-window-mug:not(.is-locked):hover .mug-steam { opacity: .95; }
         .mug-steam i {
             position: absolute;
@@ -2191,6 +2191,10 @@ background: #100c09;
         <div class="hotspot room-zone" id="spot-radio" data-feature="radio" data-map-label="Радио" onclick="toggleRadio()">
             <span>Включить радио</span>
         </div>
+        <div class="hotspot room-zone" id="spot-mug" data-feature="mug" data-map-label="Кружка" onclick="toggleMugSteam()" aria-label="Пустить пар над кружкой">
+            <div class="mug-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>Пустить пар над кружкой</span>
+        </div>
         <div class="hotspot room-zone" id="spot-poster" data-feature="poster" data-map-label="Постер" onclick="openPosterGallery()">
             <span>Посмотреть постеры</span>
         </div>
@@ -2241,7 +2245,7 @@ background: #100c09;
             <div class="media-carousel" id="window-carousel">
                 <button class="media-arrow media-prev" type="button" onclick="stepWindowImage(-1)" aria-label="Предыдущее фото">❮</button>
                 <div class="media-stage">
-                    <img id="window-image" class="window-view" alt="Зимний лес за окном" decoding="async">
+                    <img id="window-image" class="window-view" alt="Зимний лес за окном">
                     <div class="window-snow-container" id="window-snow"></div>
                 </div>
                 <button class="media-arrow media-next" type="button" onclick="stepWindowImage(1)" aria-label="Следующее фото">❯</button>
@@ -2257,7 +2261,7 @@ background: #100c09;
             <span class="close-btn" onclick="closeModal('modal-tv')">&times;</span>
             <h2>Старая кассета</h2>
             <div class="content-video">
-                <iframe data-src="https://player.vimeo.com/video/1255913825?title=0&byline=0&portrait=0" loading="lazy" title="Старая видеокассета" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <iframe data-src="https://player.vimeo.com/video/1255920253?title=0&byline=0&portrait=0" loading="lazy" title="Старая видеокассета" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
@@ -2299,7 +2303,7 @@ background: #100c09;
                 <div class="character-detail-view" id="character-detail-view" hidden>
                     <div class="character-detail-portrait">
                         <span class="character-detail-fallback" id="character-detail-fallback" hidden>Фотография не найдена</span>
-                        <img id="character-detail-image" alt="Портрет персонажа" decoding="async">
+                        <img id="character-detail-image" alt="Портрет персонажа">
                     </div>
                     <div class="character-greeting-reader" aria-live="polite">
                         <span class="character-greeting-kicker">НОВОГОДНЯЯ ЗАПИСКА</span>
@@ -2324,7 +2328,7 @@ background: #100c09;
 
     <button class="photo-arrow photo-prev" id="photoPrev" aria-label="Предыдущее фото">❮</button>
 
-    <img id="photoViewerImage" alt="Увеличенная фотография" decoding="async">
+    <img id="photoViewerImage" alt="Увеличенная фотография">
 
     <button class="photo-arrow photo-next" id="photoNext" aria-label="Следующее фото">❯</button>
 
@@ -2413,7 +2417,7 @@ background: #100c09;
             <h2>Маленький подарок</h2>
             <p class="modal-subtitle">Карточка, которую оставили специально для тебя.</p>
             <div class="avatar-gift-frame">
-                <img id="avatar-gift-image" data-src="https://wolfiksasha-bit.github.io/z-a_newyear/gift_avatar.gif" alt="Подарочная аватарка" loading="lazy" decoding="async">
+                <img id="avatar-gift-image" src="https://wolfiksasha-bit.github.io/z-a_newyear/gift_avatar.gif" alt="Подарочная аватарка">
                 <div id="avatar-gift-fallback" class="avatar-gift-fallback" hidden>
                     <span>✦</span>
                     <strong>Твоя праздничная аватарка</strong>
@@ -3435,7 +3439,6 @@ background: #100c09;
   const galleryClose = wrap.querySelector('#tmGalleryClose');
   const galleryGrid = wrap.querySelector('#tmGalleryGrid');
   const gallerySubtitle = wrap.querySelector('#tmGallerySubtitle');
-  let tarotGalleryObserver = null;
 
   let currentMode = 'general';
   let currentCards = [];
@@ -3481,34 +3484,21 @@ background: #100c09;
     container.appendChild(fallback);
   }
 
-  function addCardImage(container, card, deferUntilVisible = false) {
+  function addCardImage(container, card) {
     if (!card.img) {
       addFallback(container, card);
       return;
     }
     const img = document.createElement('img');
     img.className = 'tm-card-img';
+    img.src = card.img;
     img.alt = card.name;
-    img.decoding = 'async';
-    img.loading = deferUntilVisible ? 'lazy' : 'eager';
-    if (deferUntilVisible) {
-      img.fetchPriority = 'low';
-      img.dataset.lazySrc = card.img;
-    } else {
-      img.fetchPriority = 'high';
-      img.src = card.img;
-    }
+    img.loading = 'eager';
     img.addEventListener('error', function() {
       img.remove();
       addFallback(container, card);
     }, { once: true });
     container.appendChild(img);
-    if (deferUntilVisible && tarotGalleryObserver) {
-      tarotGalleryObserver.observe(img);
-    } else if (deferUntilVisible) {
-      // Резервный режим для браузеров без IntersectionObserver.
-      img.src = card.img;
-    }
   }
 
   function makeCardFace(card) {
@@ -3533,21 +3523,6 @@ background: #100c09;
   function renderGallery() {
     if (!galleryGrid) return;
     galleryGrid.innerHTML = '';
-    if (tarotGalleryObserver) tarotGalleryObserver.disconnect();
-
-    const galleryScrollRoot = gallery.querySelector('.tm-gallery-panel');
-    tarotGalleryObserver = ('IntersectionObserver' in window)
-      ? new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const image = entry.target;
-            const source = image.dataset.lazySrc;
-            if (source && !image.hasAttribute('src')) image.src = source;
-            delete image.dataset.lazySrc;
-            tarotGalleryObserver.unobserve(image);
-          });
-        }, { root: galleryScrollRoot, rootMargin: '260px 0px' })
-      : null;
 
     const readyImages = tarotCards.filter(card => Boolean(card.img)).length;
     gallerySubtitle.textContent = 'Полная классическая колода · 78 карт: 22 Старших и 56 Младших Арканов · ' + readyImages + ' иллюстраций добавлено';
@@ -3560,7 +3535,7 @@ background: #100c09;
 
       const art = document.createElement('div');
       art.className = 'tm-gallery-art';
-      addCardImage(art, card, true);
+      addCardImage(art, card);
 
       const name = document.createElement('span');
       name.className = 'tm-gallery-card-name';
@@ -3923,6 +3898,7 @@ background: #100c09;
         const roomUnlocks = {
     advent:    { day: 21, name: 'Адвент-календарь' },
     tree:      { day: 21, name: 'Новогодняя ёлка и гирлянда' },
+    mug:       { day: 21, name: 'Горячая кружка и пар' },
     star:      { day: 21, name: 'Звезда на ёлке' },
     avatar:    { day: 22, name: 'Подарочная аватарка' },
     window:    { day: 23, name: 'Окно и зимние виды' },
@@ -4116,12 +4092,6 @@ background: #100c09;
                 label: 'Поздравления от всех',
                 image: 'https://upforme.ru/uploads/001c/a8/16/2/956045.png',
                 zone: 'wallPhotos'
-            },
-            {
-                label: 'Скачать весь архив',
-                image: '/z-a_newyear/winter_room_new.png',
-                icon: '↓',
-                href: 'https://github.com/wolfiksasha-bit/z-a_newyear/archive/refs/heads/main.zip'
             }
         ]
     }
@@ -4303,11 +4273,9 @@ background: #100c09;
                 const figure = document.createElement('figure');
                 figure.className = 'advent-note-photo';
                 const image = document.createElement('img');
+                image.src = data.photo.src;
                 image.alt = data.photo.alt || 'Иллюстрация к записи';
                 image.loading = 'lazy';
-                image.decoding = 'async';
-                image.fetchPriority = 'low';
-                image.src = data.photo.src;
                 image.onerror = () => {
                     image.remove();
                     const fallback = document.createElement('div');
@@ -4346,11 +4314,9 @@ background: #100c09;
 
                     if (item.image) {
                         const image = document.createElement('img');
+                        image.src = item.image;
                         image.alt = item.label;
                         image.loading = 'lazy';
-                        image.decoding = 'async';
-                        image.fetchPriority = 'low';
-                        image.src = item.image;
                         image.onerror = () => {
                             image.remove();
                             link.classList.add('advent-visual-link--icon');
@@ -4532,8 +4498,6 @@ function openAdventZone(zoneKey) {
             detailFallback.hidden = true;
             detailImage.hidden = false;
             detailImage.alt = character.name;
-            detailImage.decoding = 'async';
-            detailImage.fetchPriority = 'high';
             detailImage.src = character.file;
             detailImage.onerror = () => { detailImage.hidden = true; detailFallback.hidden = false; };
             detailImage.onload = () => { detailImage.hidden = false; detailFallback.hidden = true; };
@@ -4570,11 +4534,9 @@ function openAdventZone(zoneKey) {
                 card.appendChild(fallback);
 
                 const image = document.createElement('img');
+                image.src = character.file;
                 image.alt = character.name;
                 image.loading = 'lazy';
-                image.decoding = 'async';
-                image.fetchPriority = 'low';
-                image.src = character.file;
                 image.onload = () => { fallback.hidden = true; };
                 image.onerror = () => image.remove();
                 card.appendChild(image);
@@ -4658,11 +4620,8 @@ const windowImages = [
         function renderWindowImage() {
             const item = activeWindowImages[windowImageIndex];
             const image = document.getElementById('window-image');
-            image.alt = item.caption;
-            image.loading = 'eager';
-            image.decoding = 'async';
-            image.fetchPriority = 'high';
             image.src = item.src;
+            image.alt = item.caption;
             document.getElementById('window-caption').textContent = item.caption;
             document.getElementById('window-counter').textContent = `${windowImageIndex + 1} / ${activeWindowImages.length}`;
             const snow = document.getElementById('window-snow');
@@ -4729,11 +4688,9 @@ const windowImages = [
             photoImages = [];
             photoAlbums[tab].forEach((src, index) => {
                 const img = document.createElement('img');
+                img.src = src;
                 img.alt = `${tab === 'home' ? 'Домашняя' : 'Уличная'} фотография ${index + 1}`;
                 img.loading = 'lazy';
-                img.decoding = 'async';
-                img.fetchPriority = 'low';
-                img.src = src;
                 img.addEventListener('click', () => openPhoto(index));
                 photoGallery.appendChild(img);
                 photoImages.push(img);
@@ -4755,10 +4712,8 @@ const windowImages = [
         function showPhoto(index) {
             if (!photoImages.length) return;
             photoIndex = (index + photoImages.length) % photoImages.length;
-            photoViewerImage.alt = photoImages[photoIndex].alt || 'Архивная фотография';
-            photoViewerImage.decoding = 'async';
-            photoViewerImage.fetchPriority = 'high';
             photoViewerImage.src = photoImages[photoIndex].src;
+            photoViewerImage.alt = photoImages[photoIndex].alt || 'Архивная фотография';
             photoCounter.textContent = `${photoIndex + 1} / ${photoImages.length}`;
         }
         function openPhoto(index) {
@@ -4896,23 +4851,6 @@ radioAudio.addEventListener('pause', () => {
             { src: 'https://upforme.ru/uploads/001c/a8/16/2/470488.png', title: 'Плакат 53' },
             { src: 'https://upforme.ru/uploads/001c/a8/16/2/974090.png', title: 'Плакат 54' }                   
         ];
-        let posterLazyObserver = null;
-        function resetPosterLazyObserver(viewport) {
-            if (posterLazyObserver) posterLazyObserver.disconnect();
-            posterLazyObserver = null;
-            if (!('IntersectionObserver' in window) || !viewport) return;
-            posterLazyObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    const image = entry.target;
-                    const source = image.dataset.lazySrc;
-                    if (source && !image.hasAttribute('src')) image.src = source;
-                    delete image.dataset.lazySrc;
-                    posterLazyObserver.unobserve(image);
-                });
-            }, { root: viewport, rootMargin: '0px 600px' });
-        }
-
         function fitPosterCards() {
             const viewport = document.getElementById('poster-viewport');
             const stage = document.getElementById('poster-stage');
@@ -4952,7 +4890,6 @@ radioAudio.addEventListener('pause', () => {
             const stage = document.getElementById('poster-stage');
             const viewport = document.getElementById('poster-viewport');
             stage.innerHTML = '';
-            resetPosterLazyObserver(viewport);
 
             posterItems.forEach((item, index) => {
                 const card = document.createElement('article');
@@ -4961,10 +4898,7 @@ radioAudio.addEventListener('pause', () => {
                 const img = document.createElement('img');
                 img.className = 'poster-image';
                 img.alt = item.title || `Плакат ${index + 1}`;
-                img.loading = 'lazy';
-                img.decoding = 'async';
-                img.fetchPriority = 'low';
-                img.dataset.lazySrc = item.src;
+                img.src = item.src;
                 img.addEventListener('load', fitPosterCards);
                 img.onerror = () => {
                     img.remove();
@@ -4977,8 +4911,6 @@ radioAudio.addEventListener('pause', () => {
                 };
                 card.appendChild(img);
                 stage.appendChild(card);
-                if (posterLazyObserver) posterLazyObserver.observe(img);
-                else img.src = item.src;
             });
 
             document.getElementById('poster-counter').textContent = `${posterItems.length} плакатов · прокручивай ленту`;
@@ -5170,11 +5102,9 @@ radioAudio.addEventListener('pause', () => {
                 const card = document.createElement('div');
                 card.className = 'album-card';
                 const img = document.createElement('img');
+                img.src = cardData.src;
                 img.alt = cardData.title;
                 img.loading = 'lazy';
-                img.decoding = 'async';
-                img.fetchPriority = 'low';
-                img.src = cardData.src;
                 img.onerror = () => {
                     img.remove();
                     const fallback = document.createElement('div');
@@ -5200,10 +5130,6 @@ radioAudio.addEventListener('pause', () => {
             image.hidden = false;
             image.onerror = () => { image.hidden = true; fallback.hidden = false; };
             image.onload = () => { image.hidden = false; fallback.hidden = true; };
-            if (!image.dataset.loaded && image.dataset.src) {
-                image.dataset.loaded = 'true';
-                image.src = image.dataset.src;
-            }
             openModal('modal-avatar');
         }
 
@@ -5239,6 +5165,12 @@ radioAudio.addEventListener('pause', () => {
             if (!isRoomFeatureUnlocked('tree')) return;
             const on = treeSpot.classList.toggle('tree-active');
             showRoomToast(on ? 'Гирлянда на ёлке заиграла ярче.' : 'Гирлянда снова мерцает вполсилы.');
+        }
+        function toggleMugSteam() {
+            if (!isRoomFeatureUnlocked('mug')) return;
+            const mug = document.getElementById('spot-mug');
+            const steaming = mug.classList.toggle('is-steaming');
+            showRoomToast(steaming ? 'Над кружкой поднялся тёплый пар.' : 'Пар над кружкой рассеялся.');
         }
         function lightStar() {
             if (!isRoomFeatureUnlocked('star')) return;
