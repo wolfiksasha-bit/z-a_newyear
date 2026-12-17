@@ -32,23 +32,6 @@
         /* Комната */
         #room { position: relative; width: 100vw; height: 100vh; background-image: url('winter_room_new.png'); background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden; }
 
-        /* КРАСИВЫЙ ЗАГОЛОВОК */
-        .title-overlay { 
-            position: absolute; top: 30px; left: 40px; z-index: 15; 
-            text-shadow: 2px 2px 8px #000, 0 0 20px rgba(0,0,0,0.8); 
-            pointer-events: none; 
-        }
-        .title-overlay h1 { 
-            font-family: 'Caveat', cursive; 
-            font-size: 4rem; 
-            color: #fcebd5; /* Теплый кремовый цвет */
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-            /* Легкое свечение текста */
-            text-shadow: 0 0 10px rgba(217, 119, 54, 0.6), 2px 2px 5px #000; 
-        }
-        .title-overlay p { font-size: 1.1rem; color: #d4d0c8; letter-spacing: 1px; }
-
         /* Хотспоты (Зоны клика) */
         .hotspot { position: absolute; z-index: 20; display: flex; justify-content: center; align-items: center; }
         
@@ -74,42 +57,8 @@
         }
         .hotspot:hover span { opacity: 1; bottom: -40px; }
 
-        /* --- КООРДИНАТЫ ЗОН --- */
-        #spot-tree { top: 20%; left: 48%; width: 30%; height: 60%; }       /* Елка */
-        #spot-calendar { bottom: 5%; left: 40%; width: 35%; height: 18%; } /* Подарки/Календарь */
-        #spot-window { top: 15%; left: 6%; width: 31%; height: 45%; }      /* Окно */
-        #spot-tv { top: 22%; right: 5%; width: 15%; height: 22%; }         /* ТВ */
-        #spot-book { bottom: 0%; right: 5%; width: 20%; height: 15%; }     /* Стол */
-        #spot-photos { top: 25%; left: 45%; width: 7%; height: 15%; }     /* Фото */
-        #spot-stocking { top: 47%; right: 2%; width: 10%; height: 25%; }   /* Носок */
-        #spot-bear { bottom: 10%; left: 67%; width: 6%; height: 10%; }     /* Мишка */
-        #spot-radio { top: 60%; left: 12%; width: 15%; height: 15%; }      /* Радио */
-
-        /* --- ЭФФЕКТЫ ДЛЯ ЕЛКИ --- */
-        .sparkle-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, transparent 60%);
-            opacity: 0; transition: opacity 0.3s; pointer-events: none;
-            animation: sparkleAnim 1s infinite alternate;
-        }
-        #spot-tree:not(.is-locked):hover .sparkle-overlay { opacity: 1; }
-
         /* До своего дня предметы не активны: серый курсор и спокойная подсказка без подсветки. */
         .hotspot.is-locked:hover span { color: #bcbcbc; border-color: rgba(170,170,170,.45); }
-        #spot-tree.is-locked:hover .sparkle-overlay { opacity: 0; }
-        @keyframes sparkleAnim { 0% { filter: brightness(1); } 100% { filter: brightness(1.5); } }
-
-        /* Всплывающие пожелания */
-        .floating-wish {
-            position: absolute; font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--accent);
-            text-shadow: 0 0 10px #000, 0 0 5px #fff; pointer-events: none; z-index: 50;
-            animation: floatUp 3s forwards ease-out;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.8); opacity: 0; }
-            20% { transform: translateY(-20px) scale(1); opacity: 1; }
-            100% { transform: translateY(-150px) scale(1.2); opacity: 0; }
-        }
 
         /* --- МОДАЛЬНЫЕ ОКНА --- */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 100; backdrop-filter: blur(8px); justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
@@ -129,16 +78,6 @@
             max-width: 1000px; /* Сделали окно больше */
             width: 95%; 
         }
-        
-        .window-frame { 
-            position: relative; 
-            border: 20px solid #1f1713; /* Более массивная деревянная рама */
-            border-radius: 12px; 
-            box-shadow: 0 0 80px rgba(0,0,0,0.9), inset 0 0 30px #000; 
-            overflow: hidden; 
-            background: #000; 
-            aspect-ratio: 16 / 9; /* Фиксированные пропорции кинокадра */
-        }
 
         .window-view { 
             width: 100%; height: 100%; object-fit: cover; display: block; 
@@ -155,9 +94,6 @@
             position: absolute; top: -20px; background: white; border-radius: 50%; 
             opacity: 0.9; box-shadow: 0 0 5px rgba(255,255,255,0.8);
             animation: fallInWindow linear infinite;
-        }
-        @keyframes fallInWindow { 
-            to { transform: translateY(100vh); } 
         }
 
         /* Календарь */
@@ -460,7 +396,6 @@
         .content-text { background: var(--paper); color: var(--paper-text); padding: 20px; border-radius: 4px; font-family: 'Caveat', cursive; font-size: 1.5rem; line-height: 1.5; box-shadow: inset 0 0 30px rgba(0,0,0,0.2); text-align: left; }
         .content-video { position: relative; padding-bottom: 56.25%; height: 0; }
         .content-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 8px; }
-        .content-audio { width: 100%; margin-top: 20px; filter: sepia(50%) contrast(120%); }
 
         /* Радио */
         #radio-indicator { position: fixed; bottom: 20px; left: 20px; background: rgba(0,0,0,0.9); border: 1px solid var(--accent); padding: 10px 15px; border-radius: 30px; display: none; align-items: center; gap: 10px; z-index: 1000; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 15px var(--glow); }
@@ -474,12 +409,6 @@
         /* Режим разработчика */
         #dev-toggle { position: fixed; bottom: 10px; right: 10px; font-size: 0.8rem; color: #555; cursor: pointer; background: transparent; border: 1px solid #333; padding: 5px 10px; border-radius: 5px; transition: 0.3s; z-index: 1000; }
         #dev-toggle:hover { color: var(--accent); border-color: var(--accent); }
-
-
-        /* ТАРО В ШКАФУ: зона попадает на нижние дверцы шкафа справа от телевизора. */
-        #spot-tarot { top: 48%; left: 78%; width: 12.5%; height: 35%; border-radius: 10px; }
-        /* Для шкафа, как и для остальных предметов, меняется только курсор. */
-        #spot-tarot span { bottom: -30px; }
 
         /* ОКНО ТАРО — открывается из шкафа, не меняет расположение остальных предметов. */
         #modal-tarot { z-index: 160; padding: 14px; overflow-y: auto; }
@@ -497,75 +426,10 @@
             text-shadow: 0 2px 5px #000;
         }
         @media (max-width: 700px) {
-            #spot-tarot { top: 64%; left: 77%; width: 17%; height: 13%; }
             #modal-tarot { padding: 6px; }
             #modal-tarot .modal-content { width: 98vw; padding: 8px; max-height: 96vh; }
             #modal-tarot .tarot-cabinet-note { font-size: 1rem; margin-bottom: 5px; }
         }
-
-    
-
-        /* ======================================================
-           ДОПОЛНИТЕЛЬНЫЕ ИНТЕРАКТИВЫ КОМНАТЫ
-           Все эффекты привязаны к предметам, а не к большим зонам.
-           ====================================================== */
-
-        /* Снег снаружи начинает идти только при наведении на окно. */
-        #spot-window { top: 13%; left: 5%; width: 37%; height: 48%; }
-        #spot-radio { top: 60%; left: 12%; width: 12%; height: 15%; }
-        #spot-window .window-hover-snow {
-            position: absolute;
-            top: 8%; left: 7%; width: 84%; height: 83%;
-            overflow: hidden;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .35s ease;
-            clip-path: inset(0 round 2px);
-        }
-        #spot-window:not(.is-locked):hover .window-hover-snow { opacity: 1; }
-        .window-hover-flake {
-            position: absolute;
-            top: -8%;
-            border-radius: 50%;
-            background: rgba(245, 249, 255, .95);
-            box-shadow: 0 0 5px rgba(220,238,255,.75);
-            opacity: .8;
-            animation: windowHoverSnow linear infinite;
-        }
-        @keyframes windowHoverSnow {
-            0% { transform: translate3d(0,-8px,0); opacity: 0; }
-            12% { opacity: .85; }
-            88% { opacity: .7; }
-            100% { transform: translate3d(var(--snow-drift), 115%, 0); opacity: 0; }
-        }
-
-        /* Телевизор: мерцает именно экран, а не вся зона телевизора. */
-        #spot-tv .tv-flicker {
-            position: absolute;
-            top: 10%; left: 7%; width: 86%; height: 72%;
-            overflow: hidden;
-            border-radius: 7px;
-            opacity: 0;
-            pointer-events: none;
-            background:
-                linear-gradient(112deg, transparent 0 22%, rgba(196,225,255,.12) 36%, transparent 52%),
-                radial-gradient(ellipse at 50% 45%, rgba(152,205,255,.16), rgba(75,133,190,.05) 58%, transparent 76%);
-            mix-blend-mode: screen;
-            transition: opacity .2s ease;
-        }
-        #spot-tv:not(.is-locked):hover .tv-flicker {
-            opacity: .95;
-            animation: tvScreenFlicker .16s steps(2, end) infinite;
-        }
-        @keyframes tvScreenFlicker {
-            0%, 100% { filter: brightness(.9); opacity: .5; }
-            35% { filter: brightness(1.45); opacity: .95; }
-            62% { filter: brightness(.72); opacity: .38; }
-        }
-
-        /* Ёлка: отдельные лампочки, без подсветки всей области. */
-        #spot-tree { top: 8%; left: 43%; width: 37%; height: 78%; }
-        #spot-tree .sparkle-overlay { background: none !important; animation: none !important; opacity: 0 !important; }
         #spot-tree .tree-lights {
             position: absolute;
             inset: 0;
@@ -586,18 +450,6 @@
             animation: treeBulbTwinkle var(--bulb-speed, 1.8s) ease-in-out infinite alternate;
             animation-delay: var(--bulb-delay, 0s);
         }
-        @keyframes treeBulbTwinkle {
-            0% { opacity: .22; transform: scale(.72); filter: brightness(.9); }
-            55% { opacity: .98; transform: scale(1.3); filter: brightness(1.6); }
-            100% { opacity: .55; transform: scale(.95); filter: brightness(1.1); }
-        }
-
-        /* Верхушка ёлки — отдельная зона, которую можно зажечь. */
-        #spot-star {
-            top: 7.5%; left: 58.5%; width: 6.5%; height: 10%;
-            z-index: 27;
-            border-radius: 50%;
-        }
         #spot-star .star-aura {
             position: absolute;
             inset: -35%;
@@ -610,33 +462,6 @@
         #spot-star:not(.is-locked):hover .star-aura,
         #spot-star.is-lit .star-aura { opacity: 1; }
         #spot-star.is-lit .star-aura { animation: starPulse 1.8s ease-in-out infinite; }
-        @keyframes starPulse {
-            0%,100% { transform: scale(.88); filter: brightness(.9); }
-            50% { transform: scale(1.2); filter: brightness(1.65); }
-        }
-        .room-meteor {
-            position: absolute;
-            z-index: 19;
-            left: 7.5%; top: 29%;
-            width: 25%; height: 2px;
-            opacity: 0;
-            pointer-events: none;
-            transform: translate(-120%, -20px) rotate(13deg);
-            transform-origin: left center;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,.08) 18%, rgba(218,237,255,.92) 78%, #fff 100%);
-            box-shadow: 0 0 7px 2px rgba(197,225,255,.7);
-        }
-        #room.meteor-active .room-meteor { animation: meteorAcrossWindow 1.15s ease-out forwards; }
-        @keyframes meteorAcrossWindow {
-            0% { opacity: 0; transform: translate(-120%, -24px) rotate(13deg); }
-            15% { opacity: 1; }
-            75% { opacity: .95; }
-            100% { opacity: 0; transform: translate(125%, 18px) rotate(13deg); }
-        }
-
-        /* Кружки: пар появляется над конкретной чашкой. */
-        #spot-mug { top: 72%; left: 29%; width: 6%; height: 20%; }
-        #spot-window-mug { top: 50%; left: 14%; width: 6%; height: 10%; }
         .mug-steam {
             position: absolute;
             left: 22%; top: -39%;
@@ -645,8 +470,7 @@
             pointer-events: none;
             transition: opacity .25s ease;
         }
-        #spot-mug.is-steaming .mug-steam,
-        #spot-window-mug:not(.is-locked):hover .mug-steam { opacity: .95; }
+        #spot-mug.is-steaming .mug-steam{ opacity: .95; }
         .mug-steam i {
             position: absolute;
             bottom: 0;
@@ -664,118 +488,6 @@
             25% { opacity: .7; }
             100% { transform: translate(5px, -20px) scale(1.25); opacity: 0; }
         }
-
-        /* Фонарь и свеча: подсвечиваем только стекло и пламя, не прямоугольник хотспота. */
-        #spot-lantern { top: 47%; left: 36.5%; width: 6.5%; height: 15%; }
-        #spot-candle { top: 49%; left: 7%; width: 5.8%; height: 13%; }
-        #spot-lantern::before,
-        #spot-candle::before {
-            content: '';
-            position: absolute;
-            inset: -50%;
-            border-radius: 50%;
-            background: radial-gradient(ellipse, rgba(255,178,78,.4), rgba(255,145,54,.12) 42%, transparent 72%);
-            opacity: .12;
-            filter: blur(5px);
-            pointer-events: none;
-            transition: opacity .35s ease;
-        }
-        #spot-lantern:not(.is-locked):hover::before,
-        #spot-candle:not(.is-locked):hover::before,
-        #room.lantern-lit #spot-lantern::before,
-        #room.candle-lit #spot-candle::before { opacity: 1; }
-        #spot-lantern .flame-flicker,
-        #spot-candle .flame-flicker {
-            position: absolute;
-            left: 42%; top: 27%; width: 16%; height: 24%;
-            border-radius: 50% 50% 45% 45%;
-            background: radial-gradient(ellipse, rgba(255,245,190,.95), rgba(255,177,73,.55) 58%, transparent 76%);
-            filter: blur(2px);
-            opacity: .18;
-            pointer-events: none;
-            transition: opacity .25s ease;
-        }
-        #spot-lantern:not(.is-locked):hover .flame-flicker,
-        #spot-candle:not(.is-locked):hover .flame-flicker,
-        #room.lantern-lit #spot-lantern .flame-flicker,
-        #room.candle-lit #spot-candle .flame-flicker {
-            opacity: 1;
-            animation: flameWaver .22s ease-in-out infinite alternate;
-        }
-        @keyframes flameWaver {
-            from { transform: scale(.86) rotate(-4deg); filter: blur(2px) brightness(.9); }
-            to { transform: scale(1.14) rotate(4deg); filter: blur(1px) brightness(1.35); }
-        }
-
-        /* Подарки под ёлкой — 14 самостоятельных точек адвента. */
-        #gift-cluster {
-            position: absolute;
-            z-index: 26;
-            left: 44.5%; bottom: 5.5%;
-            width: 22%; height: 15%;
-            display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            grid-template-rows: repeat(2, minmax(0, 1fr));
-            gap: clamp(2px, .28vw, 5px);
-            pointer-events: none;
-        }
-        #gift-cluster .room-present {
-            position: relative !important;
-            inset: auto !important;
-            width: 100%; height: 100%;
-            min-width: 0; min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            border: 0;
-            border-radius: 2px;
-            background: transparent;
-            cursor: pointer;
-            pointer-events: auto;
-            transition: transform .22s ease, filter .22s ease, opacity .22s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-        #gift-cluster .room-present .present-box {
-            position: absolute;
-            left: 8%; top: 26%; width: 84%; height: 66%;
-            border: 1px solid rgba(24,16,12,.8);
-            border-radius: 2px;
-            background: linear-gradient(135deg, var(--gift-color, #785044), color-mix(in srgb, var(--gift-color, #785044) 70%, #17110e));
-            box-shadow: 0 3px 7px rgba(0,0,0,.7), inset 0 1px 2px rgba(255,230,205,.18);
-        }
-        #gift-cluster .present-ribbon-v {
-            position: absolute; top: 0; left: 43%; width: 16%; height: 100%;
-            background: rgba(196,157,112,.78);
-            box-shadow: 0 0 2px rgba(0,0,0,.35);
-        }
-        #gift-cluster .present-ribbon-h {
-            position: absolute; top: 38%; left: 0; width: 100%; height: 15%;
-            background: rgba(196,157,112,.72);
-        }
-        #gift-cluster .present-bow {
-            position: absolute; top: -17%; left: 34%; width: 32%; height: 24%;
-            border: 2px solid rgba(220,177,127,.9);
-            border-radius: 70% 70% 20% 70%;
-            transform: rotate(12deg);
-        }
-        #gift-cluster .present-number {
-            position: absolute; right: 2px; bottom: 1px;
-            color: rgba(255,238,218,.9);
-            font-family: 'Courier Prime', monospace;
-            font-size: clamp(7px, .7vw, 10px);
-            line-height: 1;
-            text-shadow: 0 1px 3px #000;
-        }
-        #gift-cluster .room-present.is-locked { filter: grayscale(1) brightness(.55); opacity: .72; cursor: not-allowed !important; }
-        #gift-cluster .room-present:not(.is-locked):hover {
-            z-index: 4;
-            transform: translateY(-4px) scale(1.12) rotate(-2deg);
-            filter: brightness(1.25);
-        }
-        #gift-cluster .room-present.opened { filter: brightness(1.12); }
-        #gift-cluster .room-present.opened .present-box { border-color: rgba(235,190,137,.9); box-shadow: 0 0 10px rgba(224,150,87,.4), 0 3px 7px rgba(0,0,0,.7); }
-        #gift-cluster .room-present:focus-visible { outline: 1px dashed #f0c08e; outline-offset: 1px; }
 
         /* Короткие реакции предметов. */
         #room-toast {
@@ -837,29 +549,15 @@
             pointer-events: none;
             opacity: 1;
         }
-        body.zone-map-on #gift-cluster .room-present::after {
-            content: attr(data-map-label);
-            top: auto; bottom: 100%;
-            width: max-content;
-            font-size: 8px;
-        }
         body.zone-map-on #zone-map-toggle { color: #fff0dc; border-color: var(--accent); }
 
         @media (max-width: 700px) {
-            #spot-tree { top: 7%; left: 41%; width: 40%; height: 79%; }
-            #spot-star { top: 7%; left: 57%; width: 9%; height: 11%; }
-            #spot-mug { top: 67%; left: 24%; width: 8%; height: 10%; }
-            #spot-window-mug { top: 50%; left: 12%; width: 9%; height: 11%; }
-            #spot-lantern { top: 47%; left: 35%; width: 9%; height: 16%; }
-            #spot-candle { top: 49%; left: 5%; width: 9%; height: 14%; }
-            #gift-cluster { left: 39%; bottom: 5%; width: 27%; height: 17%; gap: 2px; }
-            #gift-cluster .present-number { font-size: 7px; }
             #zone-map-toggle { right: 10px; bottom: 58px; }
             #room-toast { bottom: 20%; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .window-hover-flake, #spot-tree .tree-bulb, .mug-steam i,
-            #spot-tv .tv-flicker, .flame-flicker, .room-meteor { animation-duration: .01ms !important; }
+            #spot-tree .tree-bulb,
+.mug-steam i{ animation-duration: .01ms !important; }
         }
 
 
@@ -868,7 +566,6 @@
            Фоновая картинка имеет пропорции 16:9.
            ====================================================== */
         #room { background-position: center center; }
-        .title-overlay { display: none; }
         .room-zone {
             position: absolute;
             z-index: 25;
@@ -946,15 +643,6 @@
         #spot-star.is-lit .star-aura { opacity: 1; }
         #spot-star.is-lit .star-aura { animation: starPulse 1.8s ease-in-out infinite; }
         @keyframes starPulse { 0%,100% { transform:scale(.88);filter:brightness(.9); } 50% { transform:scale(1.2);filter:brightness(1.65); } }
-
-        .tv-flicker {
-            position: absolute; inset: 15% 11% 22%; border-radius: 7px; opacity: 0;
-            pointer-events: none; mix-blend-mode: screen;
-            background: linear-gradient(112deg,transparent 0 22%,rgba(196,225,255,.16) 36%,transparent 52%),
-                radial-gradient(ellipse at 50% 45%,rgba(152,205,255,.22),rgba(75,133,190,.05) 58%,transparent 76%);
-        }
-        #spot-tv:hover .tv-flicker { opacity: .95; animation: tvScreenFlicker .16s steps(2,end) infinite; }
-        @keyframes tvScreenFlicker { 0%,100% {filter:brightness(.9);opacity:.5;} 35% {filter:brightness(1.45);opacity:.95;} 62% {filter:brightness(.72);opacity:.38;} }
 
         /* Новая компактная стилизация десятидневного календаря. */
         #modal-advent.advent-board-modal { padding: 0; background: rgba(5,5,5,.9); }
@@ -1175,7 +863,6 @@ background-repeat: no-repeat;
         }
 
 
-
         /* Пожелания в адвенте: тёмная карточка вместо светлой бумаги. */
         #modal-gift .modal-content {
             background: linear-gradient(150deg, rgba(40,31,25,.98), rgba(19,16,14,.99));
@@ -1269,34 +956,12 @@ background-repeat: no-repeat;
             height: clamp(2px,.21vw,3.8px) !important;
             box-shadow: 0 0 2px 1px var(--bulb-color,#ffd78b), 0 0 5px 1px rgba(255,185,91,.22) !important;
         }
-        .tv-flicker { display: none !important; animation: none !important; opacity: 0 !important; }
 
         /* Одиннадцать дат: три колонки на первых трёх рядах, две последние — по центру. */
         #modal-advent .advent-grid-eleven {
             grid-template-columns: repeat(12,minmax(0,1fr));
             grid-template-rows: repeat(4,minmax(96px,1fr));
         }
-
-        /* Переход из записи фотографа прямо к предмету комнаты. */
-        .advent-zone-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 9px;
-            margin-top: 16px;
-        }
-        .advent-zone-link {
-            padding: 9px 16px;
-            border: 1px solid rgba(217,119,54,.58);
-            border-radius: 5px;
-            color: #f0dfcb;
-            background: linear-gradient(145deg,rgba(93,58,37,.92),rgba(34,24,19,.96));
-            box-shadow: 0 4px 12px rgba(0,0,0,.4);
-            font: 1.05rem 'Caveat',cursive;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-        .advent-zone-link:hover { color:#fff5e8;border-color:#efbd87;box-shadow:0 0 15px rgba(217,119,54,.22);transform:translateY(-2px); }
 
         /* Портреты и поздравления: компактная сетка 5×2, затем единый режим чтения. */
         .character-photo-modal-content {
@@ -1838,7 +1503,6 @@ background: #100c09;
 }
 
 
-
 /* ==========================================================
    ФИНАЛЬНОЕ СМЯГЧЕНИЕ ОФОРМЛЕНИЯ ЗАПИСОК
    Палитра и фактуры взяты из блока «Лица нашего убежища».
@@ -2014,7 +1678,6 @@ background: #100c09;
 }
 
 
-
 /* ФИНАЛЬНЫЕ ПРАВКИ v12: КОРИЧНЕВЫЙ ПЛЕЕР, ИЛЛЮСТРАЦИИ И КАРТОЧКА СКАЧИВАНИЯ */
 
 /* Иллюстрации в записях 21 и 28 оформлены так же, как кликабельные карточки-ссылки. */
@@ -2159,9 +1822,6 @@ background: #100c09;
         max-height: 122px !important;
     }
 }
-
-
-
 
 
 /* ФИНАЛЬНАЯ ПОДГОНКА АДВЕНТА: БОКОВЫЕ ИЛЛЮСТРАЦИИ РАВНЫ ПО ВЫСОТЕ ТЕКСТОВЫМ ПАНЕЛЯМ.
@@ -2346,16 +2006,6 @@ background: #100c09;
         </div>
     </div>
 
-    <!-- 4. ЗАПИСИ -->
-    <div class="modal" id="modal-book">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-book')">&times;</span>
-            <h2>Записи фотографа</h2>
-            <div class="content-text">
-                «24 декабря. Они снова здесь. Я слышал, как Ниган пытался научить Фроста играть в снежки. Собака просто съела снежок и легла спать на подарки. Элеонора сказала, что "слышит, как падает снег". Мир умирает, но здесь так тепло, что я, кажется, готов остаться».
-            </div>
-        </div>
-    </div>
 
     <!-- 5. ФОТОАРХИВ НА СТЕНЕ -->
     <div class="modal" id="modal-gallery">
@@ -2416,30 +2066,6 @@ background: #100c09;
 </div>
 
 
-    <!-- 6. НОСОК -->
-    <div class="modal" id="modal-stocking">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-stocking')">&times;</span>
-            <h2>Носок</h2>
-            <div class="content-text" style="text-align: center;">
-                <p style="font-family:'Caveat'; font-size:1.8rem; color:var(--accent);">«Кто-нибудь видел мою ложку? И почему в носке патроны?»</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 7. МИШКА -->
-    <div class="modal" id="modal-bear">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('modal-bear')">&times;</span>
-            <h2>Плюшевый мишка</h2>
-            <div class="content-text" style="text-align: center;">
-                <p style="font-family:'Caveat'; font-size:1.8rem; color:var(--accent);">«Тот самый мишка. Кажется, он пережил еще один год. И все еще охраняет подарки».</p>
-                <p style="margin-top: 15px;">Вспомнилось прошлое лето?</p>
-                <a href="https://wolfiksasha-bit.github.io/z-a_birthday/" target="_blank" style="display:inline-block; margin-top:15px; padding: 8px 16px; border: 2px solid var(--accent); color: var(--accent); text-decoration: none; border-radius: 5px; font-weight:bold;">Вернуться в летний архив</a>
-            </div>
-        </div>
-    </div>
-
     <!-- 8. ПОДАРОК (Открывается из календаря) -->
     <div class="modal" id="modal-gift" style="z-index: 200; background: rgba(0,0,0,0.95);">
         <div class="modal-content">
@@ -2453,7 +2079,6 @@ background: #100c09;
             </nav>
         </div>
     </div>
-
 
 
     <!-- ПОСТЕРЫ: ПРОКРУЧИВАЕМАЯ КОЛЛЕКЦИЯ -->
@@ -3143,7 +2768,6 @@ background: #100c09;
 }
 
 
-
 /* --- УВЕЛИЧЕННАЯ ФОТОГАЛЕРЕЯ --- */
 .photo-viewer {
     display: none;
@@ -3244,23 +2868,7 @@ background: #100c09;
         /* --- ТОЧНАЯ ПОДГОНКА ИНТЕРАКТИВНЫХ ЗОН ПОД ТЕКУЩУЮ КОМНАТУ --- */
         /* Экран телевизора и корпус полностью попадают в активную область. */
         #spot-tv { top: 48% !important; left: 80% !important; right: auto !important; width: 18% !important; height: 22% !important; }
-
-        /* Кружка на подоконнике — справа, рядом с фонарём; вторая кружка остаётся у радио. */
-        #spot-window-mug { top: 49.5%; left: 33.2%; width: 4.1%; height: 9%; }
         #spot-mug { top: 72%; left: 29%; width: 6%; height: 20%; }
-
-        /* Фонарь и свеча попадают на сами предметы, не захватывая большое окно. */
-        #spot-lantern { top: 44%; left: 37.5%; width: 5%; height: 14%; }
-        #spot-candle { top: 49%; left: 8.5%; width: 5.2%; height: 9%; }
-
-        /* Ряд подарков охватывает все коробки под ёлкой. */
-        #gift-cluster { left: 44.5%; bottom: 10%; width: 31%; height: 15%; }
-        #gift-cluster .room-present { min-height: 0; }
-        #gift-cluster .room-present:hover .present-number,
-        #gift-cluster .room-present:focus-visible .present-number {
-            color: #fff8e9;
-            text-shadow: 0 0 7px rgba(255,215,157,.9), 0 1px 3px #000;
-        }
 
         /* При касании на устройствах без hover можно закрепить мерцание гирлянды нажатием. */
         #spot-tree.tree-active .tree-bulb {
@@ -3270,11 +2878,7 @@ background: #100c09;
 
         @media (max-width: 700px) {
             #spot-tv { top: 47% !important; left: 78% !important; right: auto !important; width: 21% !important; height: 24% !important; }
-            #spot-window-mug { top: 49%; left: 30.5%; width: 6%; height: 10%; }
             #spot-mug { top: 70%; left: 23.5%; width: 7%; height: 9%; }
-            #spot-lantern { top: 43%; left: 36%; width: 8%; height: 16%; }
-            #spot-candle { top: 48%; left: 6.5%; width: 8%; height: 12%; }
-            #gift-cluster { left: 37%; bottom: 8%; width: 34%; height: 17%; }
         }
 
 
@@ -4474,18 +4078,7 @@ background: #100c09;
         }
 
         // Кнопки в записях фотографа ведут к тем же объектам, что и прозрачные зоны на общей картинке.
-       const adventZoneLabels = {
-    avatar: 'Забрать аватарку',
-    window: 'Выглянуть за окно',
-    albumPart1: 'Открыть первый том',
-    poster: 'Посмотреть постеры',
-    tarot: 'Открыть Таро',
-    albumPart2: 'Открыть второй том',
-    radio: 'Включить радио',
-    photos: 'Открыть фотоархив',
-    tv: 'Посмотреть кассету',
-    wallPhotos: 'Прочитать поздравления'
-};
+
 
 function openAdventZone(zoneKey) {
     closeModal('modal-gift');
@@ -5683,7 +5276,6 @@ radioAudio.addEventListener('pause', () => {
     #modal-gift .advent-note-photo img,
     #modal-gift .advent-note-photo-fallback { max-height: 220px; }
 }
-
 
 
 /* ФИНАЛЬНЫЕ ПРАВКИ ПО ЗАМЕЧАНИЯМ: ПОСТЕРЫ, РАДИО И ФОН ЗАПИСЕЙ */
