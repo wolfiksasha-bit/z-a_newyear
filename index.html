@@ -2039,7 +2039,7 @@ background: #100c09;
                         <span class="character-greeting-kicker">НОВОГОДНЯЯ ЗАПИСКА</span>
                         <h3 id="character-greeting-name"></h3>
                         <div class="character-greeting-mood" id="character-greeting-mood"></div>
-                        <div class="character-greeting-scroll"><p id="character-greeting-text"></p></div>
+                        <div class="character-greeting-scroll"><div id="character-greeting-text"></div></div>
                         <div class="character-detail-controls">
                             <button class="character-nav-btn" type="button" onclick="stepCharacterGreeting(-1)" aria-label="Предыдущий персонаж">←</button>
                             <button class="character-nav-btn return" type="button" onclick="returnToCharacterGrid()">К портретам</button>
@@ -2903,6 +2903,8 @@ background: #100c09;
     border-color: rgba(112, 82, 57, .82);
 }
 
+
+    
     
 </style>
 <div class="tm-bg-glow"></div>
@@ -3939,7 +3941,11 @@ background: #100c09;
 
             const content = document.createElement('div');
             content.className = 'content-text';
-            content.textContent = data.content;
+            data.content.split(/\n\s*\n/).forEach(paragraph => {
+    const p = document.createElement('p');
+    p.textContent = paragraph.trim();
+    content.appendChild(p);
+});
             main.appendChild(content);
 
             const hasPhoto = Boolean(data.photo && data.photo.src);
@@ -4185,7 +4191,16 @@ function openAdventZone(zoneKey) {
             });
             document.getElementById('character-greeting-name').textContent = character.name;
             document.getElementById('character-greeting-mood').textContent = character.mood || '';
-            document.getElementById('character-greeting-text').textContent = `«${character.text}»`;
+            const greetingText = document.getElementById('character-greeting-text');
+greetingText.innerHTML = '';
+
+const paragraphs = character.text.split(/\n\s*\n/).filter(p => p.trim());
+
+paragraphs.forEach((paragraph, index) => {
+    const p = document.createElement('p');
+    p.textContent = `${index === 0 ? '«' : ''}${paragraph.trim()}${index === paragraphs.length - 1 ? '»' : ''}`;
+    greetingText.appendChild(p);
+});
 
             const detailImage = document.getElementById('character-detail-image');
             const detailFallback = document.getElementById('character-detail-fallback');
@@ -5853,6 +5868,31 @@ radioAudio.addEventListener('pause', () => {
         height: auto !important;
         min-height: 0 !important;
     }
+}
+
+
+    /* Выравнивание и абзацные отступы в адвенте */
+#modal-gift .gift-entry-main .content-text p {
+    text-align: justify;
+    text-align-last: left;
+    text-indent: 1.5em;
+    margin: 0 0 .85em;
+}
+
+#modal-gift .gift-entry-main .content-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Выравнивание и абзацные отступы в поздравлениях персонажей */
+.character-greeting-scroll #character-greeting-text p {
+    text-align: justify;
+    text-align-last: left;
+    text-indent: 1.5em;
+    margin: 0 0 .85em;
+}
+
+.character-greeting-scroll #character-greeting-text p:last-child {
+    margin-bottom: 0;
 }
 
 </style>
