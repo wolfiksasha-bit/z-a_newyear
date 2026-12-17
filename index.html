@@ -2053,8 +2053,7 @@ background: #100c09;
                         <img id="character-detail-image" alt="Портрет персонажа">
                     </div>
                     <div class="character-greeting-reader" aria-live="polite">
-                        <span class="character-greeting-kicker">НОВОГОДНЯЯ ЗАПИСКА</span>
-                        <h3 id="character-greeting-name"></h3>
+                                            <h3 id="character-greeting-name"></h3>
                         <div class="character-greeting-mood" id="character-greeting-mood"></div>
                         <div class="character-greeting-scroll"><div id="character-greeting-text"></div></div>
                         <div class="character-detail-controls">
@@ -5912,6 +5911,13 @@ radioAudio.addEventListener('pause', () => {
     margin-bottom: 0;
 }
 
+@media (min-width: 700px) {
+    .character-greeting-reader {
+        margin-left: -12px;
+    }
+}
+
+    
 </style>
 
 </body>
