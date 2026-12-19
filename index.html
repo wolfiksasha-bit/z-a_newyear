@@ -608,8 +608,8 @@
         #spot-photos { left: 12%; top: 76%; width: 10%; height: 16%; }
         #spot-wall-photos { left: .5%; top: 6%; width: 14%; height: 33%; }
         /* Радиоприёмник вынесен вперёд и имеет более высокий слой, чем ёлка. */
-        #spot-radio { left: 46.5%; top: 43.5%; width: 8%; height: 14%; z-index: 42; }
-        #spot-poster { left: 15%; top: 24%; width: 12%; height: 21%; }
+        #spot-radio { left: 44%; top: 43.5%; width: 8%; height: 14%; z-index: 42; }
+        #spot-poster { left: 14%; top: 24%; width: 8%; height: 25%; }
         #spot-album { left: 47%; top: 80%; width: 24%; height: 17%; }
         #spot-tv { left: 80%; top: 48%; width: 18%; height: 22%; }
         #spot-gifts { left: 49%; top: 68%; width: 28%; height: 15%; z-index: 26; }
@@ -5932,6 +5932,22 @@ radioAudio.addEventListener('pause', () => {
     #room .ambient-light {
         width: 100%;
         height: 100%;
+    }
+}
+
+    @media (min-width: 701px) {
+    body::before {
+        content: "";
+        position: fixed;
+        inset: -30px;
+        background: url('winter_room_new.png') center / cover no-repeat;
+        filter: blur(25px) brightness(0.55);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    body {
+        isolation: isolate;
     }
 }
     
